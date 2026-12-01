@@ -1,0 +1,78 @@
+schema_version: 1
+seed: 42
+data:
+  images_dir: /root/train/images
+  masks_dir: /root/train/masks
+  hard_images_dir: /root/trainadd
+  train_list: /root/splits/v1/train.txt
+  val_list: /root/splits/v1/val.txt
+  hard_list: /root/splits/v1/trainadd.txt
+  image_size: 1024
+  original_count: 5464
+  hard_count: 1024
+  val_count: 1368
+  hard_source_weight: 0.5
+model:
+  dino_weights: model/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
+  yolo_weights: model/yolo26l_sem_stage_c_backbone.pt
+  interaction_indexes: [4, 11, 17, 23]
+  adapter_pretrain_size: 1024
+  adapter_conv_inplane: 64
+  adapter_deform_heads: 16
+  adapter_drop_path: 0.0
+  fusion_channels: 256
+  hidden_dim: 256
+  mask_dim: 256
+  conv_dim: 256
+  pixel_decoder_encoder_layers: 6
+  pixel_decoder_attention_heads: 8
+  pixel_decoder_ffn_dim: 1024
+  transformer_decoder_layers: 9
+  transformer_decoder_attention_heads: 8
+  transformer_decoder_ffn_dim: 2048
+  num_queries: 100
+  num_classes: 8
+  common_stride: 4
+  dropout: 0.0
+loss:
+  semantic_class_weights: [0.535, 0.662, 0.948, 1.129, 2.090, 0.528, 1.062, 3.000]
+  class_weight: 2.0
+  mask_weight: 5.0
+  dice_weight: 5.0
+  no_object_weight: 0.1
+  num_points: 12544
+  oversample_ratio: 3.0
+  importance_sample_ratio: 0.75
+training:
+  output_dir: outputs/fusion_v1
+  max_epochs: 50
+  patience: 8
+  learning_rate: 0.0001
+  weight_decay: 0.05
+  warmup_epochs: 3
+  warmup_start_factor: 0.001
+  poly_power: 0.9
+  min_learning_rate: 0.000001
+  physical_batch_size: 2
+  target_effective_batch: 8
+  num_workers: 4
+  bf16: true
+  gradient_clip_norm: 1.0
+  log_every_steps: 20
+augmentation:
+  enabled: true
+  horizontal_flip_probability: 0.5
+  vertical_flip_probability: 0.5
+  rotation_probability: 0.5
+  color_jitter: {brightness: 0.20, contrast: 0.20, saturation: 0.20, hue: 0.04}
+  scale_range: [0.90, 1.25]
+  rare_crop_probability: 0.35
+  rare_crop_classes_official: [5, 8]
+  rare_crop_side: 640
+validation:
+  batch_size: 1
+  query_chunk: 20
+  loss_seed: 20261026
+diagnostics:
+  train_limit: null
+  val_limit: null

@@ -1,0 +1,63 @@
+seed: 42
+model:
+  base_checkpoint: /root/autodl-tmp/aic/code4/sam3.1/model/sam3.1_multiplex.pt
+  initial_checkpoint: /root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/artifacts/checkpoint_best.pt
+  prompts_json: /root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/configs/aic_sam31_prompts_final.json
+  train_stage: D
+data:
+  reference_manifest: /root/autodl-tmp/aic/code2/loveda/data_manifest.json
+  prepared_manifest: /root/autodl-tmp/aic/code4/loveda/data_manifest.json
+  source_weights:
+    train_no_car: 0.35
+    train_car: 0.7
+    trainadd: 0.5
+    loveda: 1.0
+  source_size: 1024
+  model_size: 1008
+training:
+  output_dir: /root/autodl-tmp/aic/code4/loveda/checks/runtime_20261031_005519_258287/training
+  max_epochs: 2
+  physical_batch_size: 2
+  accumulation_steps: 4
+  learning_rate: 1.0e-05
+  min_learning_rate: 1.0e-06
+  warmup_steps: 1
+  warmup_start_factor: 0.1
+  poly_power: 0.9
+  weight_decay: 0.05
+  gradient_clip_norm: 1.0
+  num_workers: 0
+  bf16: true
+  log_every_steps: 1
+  diagnostic_steps_per_epoch: 2
+  validation_enabled: false
+loss:
+  stage: stage2
+  class_weights:
+  - 0.535
+  - 0.662
+  - 0.948
+  - 1.129
+  - 2.09
+  - 0.528
+  - 1.062
+  - 3.0
+  hard_pixel_fraction: 1.0
+augmentation:
+  enabled: true
+  horizontal_flip_probability: 0.5
+  vertical_flip_probability: 0.5
+  rotation_probability: 0.5
+  color_jitter:
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2
+    hue: 0.04
+  scale_range:
+  - 0.9
+  - 1.25
+  rare_crop_probability: 0.35
+  rare_crop_classes_official:
+  - 5
+  - 8
+  rare_crop_side: 640

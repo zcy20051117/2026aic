@@ -1,0 +1,44 @@
+experiment: sam3_full_ft_baseline_v1
+seed: 42
+data:
+  source_size: 1024
+  input_size: 1008
+  train_count: 5597
+  val_count: 1399
+  prompts:
+    - background
+    - building
+    - road
+    - water
+    - barren land
+    - vegetation
+    - agricultural land
+    - vehicle
+  random_augmentation: false
+  class_weighting: false
+  special_sampling: false
+model:
+  pretrained_source: Justin331/sam3
+  freeze_text_tower: false
+  freeze_image_tower: NoFreeze
+  lora: false
+  bf16: true
+  activation_checkpointing: true
+optimizer: AdamW
+learning_rates:
+  transformer: 8.0e-05
+  vision: 2.5e-05
+  language: 5.0e-06
+weight_decay: 0.1
+vision_layer_decay: 0.9
+gradient_clip_max_norm: 0.1
+scheduler: inverse_square_root
+batch:
+  physical_candidates: [2, 1]
+  gradient_accumulation: 4
+  effective_target: 4
+training:
+  max_epochs: 40
+  patience: 8
+  min_delta: 1.0e-04
+  test1: false

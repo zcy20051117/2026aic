@@ -1,0 +1,44 @@
+experiment: sam3_lora_v2
+seed: 42
+source_size: 1024
+model:
+  source: Justin331/sam3
+  input_size: 1008
+  base_fine_tuning: false
+lora:
+  rank: 8
+  alpha: 16
+  dropout: 0.0
+  groups:
+    - Vision Neck
+    - Text Encoder
+    - Fusion Encoder
+    - Transformer Decoder
+    - Pixel Decoder
+    - Semantic Head
+    - Presence Head
+optimizer:
+  name: AdamW
+  mode: adapter-only
+  adapter_only: true
+  lora_lr: 1.0e-4
+  weight_decay: 0.0
+gradient_clip_max_norm: 0.1
+data:
+  train_count: 5597
+  val_count: 1399
+  random_augmentation: false
+training:
+  max_epochs: 40
+  patience: 8
+  min_delta: 1.0e-4
+protocol:
+  prompts:
+    - background
+    - building
+    - road
+    - water
+    - barren land
+    - vegetation
+    - agricultural land
+    - vehicle

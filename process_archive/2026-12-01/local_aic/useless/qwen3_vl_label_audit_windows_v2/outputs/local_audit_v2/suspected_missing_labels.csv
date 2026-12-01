@@ -1,0 +1,31 @@
+filename,response_validation,validation_error,issue_type,severity,current_class_id,suggested_class_id,bbox_1000,location,evidence,review_action,result_json,attempt_json,review_note
+6205.png,validated,,missing_label,low,,7,"[
+  550,
+  300,
+  620,
+  380
+]",主图中上部，B3格子内左侧,原图B3左上角有一块约12×8像素的矩形浅绿区域，边缘整齐，内部纹理均匀，疑似小规模耕作田块；mask中该处标为Barren（棕），未标为Agricultural（7）。但因尺寸小、分辨率低，无法排除为草地或苗圃，证据强度有限。,请人工确认该小块区域是否为农业用地；若确为耕地，建议补充Agricultural标签。,items/1febc1cb2508b9562b25/d387e6544336ef36d1b0/result.json,,模型候选：疑似漏标，非自动确认的数据集错误。confidence保持API模型原始输出；请结合原图、mask 和标注规范人工核实。
+6206.png,locally_normalized,issues[3].issue_type='uncertain_label' 未预设，已归为other；原名称保留在evidence。,missing_label,low,,5,"[
+  580,
+  550,
+  630,
+  580
+]",C3区域高架桥下方一小片浅褐色裸露地,原图中该处为施工后暂未覆绿的裸土/碎石地，无植被覆盖，紧邻道路；当前标为Background（灰）或Vegetation（绿）边缘，未单独标为Barren。,请核实该区域是否属于Barren；若有明确裸露地表证据，建议补充Barren标签。,items/9a84853973df5d9509ed/69d353d781031e3e89f7/result.json,,模型候选：疑似漏标，非自动确认的数据集错误。confidence保持API模型原始输出；请结合原图、mask 和标注规范人工核实。
+6207.png,validated,,missing_label,medium,,8,"[
+  890,
+  380,
+  920,
+  410
+]",C4格右上角白色棚屋旁，靠近田埂处,"原图C4格右上角（约890,380）可见一小型红色矩形目标，尺寸约3×1像素，形态近似汽车顶视轮廓；但因分辨率过低（单像素级），无法确认是否为Vehicle（汽车）而非农机/集装箱；mask中该处为Agricultural（浅绿），无Vehicle标签",请人工放大核查该红色小目标是否为汽车；若确认为Vehicle，建议补充标注；否则维持现状,items/83603c75683700311bd6/7dc7987eaeb752dc41f7/result.json,,模型候选：疑似漏标，非自动确认的数据集错误。confidence保持API模型原始输出；请结合原图、mask 和标注规范人工核实。
+6208.png,validated,,missing_label,medium,,8,"[
+  0,
+  700,
+  160,
+  770
+]",D1格左侧，白色长条形车辆,原图D1左侧可见一辆白色厢式货车（车头朝左），车身完整、轮廓清晰，符合Vehicle=8定义；mask中该区域为绿色（Vegetation=6），未标注为Vehicle。,请人工确认该白色车辆是否应补充为Vehicle=8；注意区分货车与临时堆放物。,items/1a6b4554f623bcd05fe3/5007b6ea4473b6bc4bfd/result.json,,模型候选：疑似漏标，非自动确认的数据集错误。confidence保持API模型原始输出；请结合原图、mask 和标注规范人工核实。
+6209.png,locally_normalized,class_reviews[8].class_id=8 未出现在原始mask中或无效，已移除；疑似漏标应仅写入issues。,missing_label,low,,3,"[
+  650,
+  750,
+  780,
+  820
+]",D2区域左上部，林间浅色线性痕迹,原图中存在一条约2-3像素宽的浅灰线性路径，贯穿林区，形态似土路或机耕道；mask中未标注任何类别（属Background灰区），但其宽度与走向符合Road特征。,请确认该线性地物是否应归为Road；若属临时小径且无通行功能，可维持Background，但需明确规范。,items/153cad240ec73b3cab4f/09a1f191b645ffc868aa/result.json,,模型候选：疑似漏标，非自动确认的数据集错误。confidence保持API模型原始输出；请结合原图、mask 和标注规范人工核实。

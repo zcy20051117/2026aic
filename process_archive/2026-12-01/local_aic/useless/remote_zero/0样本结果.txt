@@ -1,0 +1,59 @@
+完成。正式结果位于：
+
+  /root/autodl-tmp/aic/code/zero/outputs/yolo26l_sem_pretrained_zero_v1/
+
+  实现复用了 train/evaluate_val.py 的验证循环；为适配当前 Ultralytics，将 1399 个路径写入 zero 输出目录内的 source txt，避免 Python 路径列表被错误当
+  作单个超大内存 batch。
+
+  模型：
+
+  - checkpoint：code/models/yolo26l-sem.pt
+  - SHA-256：e4dfbd78...e1864bc2cd21
+  - task：semantic，Cityscapes 19 类
+  - 参数量：17,867,110
+  - Ultralytics：8.4.143
+
+  映射：
+
+  - road → Road；building → Building；vegetation → Vegetation
+  - car/truck/bus/train/motorcycle/bicycle → Vehicle
+  - sidewalk/wall/fence/pole/traffic light/traffic sign/terrain/sky/person/rider → Background
+  - 无直接 source class：Water、Barren、Agricultural
+
+  正式 Fold0：
+
+  - 1399 张，1024×1024，batch=1
+  - 总推理时间：107.226 s；76.645 ms/image
+  - 峰值显存：357,402,112 bytes（约 341 MiB）
+
+   Class           Zero-shot IoU    Fine-tuned IoU
+  ━━━━━━━━━━━━━━  ━━━━━━━━━━━━━━━  ━━━━━━━━━━━━━━━━
+   Background           0.079352          0.768493
+  ──────────────  ───────────────  ────────────────
+   Building             0.277137          0.886361
+  ──────────────  ───────────────  ────────────────
+   Road                 0.133769          0.863746
+  ──────────────  ───────────────  ────────────────
+   Water                0.000000          0.903854
+  ──────────────  ───────────────  ────────────────
+   Barren               0.000000          0.526626
+  ──────────────  ───────────────  ────────────────
+   Vegetation           0.513867          0.908942
+  ──────────────  ───────────────  ────────────────
+   Agricultural         0.000000          0.791965
+  ──────────────  ───────────────  ────────────────
+   Vehicle              0.036327          0.856404
+
+  - Official 8-class mIoU：0.130057
+  - Pixel Accuracy：0.371500
+  - Shared foreground mIoU（Building/Road/Vegetation/Vehicle）：0.240275
+  - Fine-tuned shared foreground mIoU：0.878863
+
+  已独立复核：1399 条逐图记录、混淆矩阵、所有指标重算、禁用类预测像素为 0、输出文件可读、checkpoint/split/baseline/官方数据保护快照均一致。17 项测试
+  通过。
+
+  Training executed: NO
+  Weights modified: NO
+  Test1 full inference executed: NO
+  Official dataset modified: NO
+  Split modified: NO

@@ -1,0 +1,25 @@
+experiment: sam3_zero_v1_batched
+model_root: /root/autodl-tmp/aic/code2/models/sam3_justin331_main
+checkpoint: sam3.pt
+source_root: /root/autodl-tmp/aic/code2/models/sam3-main
+device: cuda
+dtype: bfloat16
+autocast: enabled
+text_prompt_execution: one_batched_call_8_concepts
+processor:
+  class: Sam3Processor
+  image_size: 1008
+  resize: bilinear_to_1008x1008
+  normalization_mean: [0.5, 0.5, 0.5]
+  normalization_std: [0.5, 0.5, 0.5]
+  native_confidence_threshold: 0.0
+  score_map_resize: bilinear_to_original_1024x1024
+  align_corners: false
+fusion:
+  source: native_mask_probability_times_detector_presence_score
+  within_prompt: pixelwise_max_over_masks
+  across_prompts: pixelwise_argmax
+  tie_break: lower_internal_index
+  internal_to_official: add_one
+smoke_count: 16
+visualization_count: 32

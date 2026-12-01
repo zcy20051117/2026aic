@@ -1,0 +1,107 @@
+baseline_checkpoint: /root/autodl-tmp/aic/code_speedtest/outputs/train/yolo26l_sem_speedtest_v1/weights/best.pt
+pretrained_model: /root/autodl-tmp/aic/code_speedtest/models/yolo26l-sem.pt
+data: /root/autodl-tmp/aic/code_speedtest/configs/aic_yolo26_semantic.yaml
+project: /root/autodl-tmp/aic/code_speedtest/outputs/train
+
+common:
+  task: semantic
+  imgsz: 1024
+  batch: 16
+  workers: 8
+  device: 0
+  seed: 42
+  deterministic: true
+  amp: true
+  optimizer: SGD
+  momentum: 0.937
+  weight_decay: 0.0005
+  freeze: null
+  cache: ram
+  val: true
+  save: true
+  save_period: -1
+  exist_ok: false
+  plots: true
+  cls_pw: 0.0
+  bgr: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  multi_scale: 0.0
+  degrees: 0.0
+  shear: 0.0
+  perspective: 0.0
+
+screen:
+  epochs: 20
+  patience: 0
+  lr0: 0.001
+  lrf: 0.1
+  warmup_epochs: 1.0
+  cos_lr: true
+  variants:
+    e0_control:
+      augmentation: false
+      loss: ce
+    e1_augmentation:
+      augmentation: true
+      loss: ce
+    e2_dice:
+      augmentation: true
+      loss: ce_dice
+    e3_lovasz:
+      augmentation: true
+      loss: ce_lovasz
+
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.20
+  hsv_v: 0.20
+  translate: 0.05
+  scale: 0.15
+  flipud: 0.50
+  fliplr: 0.50
+  rotate90_p: 0.50
+
+losses:
+  ce:
+    name: ce
+    dice_weight: 0.0
+    lovasz_weight: 0.0
+  ce_dice:
+    name: ce_dice
+    dice_weight: 0.5
+    lovasz_weight: 0.0
+  ce_lovasz:
+    name: ce_lovasz
+    dice_weight: 0.0
+    lovasz_weight: 0.5
+
+sampling:
+  enabled: true
+  class_multipliers:
+    Barren: 2.5
+    Agricultural: 1.5
+  combined_cap: 3.0
+
+selection:
+  min_miou_gain: 0.003
+  min_barren_iou_gain: 0.025
+  max_high_class_drop: 0.015
+  min_barren_precision: 0.68
+  high_classes: [Building, Road, Water, Vegetation, Vehicle]
+
+final:
+  epochs: 100
+  patience: 20
+  lr0: 0.01
+  lrf: 0.01
+  warmup_epochs: 3.0
+  cos_lr: true
+
+evaluation:
+  diagnostic_batch: 16
+  screen_batch: 16
+  final_batch: 1
+  worst_count: 30

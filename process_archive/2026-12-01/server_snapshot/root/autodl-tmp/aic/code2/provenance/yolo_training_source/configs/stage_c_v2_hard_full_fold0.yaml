@@ -1,0 +1,63 @@
+model: /root/autodl-tmp/aic/code_speedtest/models/yolo26l-sem.pt
+data: /root/autodl-tmp/aic/code_speedtest/data_views/twofold/fold0/data.yaml
+project: /root/autodl-tmp/aic/code_speedtest/outputs/train
+name: stage_c_v2_hard_full_fold0
+task: semantic
+imgsz: 1024
+epochs: 80
+patience: 15
+batch: 16
+workers: 8
+device: 0
+seed: 42
+deterministic: true
+amp: true
+optimizer: SGD
+lr0: 0.01
+lrf: 0.01
+cos_lr: true
+warmup_epochs: 3.0
+momentum: 0.937
+weight_decay: 0.0005
+freeze: null
+cache: ram
+val: true
+save: true
+save_period: -1
+exist_ok: false
+plots: true
+cls_pw: 0.0
+bgr: 0.0
+mosaic: 0.0
+mixup: 0.0
+cutmix: 0.0
+copy_paste: 0.0
+multi_scale: 0.0
+degrees: 0.0
+shear: 0.0
+perspective: 0.0
+hsv_h: 0.01
+hsv_s: 0.12
+hsv_v: 0.12
+translate: 0.02
+scale: 0.08
+flipud: 0.5
+fliplr: 0.5
+experiment:
+  loss:
+    name: ce_lovasz
+    dice_weight: 0.0
+    lovasz_weight: 0.5
+  augmentation:
+    rotate90_p: 0.5
+  sampling:
+    enabled: true
+    strategy: coverage_extra
+    extra_fraction: 0.1
+    extra_class_shares:
+      Barren: 1.0
+    min_area_fractions:
+      Barren: 0.01
+stage_c:
+  role: final
+  partition: /root/autodl-tmp/aic/code_speedtest/outputs/stage_c/partition.json

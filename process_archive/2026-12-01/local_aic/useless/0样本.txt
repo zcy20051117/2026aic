@@ -1,0 +1,142 @@
+yolo26l-sem：
+
+完成。正式结果位于：
+
+  /root/autodl-tmp/aic/code/zero/outputs/yolo26l_sem_pretrained_zero_v1/
+
+  实现复用了 train/evaluate_val.py 的验证循环；为适配当前 Ultralytics，将 1399 个路径写入 zero 输出目录内的 source txt，避免 Python 路径列表被错误当
+  作单个超大内存 batch。
+
+  模型：
+
+  - checkpoint：code/models/yolo26l-sem.pt
+  - SHA-256：e4dfbd78...e1864bc2cd21
+  - task：semantic，Cityscapes 19 类
+  - 参数量：17,867,110
+  - Ultralytics：8.4.143
+
+  映射：
+
+  - road → Road；building → Building；vegetation → Vegetation
+  - car/truck/bus/train/motorcycle/bicycle → Vehicle
+  - sidewalk/wall/fence/pole/traffic light/traffic sign/terrain/sky/person/rider → Background
+  - 无直接 source class：Water、Barren、Agricultural
+
+  正式 Fold0：
+
+  - 1399 张，1024×1024，batch=1
+  - 总推理时间：107.226 s；76.645 ms/image
+  - 峰值显存：357,402,112 bytes（约 341 MiB）
+
+   Class           Zero-shot IoU    Fine-tuned IoU
+  ━━━━━━━━━━━━━━  ━━━━━━━━━━━━━━━  ━━━━━━━━━━━━━━━━
+   Background           0.079352          0.768493
+  ──────────────  ───────────────  ────────────────
+   Building             0.277137          0.886361
+  ──────────────  ───────────────  ────────────────
+   Road                 0.133769          0.863746
+  ──────────────  ───────────────  ────────────────
+   Water                0.000000          0.903854
+  ──────────────  ───────────────  ────────────────
+   Barren               0.000000          0.526626
+  ──────────────  ───────────────  ────────────────
+   Vegetation           0.513867          0.908942
+  ──────────────  ───────────────  ────────────────
+   Agricultural         0.000000          0.791965
+  ──────────────  ───────────────  ────────────────
+   Vehicle              0.036327          0.856404
+
+  - Official 8-class mIoU：0.130057
+  - Pixel Accuracy：0.371500
+  - Shared foreground mIoU（Building/Road/Vegetation/Vehicle）：0.240275
+  - Fine-tuned shared foreground mIoU：0.878863
+
+  已独立复核：1399 条逐图记录、混淆矩阵、所有指标重算、禁用类预测像素为 0、输出文件可读、checkpoint/split/baseline/官方数据保护快照均一致。17 项测试
+  通过。
+
+  Training executed: NO
+  Weights modified: NO
+  Test1 full inference executed: NO
+  Official dataset modified: NO
+  Split modified: NO
+
+
+sam3：
+
+ forward_text([
+      "background",
+      "building",
+      "road",
+      "water",
+      "barren land",
+      "vegetation",
+      "agricultural land",
+      "vehicle",
+  ])
+
+  官方映射为：
+
+  img_ids  = [0,0,0,0,0,0,0,0]
+  text_ids = [0,1,2,3,4,5,6,7]
+
+  正式 Fold0 已完成：
+
+  - 图片：1399/1399
+  - 失败：0
+  - mIoU：0.415286
+  - Pixel Accuracy：0.629074
+  - 平均核心推理：0.3212 秒/图
+  - 核心推理总计：约 449 秒
+  - 完整流程：639 秒
+  - 峰值显存：7443.94 MiB
+  - 相比原串行八次调用约快 20 倍
+
+  各类别 IoU：
+
+   类别                 IoU
+  ━━━━━━━━━━━━━━  ━━━━━━━━━━
+   Background      0.013173
+  ──────────────  ──────────
+   Building        0.708018
+  ──────────────  ──────────
+   Road            0.385638
+  ──────────────  ──────────
+   Water           0.693504
+  ──────────────  ──────────
+   Barren          0.000001
+  ──────────────  ──────────
+   Vegetation      0.659931
+  ──────────────  ──────────
+   Agricultural    0.404279
+  ──────────────  ──────────
+   Vehicle         0.457744
+
+  独立验收结果为 PASS：
+
+  - 1399 个预测文件完整
+  - 全部为 1024×1024、单通道、uint8
+  - 实际包含 Official ID 1–8
+  - 独立复算混淆矩阵与保存结果完全一致
+  - 32 份固定 score map 和 32 张可视化完整
+  - checkpoint SHA 再次核验通过
+  - 远程 16 项测试全部通过
+  - 没有训练、反向传播、权重修改或 Test1 推理
+
+  正式结果目录：
+
+  /root/autodl-tmp/aic/code2/zero/outputs/sam3_zero_v1_batched/
+
+  完整报告：
+
+  /root/autodl-tmp/aic/code2/zero/outputs/sam3_zero_v1_batched/README.md
+
+  原串行 smoke 被保留，没有与新批量实验混用。模型 revision 因手动下载无法恢复，已按此前约定明确记录为 unavailable；官方 SAM3 仓库只作为实现依据，权
+  重仍全部来自 Justin331/sam3。
+
+internimage：
+
+mIoU:           35.11%
+Pixel Accuracy:  55.29%
+Agricultural IoU: 19.99%
+Vegetation IoU:  65.12%
+Barren IoU:      0.16%

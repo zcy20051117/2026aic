@@ -1,0 +1,337 @@
+{
+  "source_checkpoint": "/root/autodl-tmp/aic/code_speedtest/outputs/train/stage_c_v2_hard_full_fold0/weights/best.pt",
+  "source_sha256": "8e0e0c2007b9964e3f02f33b680a92e00a22c669d39fdc630dc80369a9d9580a",
+  "ultralytics_version": "8.4.143",
+  "source_model_type": "common.custom_semantic.ConfigurableSemanticModel",
+  "model_yaml": {
+    "nc": 8,
+    "scales": {
+      "n": [
+        0.5,
+        0.25,
+        1024
+      ],
+      "s": [
+        0.5,
+        0.5,
+        1024
+      ],
+      "m": [
+        0.5,
+        1.0,
+        512
+      ],
+      "l": [
+        1.0,
+        1.0,
+        512
+      ],
+      "x": [
+        1.0,
+        1.5,
+        512
+      ]
+    },
+    "backbone": [
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          64,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          128,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          256,
+          false,
+          0.25
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          256,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          512,
+          false,
+          0.25
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          512,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          512,
+          true
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          1024,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          1024,
+          true
+        ]
+      ],
+      [
+        -1,
+        1,
+        "SPPF",
+        [
+          1024,
+          5,
+          3,
+          true
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C2PSA",
+        [
+          1024
+        ]
+      ]
+    ],
+    "head": [
+      [
+        -1,
+        1,
+        "nn.Upsample",
+        [
+          "None",
+          2,
+          "nearest"
+        ]
+      ],
+      [
+        [
+          -1,
+          6
+        ],
+        1,
+        "Concat",
+        [
+          1
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          512,
+          true
+        ]
+      ],
+      [
+        -1,
+        1,
+        "nn.Upsample",
+        [
+          "None",
+          2,
+          "nearest"
+        ]
+      ],
+      [
+        [
+          -1,
+          4
+        ],
+        1,
+        "Concat",
+        [
+          1
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          256,
+          true
+        ]
+      ],
+      [
+        [
+          16,
+          13
+        ],
+        1,
+        "SemanticSegment",
+        [
+          "nc"
+        ]
+      ]
+    ],
+    "scale": "l",
+    "yaml_file": "yolo26l-sem.yaml",
+    "channels": 3
+  },
+  "names": {
+    "0": "Background",
+    "1": "Building",
+    "2": "Road",
+    "3": "Water",
+    "4": "Barren",
+    "5": "Vegetation",
+    "6": "Agricultural",
+    "7": "Vehicle"
+  },
+  "backbone_layers": [
+    {
+      "index": 0,
+      "from": -1,
+      "type": "Conv"
+    },
+    {
+      "index": 1,
+      "from": -1,
+      "type": "Conv"
+    },
+    {
+      "index": 2,
+      "from": -1,
+      "type": "C3k2"
+    },
+    {
+      "index": 3,
+      "from": -1,
+      "type": "Conv"
+    },
+    {
+      "index": 4,
+      "from": -1,
+      "type": "C3k2"
+    },
+    {
+      "index": 5,
+      "from": -1,
+      "type": "Conv"
+    },
+    {
+      "index": 6,
+      "from": -1,
+      "type": "C3k2"
+    },
+    {
+      "index": 7,
+      "from": -1,
+      "type": "Conv"
+    },
+    {
+      "index": 8,
+      "from": -1,
+      "type": "C3k2"
+    },
+    {
+      "index": 9,
+      "from": -1,
+      "type": "SPPF"
+    },
+    {
+      "index": 10,
+      "from": -1,
+      "type": "C2PSA"
+    }
+  ],
+  "feature_indices": [
+    4,
+    6,
+    10
+  ],
+  "feature_channels": [
+    512,
+    512,
+    512
+  ],
+  "feature_strides": [
+    8,
+    16,
+    32
+  ],
+  "experiment_options": {
+    "loss": {
+      "name": "ce_lovasz",
+      "dice_weight": 0.0,
+      "lovasz_weight": 0.5
+    },
+    "augmentation": {
+      "rotate90_p": 0.5
+    },
+    "target_crop": {
+      "enabled": false,
+      "class_name": "Barren",
+      "size": 768,
+      "min_fraction": 0.01,
+      "max_attempts": 5
+    },
+    "sampling": {
+      "enabled": true,
+      "strategy": "coverage_extra",
+      "class_multipliers": {
+        "Barren": 2.5,
+        "Agricultural": 1.5
+      },
+      "combined_cap": 3.0,
+      "extra_fraction": 0.1,
+      "extra_class_shares": {
+        "Barren": 1.0
+      },
+      "min_area_fractions": {
+        "Barren": 0.01
+      }
+    }
+  },
+  "export_sha256": "75e3c9713a74b60725b40623c3fc4f483924b5942d5c03c4b0527709ba986885"
+}

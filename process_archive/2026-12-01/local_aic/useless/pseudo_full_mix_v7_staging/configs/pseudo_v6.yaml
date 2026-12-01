@@ -1,0 +1,26 @@
+teacher_config: /root/autodl-tmp/aic/code3/baseline_v1/loveda_vehicle_mix_v5/configs/baseline_v1.yaml
+teacher_checkpoint: /root/autodl-tmp/aic/code3/baseline_v1/loveda_vehicle_mix_v5/outputs/dinov3_vitl16_m2f_loveda_vehicle_mix_v5/checkpoints/best.pth
+external_zip: /root/autodl-tmp/aic/code3/baseline_v1/pseudo_agree_v6/inputs/submission_70_4.zip
+pseudo_root: /root/autodl-tmp/aic/code3/baseline_v1/pseudo_agree_v6/pseudo_data/test2_v5best_agree_70_4
+test_images_dir: /root/test_2/test_2/images
+train_images_dir: /root/train/images
+train_masks_dir: /root/train/masks
+train_list: /root/splits/v1/train.txt
+val_list: /root/splits/v1/val.txt
+trainadd_images_dir: /root/trainadd
+output_dir: /root/autodl-tmp/aic/code3/baseline_v1/pseudo_agree_v6/outputs/v5best_test2_pseudo_7_2_1
+training:
+  epochs: 3
+  patience: 2
+  batch_size: 3
+  workers: 8
+  learning_rate: 0.00001
+  min_learning_rate: 0.000001
+  weight_decay: 0.05
+  pseudo_loss_weight: 0.7
+  gradient_clip_norm: 1.0
+  seed: 42
+  bf16: true
+calibration:
+  target_precision: 0.95
+  min_pixels_per_class: 10000

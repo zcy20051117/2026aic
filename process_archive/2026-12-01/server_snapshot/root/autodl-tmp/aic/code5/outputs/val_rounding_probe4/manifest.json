@@ -1,0 +1,295 @@
+{
+  "format": "aic_fusion_val_v1",
+  "config": {
+    "sam_weight": 0.6,
+    "dino_weight": 0.4,
+    "sam_project": "/root/autodl-tmp/aic/code4/sam3.1",
+    "sam_base": "/root/autodl-tmp/aic/code4/sam3.1/model/sam3.1_multiplex.pt",
+    "sam_adapter": "/root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/artifacts/checkpoint_best.pt",
+    "sam_prompts": "/root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/configs/aic_sam31_prompts_final.json",
+    "sam_base_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+    "sam_adapter_sha256": "e06273648442235ff82c7b86ef0bb3c77bae04d44c53f34f05610fbf79b759b7",
+    "dino_project": "/root/autodl-tmp/aic/code2",
+    "dino_config": "/root/autodl-tmp/aic/code2/configs/dino_full35.yaml",
+    "dino_checkpoint": "/root/autodl-tmp/aic/code2/outputs/dino_single_full35/last_epoch025_before_resume.pth",
+    "dino_epoch": 25,
+    "classes": [
+      "Background",
+      "Building",
+      "Road",
+      "Water",
+      "Barren",
+      "Vegetation",
+      "Agricultural",
+      "Vehicle"
+    ]
+  },
+  "resolved_dino_config": {
+    "schema_version": 1,
+    "seed": 42,
+    "data": {
+      "images_dir": "/root/train/images",
+      "masks_dir": "/root/train/masks",
+      "hard_images_dir": "/root/trainadd",
+      "train_list": "/root/splits/v1/train.txt",
+      "val_list": "/root/splits/v1/val.txt",
+      "hard_list": "/root/splits/v1/trainadd.txt",
+      "image_size": 1024,
+      "original_count": 5464,
+      "hard_count": 1024,
+      "val_count": 1368,
+      "hard_source_weight": 0.5,
+      "split_mode": "full"
+    },
+    "model": {
+      "dino_weights": "/root/autodl-tmp/aic/code2/model/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+      "yolo_weights": null,
+      "interaction_indexes": [
+        5,
+        11,
+        17,
+        23
+      ],
+      "adapter_pretrain_size": 1024,
+      "adapter_conv_inplane": 64,
+      "adapter_deform_heads": 16,
+      "adapter_drop_path": 0.0,
+      "fusion_channels": 256,
+      "hidden_dim": 256,
+      "mask_dim": 256,
+      "conv_dim": 256,
+      "pixel_decoder_encoder_layers": 6,
+      "pixel_decoder_attention_heads": 8,
+      "pixel_decoder_ffn_dim": 1024,
+      "transformer_decoder_layers": 9,
+      "transformer_decoder_attention_heads": 8,
+      "transformer_decoder_ffn_dim": 2048,
+      "num_queries": 100,
+      "num_classes": 8,
+      "common_stride": 4,
+      "dropout": 0.0,
+      "encoder": "dino",
+      "block_fusion_groups": [
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          10,
+          11,
+          12
+        ],
+        [
+          16,
+          17,
+          18
+        ],
+        [
+          21,
+          22,
+          23
+        ]
+      ]
+    },
+    "loss": {
+      "semantic_class_weights": [
+        0.535,
+        0.662,
+        0.948,
+        1.129,
+        2.09,
+        0.528,
+        1.062,
+        3.0
+      ],
+      "class_weight": 2.0,
+      "mask_weight": 5.0,
+      "dice_weight": 5.0,
+      "no_object_weight": 0.1,
+      "num_points": 12544,
+      "oversample_ratio": 3.0,
+      "importance_sample_ratio": 0.75
+    },
+    "training": {
+      "output_dir": "/root/autodl-tmp/aic/code2/outputs/dino_single_full35",
+      "max_epochs": 35,
+      "patience": null,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.05,
+      "warmup_epochs": 3,
+      "warmup_start_factor": 0.001,
+      "poly_power": 0.9,
+      "min_learning_rate": 1e-06,
+      "physical_batch_size": 2,
+      "target_effective_batch": 8,
+      "num_workers": 4,
+      "bf16": true,
+      "gradient_clip_norm": 1.0,
+      "log_every_steps": 20,
+      "initial_checkpoint": null
+    },
+    "augmentation": {
+      "enabled": true,
+      "horizontal_flip_probability": 0.5,
+      "vertical_flip_probability": 0.5,
+      "rotation_probability": 0.5,
+      "color_jitter": {
+        "brightness": 0.2,
+        "contrast": 0.2,
+        "saturation": 0.2,
+        "hue": 0.04
+      },
+      "scale_range": [
+        0.9,
+        1.25
+      ],
+      "rare_crop_probability": 0.35,
+      "rare_crop_classes_official": [
+        5,
+        8
+      ],
+      "rare_crop_side": 640
+    },
+    "validation": {
+      "batch_size": 1,
+      "query_chunk": 20,
+      "loss_seed": 20261026,
+      "enabled": false
+    },
+    "diagnostics": {
+      "train_limit": null,
+      "val_limit": null
+    }
+  },
+  "weight_sha256": {
+    "sam_base": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+    "sam_adapter": "e06273648442235ff82c7b86ef0bb3c77bae04d44c53f34f05610fbf79b759b7",
+    "sam_prompts": "42e00b3da0e54e0147d74f72ac50c9e0aa5fbb45aa58c9beffbc7c3878b5af3b",
+    "dino_checkpoint": "39647a45dab150f6ec97ff9f144186a5e46c7508b29268d175a300bec0876b42"
+  },
+  "dino_backbone_sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+  "source_sha256": {
+    "/root/autodl-tmp/aic/code5/evaluation_metrics.py": "db27c0cba8ab3aa3cacad6935976f6f6ad4cdfd70d3ab38fbb9a85a49dbdadeb",
+    "/root/autodl-tmp/aic/code5/evaluation_worker.py": "547789f2b921f8573244ec37221399aa6e7bc72783c74de877038e34afae6fe8",
+    "/root/autodl-tmp/aic/code5/evaluate_val.py": "b59345fbbc61d646bc698a2390ed69636237b49244c0e42951c2f0ba397e2cd2",
+    "/root/autodl-tmp/aic/code5/fusion_common.py": "7e11ed1443dd92a831e7eb3bcf2cff6d288bc20d17b4fe18f4b0acf9d24d1e00",
+    "/root/autodl-tmp/aic/code5/model_worker.py": "742a3f71f77712184de24a07dec9f557ccce31108b843ed5edfa160fdb5815e7",
+    "/root/autodl-tmp/aic/code5/run_fusion.py": "dce97c9a2e6825757b8d247a09d94c588db92f5ed3371a4964c777d23f1f9fe2",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/config.py": "d9960c9dbfffaa3cb1714727a880b4e675a46ccb4c3e5e4eee254ae06bdac318",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/data/constants.py": "65210b8a1e8c111cf939c43d5f44369e2e627a9d78c732f9cf01933a5bc953dd",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/data/dataset.py": "4150f5fe5825b8d221b5b6a234181e209cdae48d483835897051ed46d2254f29",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/engine/checkpoint.py": "f02a2a3a5f86c89e86654cb9d9cb2ae89057e6edab5f85124c04a5c2bfb925ab",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/engine/loop.py": "50db3a418ce0451eb0d5427504821cb5087ebf1b2d8d88061ff79c498ff4cce5",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/engine/optim.py": "8583b367cba491f0162146a3d2e876f1e22e791178ff4426e12a37492179413f",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/evaluate.py": "de388fba6b02ce6eddaa722dcd7c601546763f2d7595b479248e09f15135e97e",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/fft_finetune.py": "8f1fc346349abb25c06333951d05664064b2f6f57b459adfc037b2d680db11b8",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/losses/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/losses/criterion.py": "052c10ca0796dfe816e95bc182cdaf14a9fb88d821f1c683058ea1f9b4020c98",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/losses/matcher.py": "367a6172a1d8134087b8685eba4720594ac6f7bed3a2e4ccec2668495a085475",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/losses/point_sampling.py": "761e729b008dd3a0332ad9611bd7c670c24d3442ee0dd0cbab8d0f96d8a33f8c",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/metrics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/metrics/confusion.py": "e5138821c3dd763fb10b288adbaccd3049b60a0828c97acab24ff2e482d25419",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/adapter.py": "0392fbaeee2cc0cab28edf906b258136db9cead41e2d8f23bb01f3224f0a7322",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/backbone.py": "3b3391f17edbcaa8695e981bdd229cabc0b08721bcca2d96eb8105f010ba3ffa",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/block_fusion.py": "7484420b096247b91277904ab5bc9eb59f50ff590b8ef29ba147febde8730a54",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/deformable_attention.py": "2d13f77218c8f5ed137827317cf0f1a0039d7e706b7364c03d223466673abea6",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/frequency.py": "57052585d3419f59156f285770ff49a0e42da4f0c82122c4dd191f777d758f32",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/fusion.py": "132b04dc0fddd4dc7b9a58d2503fcdc5faae0b551bc4ebd84f4ba2bce98cdbdb",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/mask2former.py": "7ad9a51857b4d929dc8493a78a8e29e8581bfde11f354865c7dd9dbb0efd66ff",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/model.py": "764cccf37f7c3b744dac241aff0926defd477150629943e6d817572f9df1d905",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/pixel_decoder.py": "72ebf971dc27794a7b1f91246d182ed4df557cf65e4594ed13ab0d0cd6815c1b",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/postprocess.py": "a0d82990c4e4368a9c241122ef61bce8856630672e2e700daaf4769291c55f1b",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/models/yolo.py": "c414775c3755a8b7b49f868bf9cb125e5b9d5d8f07ed53b6758879dde5464a30",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/predict.py": "8ab7c48aec05199b9badbc3efc798874de15e60a6499940471c6203197ae1346",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/prediction_output.py": "2667292e9f0a8db911089f0665d6ce9c9192a1e02147fb276a169cc0f1bd0509",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/runtime.py": "0f95d6b10712d21d2abc4efa306cc2e9db6786efc2a4f29eb569afa9b991136f",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/train.py": "86abce266ffc10821064ad49c98d4936958ee53f9259f51cad3ce379d1352917",
+    "/root/autodl-tmp/aic/code2/aic_dual_m2f/train_full.py": "dd633ddaf9a524761e319b2ac91376353cbc9e23b1af376e40936e759359fde1",
+    "/root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/code/aic_closed_set.py": "084d68ceed477512d3a5997d027d33146ec8e0cb2b78f8c5b486daa8d1937429",
+    "/root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/code/aic_distillation.py": "18f186bd73b187bb927f22575c215d98a7b41084d9f3cc1c09e3385e69b52d8a",
+    "/root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/code/aic_ema.py": "b7f83812df62ad3eb1fd705f2eb29db4b2bb6673d2dc303d51b47ad33b4ac25d",
+    "/root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/code/aic_gradient_surgery.py": "00ba954aac31d1b05f9e97a7abf3b9cd1d879c0b63a6f8a5fcd9cf0c5c702d30",
+    "/root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/code/aic_semantic_dataset.py": "0708e4fa978fa04ece6a06087011d393039de0b9fbd0f72d38c5a21255a03cc9",
+    "/root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/code/general_semantic_dataset.py": "3d7d12c847ee2801440f2410b9566830f1fc52d62f2be149de2f5a86a11bd3d3",
+    "/root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/code/infer_sam31_aic_test.py": "f38cf28adb3cdba166e7f4c2b539a6e57e4cdde11e55af149841f9a9db02635c",
+    "/root/autodl-tmp/aic/code4/sam3.1/aic_e17_model_and_training_code/code/train_sam31_aic.py": "7f82db3a7e367752a69c9b8afdd4cada7e7891fc3337760c2c30f353a0a00494",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/__init__.py": "5737b3ba20d7549b2fce53c995fa80c331b116d1f958980d99bf6f161e28e3a6",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/act_ckpt_utils.py": "913317a663cf0f19317feb66ea43ff7a86e44393f39af3731ba3d33dfff93a82",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/box_ops.py": "2d1a11337f1db93ccd87132319716cf68b215c59fa51e43416bdad7ab30c8151",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/data_misc.py": "2de49374056d39398f6d90f0326d0ebe75c4c0890a7a0ff281da704ed5ccaa34",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/decoder.py": "3a2bfb30f0f4b5405a0c9a27dc21aed71aa6691032a56fa8d96b3f9af3a15b96",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/edt.py": "8670420b27afac42b7cd838469a8c412693a9e01f47dc4abd5d13b5f46b3f688",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/encoder.py": "e4c94c74ade9ea390b7c2d37dec4e6c14aa443d2532abd4507018476876f72b4",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/geometry_encoders.py": "02c50b9ba5caf1c51c472a78a98b5b943cba6b480a1157485eb74c59c08d7680",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/io_utils.py": "8bf0d036bc616a2429a258fa3a91d733e7c64621fe1616fa0c129c29c0fca637",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/maskformer_segmentation.py": "955c8754b178ea51f5c727dfa51cfadba95eef9c237d5ba27cb4de1cef322732",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/memory.py": "6712af0db3bed4e2dffd812884d42db48e6d3572bb1273505745dda8b900e0e3",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/model_misc.py": "1dbd1160c8093a60f1fea956db66f34e0edbc184d71e6caa9bbd7f492f2dde49",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/multiplex_mask_decoder.py": "412cdbdb329ac5dc85d0d2e19ffb1eec472663f6f5a2b8672f7dd9d397ac8846",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/multiplex_utils.py": "d568cc1e87dc65dfe76104946eb0fa143bcf1a3eba79ac7467f022a73482f680",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/necks.py": "0caaefd34e8674973d28b7afde9d87abaaa2eda00d977a592923fe9eeb1cbc05",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/position_encoding.py": "6ec4e053bad5d17035f9ea8f60a032f60c51ba5ce5a5a174b4b2fe0de62749f6",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam1_task_predictor.py": "64346a8dcad8dfdb997e4cb0871e2d5c0658ab247ca2816f7f60aa0d0878ab9d",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_base_predictor.py": "e6ac612276ab208fa486499507175acc3f93fd6aab753dd553468b3330ad536b",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_image.py": "2c20de90fb0b76b01dd437385eb7226f8c3cd4757a4c80cc8dec943dcf46a4a0",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_image_processor.py": "d8738a0efb6138b01c0dc5deceffd29de9e675860a9a1ed3822b08766373333b",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_multiplex_base.py": "fad8ba0829e1223af919736d5c90b68a784c4941f936f088bccbdc4fb75d2bf8",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_multiplex_detector.py": "af0feb4f9a3d405103cdc70a90fcba2a9a1234d6fcfe50c563bbfae2c15922f8",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_multiplex_detector_utils.py": "f1be3a25cd71f15bd509543d1b9f95bad8a8d57a36a79cface7616292ac5ba4d",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_multiplex_tracking.py": "65e1cea27ee243dad228fb05967a8be92c90ef304665ada76930b899aa034d24",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_multiplex_video_predictor.py": "15abe64bff63c95b8bcb67b5af0818b1b3783eb6537ec4d8b3a5e6b56915d1c1",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_tracker_base.py": "b2b52409c002e1590262375aa794f8ab67e7476f42f8fee41a76de0c14aa62e2",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_tracker_utils.py": "dc5fdeba2d4416f273394a9bd4450dff050608db6009a4546ca68adbaa24a640",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_tracking_predictor.py": "145df76a5c045605d4d15360456015adb4f987c4b18e82f4f4876a63e6a32345",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_video_base.py": "7ffae0a8c15f17814ce438078b6a00cc052be21ad16c8a59205df859c3df52c4",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_video_inference.py": "70d32ec094b3151aa5b5e73e1c0dd13bc5e7a06ab51fc6b1776909e9ad501aef",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/sam3_video_predictor.py": "9714ac8adbce442bfd05b795cb7b53eab6ac455487df31d7b8ae442675a4b9ea",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/text_encoder_ve.py": "d4a9dc4bd7aded73c5fb05760060944d022656eb8849b5abb1faf93241c1a733",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/tokenizer_ve.py": "2e42bb558c95903c3425a372c3d336cecd95cde7e5f32b4f7611855c99ea4328",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/video_tracking_multiplex.py": "5a6309684a9a3615819f65cad1d2fbd8139a6ceeaa14b2583057d695fc781f1c",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/video_tracking_multiplex_demo.py": "d57ac540b400d5cb37377fc84810f75c2721f1b6e6ee9c8f119b5d6af7a6a80c",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/vitdet.py": "aceeaca8e9fff31917d1293235fb284d5518288d00c562f95eecf47212796e1b",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model/vl_combiner.py": "59377a3147bf7751e620df75b777afcc584f36985fe99469b8275fc7cdab1071",
+    "/root/autodl-tmp/aic/code4/sam3.1/sam3-main/sam3/model_builder.py": "d71d6d3e485ec3eae48bbc2ba676f401b5853d65c4195a91d077b04da38121c2"
+  },
+  "split": "/root/autodl-tmp/aic/code5/outputs/rounding_probe_list.txt",
+  "split_sha256": "c1fc67e6e8bb6deecbe0152581d967720f2bf7dcd06b62119e42db7fdc12b677",
+  "image_root": "/root/train/images",
+  "label_root": "/root/train/masks",
+  "records": [
+    {
+      "name": "3357.png",
+      "image_sha256": "7aa9e2690a8ee15b3a1d5968d17b95be1df9df2fcecacf4364726c1ad4eb7e0e",
+      "label_sha256": "424f92ac8bcae5619b9bb7a68899b1d58b30e997fc23ccf71f094fa9aaf9d0d8"
+    },
+    {
+      "name": "3369.png",
+      "image_sha256": "2533658ed66d71b68c5ce1d1e4f2991033c3564ed0a17de71f22a58a2d06b39f",
+      "label_sha256": "d654160eea8593f9924b9ed75bc83c5b522b118c2b13e406d0f703ddae2f1d1a"
+    },
+    {
+      "name": "3370.png",
+      "image_sha256": "69e90826bb067c36c3e0414e81f473d808473c4c31ff4d9c0b769f76fbc815ef",
+      "label_sha256": "09fd8524b8ce1330a74e64f5b5869cb9f1ec8c3b6c322e68fbc45f6b21466021"
+    },
+    {
+      "name": "3372.png",
+      "image_sha256": "e45938ae38c38c7a85b3aa3cbea695c23cd1b06290fb02cee17a35fe43cb8eb3",
+      "label_sha256": "635e37b6a819920f910524a6aa88a327578c7a15a99127a9029a88604f7821e0"
+    }
+  ],
+  "overlap": {
+    "sam_training_overlap": 4,
+    "dino_training_overlap": 4,
+    "independent_validation": false
+  },
+  "sam_train_list_sha256": "9f13f36ba314bf2ee8e2d4ccefa36b7d061334347b8ea4cf6f688a41febc78b2",
+  "ignored_official_label": 0,
+  "confusion_orientation": "rows=ground_truth, columns=prediction",
+  "aggregation": "sum pixel confusion matrices over dataset, then macro mean of class IoU"
+}

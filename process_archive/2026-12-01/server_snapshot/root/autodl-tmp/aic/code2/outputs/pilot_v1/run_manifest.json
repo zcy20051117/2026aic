@@ -1,0 +1,557 @@
+{
+  "signature": {
+    "config": {
+      "schema_version": 1,
+      "seed": 42,
+      "data": {
+        "images_dir": "/root/train/images",
+        "masks_dir": "/root/train/masks",
+        "hard_images_dir": "/root/trainadd",
+        "train_list": "/root/splits/v1/train.txt",
+        "val_list": "/root/splits/v1/val.txt",
+        "hard_list": "/root/splits/v1/trainadd.txt",
+        "image_size": 1024,
+        "original_count": 5464,
+        "hard_count": 1024,
+        "val_count": 1368,
+        "hard_source_weight": 0.5
+      },
+      "model": {
+        "dino_weights": "/root/autodl-tmp/aic/code2/model/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+        "yolo_weights": "/root/autodl-tmp/aic/code2/model/yolo26l_sem_stage_c_backbone.pt",
+        "interaction_indexes": [
+          4,
+          11,
+          17,
+          23
+        ],
+        "adapter_pretrain_size": 1024,
+        "adapter_conv_inplane": 64,
+        "adapter_deform_heads": 16,
+        "adapter_drop_path": 0.0,
+        "fusion_channels": 256,
+        "hidden_dim": 256,
+        "mask_dim": 256,
+        "conv_dim": 256,
+        "pixel_decoder_encoder_layers": 6,
+        "pixel_decoder_attention_heads": 8,
+        "pixel_decoder_ffn_dim": 1024,
+        "transformer_decoder_layers": 9,
+        "transformer_decoder_attention_heads": 8,
+        "transformer_decoder_ffn_dim": 2048,
+        "num_queries": 100,
+        "num_classes": 8,
+        "common_stride": 4,
+        "dropout": 0.0
+      },
+      "loss": {
+        "semantic_class_weights": [
+          0.535,
+          0.662,
+          0.948,
+          1.129,
+          2.09,
+          0.528,
+          1.062,
+          3.0
+        ],
+        "class_weight": 2.0,
+        "mask_weight": 5.0,
+        "dice_weight": 5.0,
+        "no_object_weight": 0.1,
+        "num_points": 12544,
+        "oversample_ratio": 3.0,
+        "importance_sample_ratio": 0.75
+      },
+      "training": {
+        "max_epochs": 2,
+        "patience": 8,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.05,
+        "warmup_epochs": 1,
+        "warmup_start_factor": 0.001,
+        "poly_power": 0.9,
+        "min_learning_rate": 1e-06,
+        "physical_batch_size": 2,
+        "target_effective_batch": 8,
+        "bf16": true,
+        "gradient_clip_norm": 1.0
+      },
+      "augmentation": {
+        "enabled": true,
+        "horizontal_flip_probability": 0.5,
+        "vertical_flip_probability": 0.5,
+        "rotation_probability": 0.5,
+        "color_jitter": {
+          "brightness": 0.2,
+          "contrast": 0.2,
+          "saturation": 0.2,
+          "hue": 0.04
+        },
+        "scale_range": [
+          0.9,
+          1.25
+        ],
+        "rare_crop_probability": 0.35,
+        "rare_crop_classes_official": [
+          5,
+          8
+        ],
+        "rare_crop_side": 640
+      },
+      "validation": {
+        "batch_size": 1,
+        "query_chunk": 20,
+        "loss_seed": 20261026
+      },
+      "diagnostics": {
+        "train_limit": 64,
+        "val_limit": 16
+      }
+    },
+    "file_sha256": {
+      "train_list": "714472538900be3179befdc764444cd847a0095d02d9a100c885a2030ddf6ee1",
+      "val_list": "cde69751c4ef98adc87e9422665edc211b0fa9413a2587ea345b5dddcf16a0c7",
+      "hard_list": "90be926cebcdb53c18687e3c8ae27476badbbc619f78467276eac1ce50e4f70a",
+      "dino_weights": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+      "yolo_weights": "75e3c9713a74b60725b40623c3fc4f483924b5942d5c03c4b0527709ba986885"
+    }
+  },
+  "parameter_counts": {
+    "dino_adapter": {
+      "trainable": 16654272,
+      "frozen": 0
+    },
+    "dino_backbone": {
+      "trainable": 0,
+      "frozen": 303154176
+    },
+    "yolo_backbone": {
+      "trainable": 0,
+      "frozen": 12833600
+    },
+    "fusion": {
+      "trainable": 4985856,
+      "frozen": 0
+    },
+    "decoder": {
+      "trainable": 19776457,
+      "frozen": 0
+    }
+  },
+  "training_record_counts": {
+    "original": 54,
+    "trainadd": 10
+  },
+  "validation_count": 16,
+  "training_records": [
+    [
+      "/root/train/images/6717.png",
+      "/root/train/masks/6717.png",
+      "original"
+    ],
+    [
+      "/root/train/images/1165.png",
+      "/root/train/masks/1165.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0267.png",
+      "/root/train/masks/0267.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2896.png",
+      "/root/train/masks/2896.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2582.png",
+      "/root/train/masks/2582.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2336.png",
+      "/root/train/masks/2336.png",
+      "original"
+    ],
+    [
+      "/root/train/images/1454.png",
+      "/root/train/masks/1454.png",
+      "original"
+    ],
+    [
+      "/root/train/images/1074.png",
+      "/root/train/masks/1074.png",
+      "original"
+    ],
+    [
+      "/root/train/images/5752.png",
+      "/root/train/masks/5752.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0916.png",
+      "/root/train/masks/0916.png",
+      "original"
+    ],
+    [
+      "/root/train/images/6231.png",
+      "/root/train/masks/6231.png",
+      "original"
+    ],
+    [
+      "/root/train/images/4437.png",
+      "/root/train/masks/4437.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0331.png",
+      "/root/train/masks/0331.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0310.png",
+      "/root/train/masks/0310.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0987.png",
+      "/root/train/masks/0987.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2289.png",
+      "/root/train/masks/2289.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2437.png",
+      "/root/train/masks/2437.png",
+      "original"
+    ],
+    [
+      "/root/train/images/5311.png",
+      "/root/train/masks/5311.png",
+      "original"
+    ],
+    [
+      "/root/train/images/6338.png",
+      "/root/train/masks/6338.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0281.png",
+      "/root/train/masks/0281.png",
+      "original"
+    ],
+    [
+      "/root/train/images/5925.png",
+      "/root/train/masks/5925.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2077.png",
+      "/root/train/masks/2077.png",
+      "original"
+    ],
+    [
+      "/root/train/images/6824.png",
+      "/root/train/masks/6824.png",
+      "original"
+    ],
+    [
+      "/root/train/images/5748.png",
+      "/root/train/masks/5748.png",
+      "original"
+    ],
+    [
+      "/root/train/images/4408.png",
+      "/root/train/masks/4408.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2311.png",
+      "/root/train/masks/2311.png",
+      "original"
+    ],
+    [
+      "/root/train/images/4716.png",
+      "/root/train/masks/4716.png",
+      "original"
+    ],
+    [
+      "/root/train/images/6216.png",
+      "/root/train/masks/6216.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2930.png",
+      "/root/train/masks/2930.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0076.png",
+      "/root/train/masks/0076.png",
+      "original"
+    ],
+    [
+      "/root/train/images/1656.png",
+      "/root/train/masks/1656.png",
+      "original"
+    ],
+    [
+      "/root/train/images/4443.png",
+      "/root/train/masks/4443.png",
+      "original"
+    ],
+    [
+      "/root/train/images/3590.png",
+      "/root/train/masks/3590.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2928.png",
+      "/root/train/masks/2928.png",
+      "original"
+    ],
+    [
+      "/root/train/images/1611.png",
+      "/root/train/masks/1611.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2255.png",
+      "/root/train/masks/2255.png",
+      "original"
+    ],
+    [
+      "/root/train/images/3552.png",
+      "/root/train/masks/3552.png",
+      "original"
+    ],
+    [
+      "/root/train/images/1072.png",
+      "/root/train/masks/1072.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0976.png",
+      "/root/train/masks/0976.png",
+      "original"
+    ],
+    [
+      "/root/train/images/3998.png",
+      "/root/train/masks/3998.png",
+      "original"
+    ],
+    [
+      "/root/train/images/1013.png",
+      "/root/train/masks/1013.png",
+      "original"
+    ],
+    [
+      "/root/train/images/3781.png",
+      "/root/train/masks/3781.png",
+      "original"
+    ],
+    [
+      "/root/train/images/3624.png",
+      "/root/train/masks/3624.png",
+      "original"
+    ],
+    [
+      "/root/train/images/6354.png",
+      "/root/train/masks/6354.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2785.png",
+      "/root/train/masks/2785.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0458.png",
+      "/root/train/masks/0458.png",
+      "original"
+    ],
+    [
+      "/root/train/images/4818.png",
+      "/root/train/masks/4818.png",
+      "original"
+    ],
+    [
+      "/root/train/images/5657.png",
+      "/root/train/masks/5657.png",
+      "original"
+    ],
+    [
+      "/root/train/images/1303.png",
+      "/root/train/masks/1303.png",
+      "original"
+    ],
+    [
+      "/root/train/images/3983.png",
+      "/root/train/masks/3983.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0833.png",
+      "/root/train/masks/0833.png",
+      "original"
+    ],
+    [
+      "/root/train/images/5828.png",
+      "/root/train/masks/5828.png",
+      "original"
+    ],
+    [
+      "/root/train/images/3084.png",
+      "/root/train/masks/3084.png",
+      "original"
+    ],
+    [
+      "/root/train/images/6609.png",
+      "/root/train/masks/6609.png",
+      "original"
+    ],
+    [
+      "/root/trainadd/4907.png",
+      "/root/train/masks/4907.png",
+      "trainadd"
+    ],
+    [
+      "/root/trainadd/2733.png",
+      "/root/train/masks/2733.png",
+      "trainadd"
+    ],
+    [
+      "/root/trainadd/0947.png",
+      "/root/train/masks/0947.png",
+      "trainadd"
+    ],
+    [
+      "/root/trainadd/0558.png",
+      "/root/train/masks/0558.png",
+      "trainadd"
+    ],
+    [
+      "/root/trainadd/3243.png",
+      "/root/train/masks/3243.png",
+      "trainadd"
+    ],
+    [
+      "/root/trainadd/4048.png",
+      "/root/train/masks/4048.png",
+      "trainadd"
+    ],
+    [
+      "/root/trainadd/1062.png",
+      "/root/train/masks/1062.png",
+      "trainadd"
+    ],
+    [
+      "/root/trainadd/3309.png",
+      "/root/train/masks/3309.png",
+      "trainadd"
+    ],
+    [
+      "/root/trainadd/1354.png",
+      "/root/train/masks/1354.png",
+      "trainadd"
+    ],
+    [
+      "/root/trainadd/5232.png",
+      "/root/train/masks/5232.png",
+      "trainadd"
+    ]
+  ],
+  "validation_records": [
+    [
+      "/root/train/images/0357.png",
+      "/root/train/masks/0357.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2843.png",
+      "/root/train/masks/2843.png",
+      "original"
+    ],
+    [
+      "/root/train/images/1469.png",
+      "/root/train/masks/1469.png",
+      "original"
+    ],
+    [
+      "/root/train/images/4857.png",
+      "/root/train/masks/4857.png",
+      "original"
+    ],
+    [
+      "/root/train/images/3760.png",
+      "/root/train/masks/3760.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0972.png",
+      "/root/train/masks/0972.png",
+      "original"
+    ],
+    [
+      "/root/train/images/4735.png",
+      "/root/train/masks/4735.png",
+      "original"
+    ],
+    [
+      "/root/train/images/6223.png",
+      "/root/train/masks/6223.png",
+      "original"
+    ],
+    [
+      "/root/train/images/5216.png",
+      "/root/train/masks/5216.png",
+      "original"
+    ],
+    [
+      "/root/train/images/6362.png",
+      "/root/train/masks/6362.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0154.png",
+      "/root/train/masks/0154.png",
+      "original"
+    ],
+    [
+      "/root/train/images/5367.png",
+      "/root/train/masks/5367.png",
+      "original"
+    ],
+    [
+      "/root/train/images/4527.png",
+      "/root/train/masks/4527.png",
+      "original"
+    ],
+    [
+      "/root/train/images/5962.png",
+      "/root/train/masks/5962.png",
+      "original"
+    ],
+    [
+      "/root/train/images/3777.png",
+      "/root/train/masks/3777.png",
+      "original"
+    ],
+    [
+      "/root/train/images/6508.png",
+      "/root/train/masks/6508.png",
+      "original"
+    ]
+  ],
+  "expected_source_weight": 0.921875,
+  "steps_per_epoch": 8,
+  "torch": "2.8.0+cu128",
+  "python": "3.12.3",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "diagnostic_run": true
+}

@@ -1,0 +1,163 @@
+usage: train_sam31_aic.py [-h] [--checkpoint CHECKPOINT]
+                          [--prompts-json PROMPTS_JSON]
+                          [--dataset-root DATASET_ROOT]
+                          [--train-split TRAIN_SPLIT] [--val-split VAL_SPLIT]
+                          [--aic-quality-manifest AIC_QUALITY_MANIFEST]
+                          [--primary-source {aic,general,pseudo}]
+                          [--general-train-manifest GENERAL_TRAIN_MANIFEST]
+                          [--general-val-manifest GENERAL_VAL_MANIFEST]
+                          [--primary-pseudo-label-manifest PRIMARY_PSEUDO_LABEL_MANIFEST]
+                          [--val-pseudo-label-manifest VAL_PSEUDO_LABEL_MANIFEST]
+                          [--output-dir OUTPUT_DIR] [--stage {A,B,C,D,E}]
+                          [--loss-stage {stage1,lovasz,boundary,stage2}]
+                          [--class-weight-profile {sqrt_inv,mild,uniform}]
+                          [--class-weights CLASS_WEIGHTS]
+                          [--ce-weight CE_WEIGHT] [--dice-weight DICE_WEIGHT]
+                          [--binary-weight BINARY_WEIGHT]
+                          [--presence-weight PRESENCE_WEIGHT]
+                          [--lovasz-weight LOVASZ_WEIGHT]
+                          [--boundary-weight BOUNDARY_WEIGHT]
+                          [--hard-pixel-fraction HARD_PIXEL_FRACTION]
+                          [--pcgrad-buckets PCGRAD_BUCKETS]
+                          [--pcgrad-probe-block-count PCGRAD_PROBE_BLOCK_COUNT]
+                          [--pcgrad-conflict-cosine-threshold PCGRAD_CONFLICT_COSINE_THRESHOLD]
+                          [--pcgrad-anchor-class PCGRAD_ANCHOR_CLASS]
+                          [--ema-decay EMA_DECAY]
+                          [--distill-teacher DISTILL_TEACHER]
+                          [--distill-weight DISTILL_WEIGHT]
+                          [--distill-temperature DISTILL_TEMPERATURE]
+                          [--distill-keep-only] [--device DEVICE]
+                          [--batch-size BATCH_SIZE] [--grad-accum GRAD_ACCUM]
+                          [--num-workers NUM_WORKERS] [--epochs EPOCHS]
+                          [--max-steps MAX_STEPS] [--max-images MAX_IMAGES]
+                          [--max-val-images MAX_VAL_IMAGES] [--smoke]
+                          [--no-augment]
+                          [--augmentation-profile {light,domain}]
+                          [--rare-aware-sampling]
+                          [--samples-per-epoch SAMPLES_PER_EPOCH]
+                          [--rare-aware-crop]
+                          [--supplement-source {none,aic_repeat,loveda,pseudo}]
+                          [--supplement-fraction SUPPLEMENT_FRACTION]
+                          [--supplement-loss-weight SUPPLEMENT_LOSS_WEIGHT]
+                          [--supplement-class-ids SUPPLEMENT_CLASS_IDS]
+                          [--pseudo-label-manifest PSEUDO_LABEL_MANIFEST]
+                          [--pseudo-no-augment]
+                          [--pseudo-soft-loss-weight PSEUDO_SOFT_LOSS_WEIGHT]
+                          [--pseudo-soft-full-pixels]
+                          [--loveda-train-zip LOVEDA_TRAIN_ZIP]
+                          [--loveda-manifest LOVEDA_MANIFEST]
+                          [--use-fpn-context] [--use-deep-fpn-refiner]
+                          [--use-direct-semantic-head] [--use-highres-refiner]
+                          [--train-new-head-only] [--train-deep-fpn-only]
+                          [--train-refinement-heads-only]
+                          [--train-semantic-stack-only]
+                          [--warmup-steps WARMUP_STEPS]
+                          [--min-lr-ratio MIN_LR_RATIO] [--lr-scale LR_SCALE]
+                          [--patience PATIENCE] [--min-delta MIN_DELTA]
+                          [--seed SEED] [--init-from INIT_FROM]
+                          [--resume RESUME] [--no-save-optimizer]
+                          [--save-final-checkpoint] [--log-every LOG_EVERY]
+
+Stage A/E1 supervised SAM3.1 fine-tuning entry point for AIC.
+
+options:
+  -h, --help            show this help message and exit
+  --checkpoint CHECKPOINT
+  --prompts-json PROMPTS_JSON
+  --dataset-root DATASET_ROOT
+  --train-split TRAIN_SPLIT
+  --val-split VAL_SPLIT
+  --aic-quality-manifest AIC_QUALITY_MANIFEST
+  --primary-source {aic,general,pseudo}
+  --general-train-manifest GENERAL_TRAIN_MANIFEST
+  --general-val-manifest GENERAL_VAL_MANIFEST
+  --primary-pseudo-label-manifest PRIMARY_PSEUDO_LABEL_MANIFEST
+                        Use a pseudo-label manifest as the primary training
+                        source. This is intended for explicitly transductive
+                        final fitting.
+  --val-pseudo-label-manifest VAL_PSEUDO_LABEL_MANIFEST
+                        Optional pseudo-label manifest used only for pseudo-
+                        fit diagnostics when --primary-source=pseudo.
+  --output-dir OUTPUT_DIR
+  --stage {A,B,C,D,E}
+  --loss-stage {stage1,lovasz,boundary,stage2}
+  --class-weight-profile {sqrt_inv,mild,uniform}
+  --class-weights CLASS_WEIGHTS
+                        Optional comma-separated CE weights for class IDs
+                        1..8. Overrides --class-weight-profile.
+  --ce-weight CE_WEIGHT
+  --dice-weight DICE_WEIGHT
+  --binary-weight BINARY_WEIGHT
+  --presence-weight PRESENCE_WEIGHT
+  --lovasz-weight LOVASZ_WEIGHT
+  --boundary-weight BOUNDARY_WEIGHT
+  --hard-pixel-fraction HARD_PIXEL_FRACTION
+  --pcgrad-buckets PCGRAD_BUCKETS
+                        Semicolon-separated class buckets for shared-parameter
+                        PCGrad, for example '1;2,3,4,5,6;7;8'. Disabled by
+                        default.
+  --pcgrad-probe-block-count PCGRAD_PROBE_BLOCK_COUNT
+  --pcgrad-conflict-cosine-threshold PCGRAD_CONFLICT_COSINE_THRESHOLD
+                        Project only bucket pairs with cosine below this
+                        value.
+  --pcgrad-anchor-class PCGRAD_ANCHOR_CLASS
+                        Preserve the singleton bucket containing this class
+                        and project other buckets only against it; 0 keeps
+                        symmetric PCGrad.
+  --ema-decay EMA_DECAY
+                        EMA decay for trainable parameters; 0 disables EMA.
+  --distill-teacher DISTILL_TEACHER
+  --distill-weight DISTILL_WEIGHT
+  --distill-temperature DISTILL_TEMPERATURE
+  --distill-keep-only   Apply teacher KL only to quality-weight 1.0 samples.
+  --device DEVICE
+  --batch-size BATCH_SIZE
+  --grad-accum GRAD_ACCUM
+  --num-workers NUM_WORKERS
+  --epochs EPOCHS
+  --max-steps MAX_STEPS
+  --max-images MAX_IMAGES
+  --max-val-images MAX_VAL_IMAGES
+  --smoke
+  --no-augment
+  --augmentation-profile {light,domain}
+  --rare-aware-sampling
+  --samples-per-epoch SAMPLES_PER_EPOCH
+  --rare-aware-crop
+  --supplement-source {none,aic_repeat,loveda,pseudo}
+  --supplement-fraction SUPPLEMENT_FRACTION
+  --supplement-loss-weight SUPPLEMENT_LOSS_WEIGHT
+  --supplement-class-ids SUPPLEMENT_CLASS_IDS
+  --pseudo-label-manifest PSEUDO_LABEL_MANIFEST
+  --pseudo-no-augment   Keep pseudo image and stored teacher probabilities
+                        aligned.
+  --pseudo-soft-loss-weight PSEUDO_SOFT_LOSS_WEIGHT
+                        Entropy-weighted KL coefficient for stored pseudo
+                        probabilities.
+  --pseudo-soft-full-pixels
+                        Apply uncertainty-weighted soft KL to every pseudo-
+                        label pixel. By default KL is restricted to accepted
+                        hard-anchor pixels.
+  --loveda-train-zip LOVEDA_TRAIN_ZIP
+  --loveda-manifest LOVEDA_MANIFEST
+  --use-fpn-context
+  --use-deep-fpn-refiner
+  --use-direct-semantic-head
+  --use-highres-refiner
+  --train-new-head-only
+  --train-deep-fpn-only
+  --train-refinement-heads-only
+  --train-semantic-stack-only
+  --warmup-steps WARMUP_STEPS
+  --min-lr-ratio MIN_LR_RATIO
+  --lr-scale LR_SCALE
+  --patience PATIENCE
+  --min-delta MIN_DELTA
+  --seed SEED
+  --init-from INIT_FROM
+  --resume RESUME
+  --no-save-optimizer
+  --save-final-checkpoint
+                        Write checkpoint_final.pt from final (EMA, when
+                        enabled) weights.
+  --log-every LOG_EVERY

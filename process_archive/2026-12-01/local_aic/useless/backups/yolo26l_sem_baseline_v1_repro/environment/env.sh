@@ -1,0 +1,9 @@
+export AIC_ROOT=/root/autodl-tmp/aic
+export AIC_CODE=/root/autodl-tmp/aic/code
+export PATH=/root/autodl-tmp/aic/code/.venv/bin:/root/miniconda3/bin:$PATH
+export PYTHONPATH=/root/autodl-tmp/aic/code${PYTHONPATH:+:$PYTHONPATH}
+export XDG_CACHE_HOME=/root/autodl-tmp/aic/code/.cache
+export HF_HOME=/root/autodl-tmp/aic/code/.cache/huggingface
+export TORCH_HOME=/root/autodl-tmp/aic/code/.cache/torch
+export PIP_CACHE_DIR=/root/autodl-tmp/aic/code/.cache/pip
+export YOLO_CONFIG_DIR=/root/autodl-tmp/aic/code/.cache/ultralytics

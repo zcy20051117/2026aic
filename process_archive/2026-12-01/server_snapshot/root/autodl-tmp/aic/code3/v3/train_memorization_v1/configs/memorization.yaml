@@ -1,0 +1,111 @@
+schema_version: 1
+seed: 42
+data:
+  images_dir: /root/test_3/images
+  masks_dir: /root/autodl-tmp/aic/code3/v3/data/masks
+  image_size: 1024
+  hard_source_weight: 1.0
+model:
+  dino_weights: /root/autodl-tmp/aic/code2/model/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
+  interaction_indexes:
+  - 5
+  - 11
+  - 17
+  - 23
+  adapter_pretrain_size: 1024
+  adapter_conv_inplane: 64
+  adapter_deform_heads: 16
+  adapter_drop_path: 0.0
+  fusion_channels: 256
+  hidden_dim: 256
+  mask_dim: 256
+  conv_dim: 256
+  pixel_decoder_encoder_layers: 6
+  pixel_decoder_attention_heads: 8
+  pixel_decoder_ffn_dim: 1024
+  transformer_decoder_layers: 9
+  transformer_decoder_attention_heads: 8
+  transformer_decoder_ffn_dim: 2048
+  num_queries: 100
+  num_classes: 8
+  common_stride: 4
+  dropout: 0.0
+  encoder: dino
+  block_fusion_groups:
+  - - 4
+    - 5
+    - 6
+  - - 10
+    - 11
+    - 12
+  - - 16
+    - 17
+    - 18
+  - - 21
+    - 22
+    - 23
+loss:
+  semantic_class_weights:
+  - 0.535
+  - 0.662
+  - 0.948
+  - 1.129
+  - 2.09
+  - 0.528
+  - 1.062
+  - 3.0
+  class_weight: 2.0
+  mask_weight: 5.0
+  dice_weight: 5.0
+  no_object_weight: 0.1
+  num_points: 12544
+  oversample_ratio: 3.0
+  importance_sample_ratio: 0.75
+training:
+  initial_checkpoint: /root/autodl-tmp/aic/code2/loveda/outputs/dino25_loveda15_w11/last.pt
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 0.0001
+  backbone_learning_rate: 1.0e-05
+  max_epochs: 20
+  optimizer: AdamW
+  scheduler: cosine
+  min_lr_ratio: 0.1
+  weight_decay: 0.0
+  mixed_precision: bf16
+  num_workers: 4
+  gradient_clip_norm: 1.0
+  checkpoint_every: 5
+  log_every_steps: 20
+  device: cuda
+  gradient_checkpointing: true
+  batchnorm_mode: train_running_stats
+  label_smoothing: 0.0
+  ema: false
+  early_stopping: false
+augmentation:
+  enabled: false
+validation:
+  batch_size: 1
+  query_chunk: 20
+  loss_seed: 20261026
+diagnostics:
+  train_limit: null
+  val_limit: null
+evaluation:
+  schedule:
+    13: sample300
+    16: sample300
+    19: sample1797
+    20: sample1797
+  batch_size: 1
+  query_chunk: 20
+  visualize_all: true
+  visualization_side: 512
+provenance:
+  mask_zip: /root/autodl-tmp/aic/code3/v3/test3_submission.zip
+  mask_zip_sha256: 223fd34a07ae245e3451c3ebedfd0741b636c979eb661ec168d6372dc1893ab1
+  target_description: Prediction masks mixed with partially substituted LoveDA ground
+    truth; not independent ground-truth validation.
+  source_checkpoint_sha256: 762a09acddb463c717e0c5e52f0a343bb6411c33bea1046814260a9a96da1422
+  backbone_sha256: 8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035

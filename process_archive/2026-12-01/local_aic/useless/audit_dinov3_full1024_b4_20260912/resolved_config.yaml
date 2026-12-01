@@ -1,0 +1,65 @@
+version: dinov3_vitl16_dinotxt_zero_v2
+paths:
+  aic_root: /root/autodl-tmp/aic
+  code3_root: /root/autodl-tmp/aic/code3
+  zero_root: /root/autodl-tmp/aic/code3/zero
+  output_root: /root/autodl-tmp/aic/code3/zero/outputs
+  cache_root: /root/autodl-tmp/aic/code3/.cache/torch/hub
+  official_repo: /root/autodl-tmp/aic/code3/models/dinov3-main
+  hf_backbone: /root/autodl-tmp/aic/code3/models/dinov3/model.safetensors
+  val_list: /root/autodl-tmp/aic/splits/v1/val.txt
+  fold_assignment: /root/autodl-tmp/aic/splits/v1/fold_assignment.csv
+  split_root: /root/autodl-tmp/aic/splits/v1
+  val_images: /root/autodl-tmp/aic/code/data_views/split_v1/images/val
+  val_masks: /root/autodl-tmp/aic/train/masks
+  train_images: /root/autodl-tmp/aic/train/images
+  train_masks: /root/autodl-tmp/aic/train/masks
+  test1_root: /root/autodl-tmp/aic/test_1
+  common_code: /root/autodl-tmp/aic/code
+  official_manifest: /root/autodl-tmp/aic/code/official_data_manifest.json
+  baseline_metrics: /root/autodl-tmp/aic/code/outputs/train/yolo26l_sem_baseline_v1/best_metrics.json
+weights:
+  backbone:
+    path: /root/autodl-tmp/aic/code3/models/dinov3/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
+    sha256: 8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035
+  dinotxt:
+    path: /root/autodl-tmp/aic/code3/models/dinov3/dinov3_vitl16_dinotxt_vision_head_and_text_encoder-a442d8f5.pth
+    sha256: a442d8f52a3a7ad715bf6b7d8117fb3a84d54249389b0a13f6956cd0d2eca4f0
+  bpe:
+    path: /root/autodl-tmp/aic/code3/models/dinov3/bpe_simple_vocab_16e6.txt.gz
+    sha256: 924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a
+  hf_backbone:
+    path: /root/autodl-tmp/aic/code3/models/dinov3/model.safetensors
+    sha256: dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179
+model:
+  identity: facebook/dinov3-vitl16-pretrain-lvd1689m
+  architecture: ViT-L/16
+  pretraining: LVD-1689M
+  embedding_dim: 1024
+  patch_size: 16
+  zero_shot_extension: dinov3_vitl16_dinotxt_tet1280d20h24l
+validation:
+  split: Fold0
+  formal_image_count: 1399
+  smoke_limit: 8
+  sample_count: 32
+  sample_seed: 20260912
+inference:
+  class_names:
+  - background
+  - building
+  - road
+  - water
+  - barren land
+  - vegetation
+  - agricultural land
+  - vehicle
+  mode: whole
+  input_size: 1024
+  logit_upsample: bilinear
+  normalization: imagenet
+  prompt_template_count: 80
+  device: cuda:0
+  batch_size: 4
+  tta: false
+  ensemble: false

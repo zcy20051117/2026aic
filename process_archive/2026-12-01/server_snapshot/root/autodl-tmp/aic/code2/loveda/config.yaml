@@ -1,0 +1,27 @@
+extends: ../configs/dino_full35.yaml
+training:
+  output_dir: loveda/outputs/dino25_loveda10
+  initial_checkpoint: outputs/dino_single_full35/last_epoch025_before_resume.pth
+  max_epochs: 10
+  patience: null
+  learning_rate: 0.00001
+  min_learning_rate: 0.000001
+  warmup_epochs: 0
+  warmup_steps: 250
+  warmup_start_factor: 0.1
+  physical_batch_size: 2
+  target_effective_batch: 8
+  num_workers: 4
+  log_every_steps: 20
+validation:
+  enabled: false
+loveda:
+  original_manifest: /root/autodl-tmp/aic/code2/outputs/dino_single_full35/run_manifest.json
+  root: /root/loveda/val/Val
+  prepared_manifest: /root/autodl-tmp/aic/code2/loveda/data_manifest.json
+  source_weights:
+    train_no_car: 0.35
+    train_car: 0.7
+    trainadd: 0.5
+    loveda: 1.0
+  diagnostic_steps_per_epoch: null

@@ -1,0 +1,251 @@
+{
+  "unique_source_counts": {
+    "train_no_car": 5037,
+    "train_car": 1795,
+    "trainadd": 1024,
+    "loveda": 1669
+  },
+  "visited_source_counts": {
+    "train_no_car": 8,
+    "loveda": 3,
+    "trainadd": 2,
+    "train_car": 3
+  },
+  "samples": 16,
+  "steps": 2,
+  "full_steps": 1215,
+  "unique_records_visited": 16,
+  "composition_order": [
+    "train_no_car",
+    "train_car",
+    "trainadd",
+    "loveda"
+  ],
+  "compositions": [
+    {
+      "counts": [
+        4,
+        1,
+        1,
+        2
+      ],
+      "windows": 1
+    },
+    {
+      "counts": [
+        4,
+        2,
+        1,
+        1
+      ],
+      "windows": 1
+    }
+  ],
+  "weights": {
+    "train_no_car": 0.35,
+    "train_car": 0.7,
+    "trainadd": 0.5,
+    "loveda": 1.0
+  },
+  "source_normalizer": 0.5562499999999999,
+  "physical_batch_size": 2,
+  "accumulation_steps": 4,
+  "max_epochs": 2,
+  "total_optimizer_steps": 4,
+  "validation_enabled": false,
+  "output": "/root/autodl-tmp/aic/code2/loveda/checks/runtime_20261030_045349_239310/training",
+  "signature": {
+    "config": {
+      "schema_version": 1,
+      "seed": 42,
+      "data": {
+        "images_dir": "/root/train/images",
+        "masks_dir": "/root/train/masks",
+        "hard_images_dir": "/root/trainadd",
+        "train_list": "/root/splits/v1/train.txt",
+        "val_list": "/root/splits/v1/val.txt",
+        "hard_list": "/root/splits/v1/trainadd.txt",
+        "image_size": 1024,
+        "original_count": 5464,
+        "hard_count": 1024,
+        "val_count": 1368,
+        "hard_source_weight": 0.5,
+        "split_mode": "full"
+      },
+      "model": {
+        "dino_weights": "/root/autodl-tmp/aic/code2/model/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+        "yolo_weights": null,
+        "interaction_indexes": [
+          5,
+          11,
+          17,
+          23
+        ],
+        "adapter_pretrain_size": 1024,
+        "adapter_conv_inplane": 64,
+        "adapter_deform_heads": 16,
+        "adapter_drop_path": 0.0,
+        "fusion_channels": 256,
+        "hidden_dim": 256,
+        "mask_dim": 256,
+        "conv_dim": 256,
+        "pixel_decoder_encoder_layers": 6,
+        "pixel_decoder_attention_heads": 8,
+        "pixel_decoder_ffn_dim": 1024,
+        "transformer_decoder_layers": 9,
+        "transformer_decoder_attention_heads": 8,
+        "transformer_decoder_ffn_dim": 2048,
+        "num_queries": 100,
+        "num_classes": 8,
+        "common_stride": 4,
+        "dropout": 0.0,
+        "encoder": "dino",
+        "block_fusion_groups": [
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            10,
+            11,
+            12
+          ],
+          [
+            16,
+            17,
+            18
+          ],
+          [
+            21,
+            22,
+            23
+          ]
+        ]
+      },
+      "loss": {
+        "semantic_class_weights": [
+          0.535,
+          0.662,
+          0.948,
+          1.129,
+          2.09,
+          0.528,
+          1.062,
+          3.0
+        ],
+        "class_weight": 2.0,
+        "mask_weight": 5.0,
+        "dice_weight": 5.0,
+        "no_object_weight": 0.1,
+        "num_points": 12544,
+        "oversample_ratio": 3.0,
+        "importance_sample_ratio": 0.75
+      },
+      "training": {
+        "max_epochs": 2,
+        "patience": null,
+        "learning_rate": 1e-05,
+        "weight_decay": 0.05,
+        "warmup_epochs": 0,
+        "warmup_start_factor": 0.1,
+        "poly_power": 0.9,
+        "min_learning_rate": 1e-06,
+        "physical_batch_size": 2,
+        "target_effective_batch": 8,
+        "bf16": true,
+        "gradient_clip_norm": 1.0,
+        "initial_checkpoint": "/root/autodl-tmp/aic/code2/outputs/dino_single_full35/last_epoch025_before_resume.pth",
+        "warmup_steps": 1
+      },
+      "augmentation": {
+        "enabled": true,
+        "horizontal_flip_probability": 0.5,
+        "vertical_flip_probability": 0.5,
+        "rotation_probability": 0.5,
+        "color_jitter": {
+          "brightness": 0.2,
+          "contrast": 0.2,
+          "saturation": 0.2,
+          "hue": 0.04
+        },
+        "scale_range": [
+          0.9,
+          1.25
+        ],
+        "rare_crop_probability": 0.35,
+        "rare_crop_classes_official": [
+          5,
+          8
+        ],
+        "rare_crop_side": 640
+      },
+      "validation": {
+        "batch_size": 1,
+        "query_chunk": 20,
+        "loss_seed": 20261026,
+        "enabled": false
+      },
+      "diagnostics": {
+        "train_limit": null,
+        "val_limit": null
+      },
+      "loveda": {
+        "original_manifest": "/root/autodl-tmp/aic/code2/outputs/dino_single_full35/run_manifest.json",
+        "root": "/root/loveda/val/Val",
+        "prepared_manifest": "/root/autodl-tmp/aic/code2/loveda/data_manifest.json",
+        "source_weights": {
+          "train_no_car": 0.35,
+          "train_car": 0.7,
+          "trainadd": 0.5,
+          "loveda": 1.0
+        },
+        "diagnostic_steps_per_epoch": 2
+      }
+    },
+    "file_sha256": {
+      "train_list": "714472538900be3179befdc764444cd847a0095d02d9a100c885a2030ddf6ee1",
+      "val_list": "cde69751c4ef98adc87e9422665edc211b0fa9413a2587ea345b5dddcf16a0c7",
+      "hard_list": "90be926cebcdb53c18687e3c8ae27476badbbc619f78467276eac1ce50e4f70a",
+      "dino_weights": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+      "loveda_manifest": "eaa23efc6a9b96aebd3454fa7df885670e17307e2aaa6e15714ec41a17a8f6bc",
+      "initial_checkpoint": "39647a45dab150f6ec97ff9f144186a5e46c7508b29268d175a300bec0876b42"
+    }
+  },
+  "initialization": {
+    "path": "/root/autodl-tmp/aic/code2/outputs/dino_single_full35/last_epoch025_before_resume.pth",
+    "epoch": 25,
+    "tensors_loaded": 496,
+    "sha256": "39647a45dab150f6ec97ff9f144186a5e46c7508b29268d175a300bec0876b42",
+    "optimizer": "fresh AdamW",
+    "scheduler": "fresh warmup and polynomial decay"
+  },
+  "parameter_counts": {
+    "dino_adapter": {
+      "trainable": 16654284,
+      "frozen": 0
+    },
+    "dino_backbone": {
+      "trainable": 0,
+      "frozen": 303154176
+    },
+    "projection": {
+      "trainable": 1050624,
+      "frozen": 0
+    },
+    "decoder": {
+      "trainable": 19776457,
+      "frozen": 0
+    }
+  },
+  "source_hashes": {
+    "__init__.py": "35ae9c6e3af1554c0903fd4f790c4d48af75f5b871adf1a679adf373f0bd0f71",
+    "data.py": "39f02f17dfa90521eb7234ae9c31bda13092ac4cf47eb4b528f79be41c892ea4",
+    "losses.py": "fa982eb3c71a6fbb7da8198ee659ff235bea5a1b6789349ce8aefc8bc5571664",
+    "sampler.py": "5b1d86cbdb7456fedfa79b0564b54e04078048249d1175f4827e19612e8970d7",
+    "tests/test_training.py": "cfcc3ac96ba799ca44374bc93bf9938c3645cbd14282e191253cd9c771d7928b",
+    "train.py": "ef95ae1119205e945fde3257fb264b933bf8e229483413999b51c78481bfaa21",
+    "verify.py": "4726768e1c0b7e7bd82638a1a4aa4460997baee3175fa05ffc5a3cedf355bb68"
+  },
+  "diagnostic_run": true
+}

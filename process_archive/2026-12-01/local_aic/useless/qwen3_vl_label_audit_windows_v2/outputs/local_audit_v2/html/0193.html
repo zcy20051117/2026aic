@@ -1,0 +1,2433 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>标签审查</title><style>body{font-family:system-ui,sans-serif;margin:24px;line-height:1.6;background:#f8f9fb;color:#20232a}article{background:white;padding:18px;margin:18px 0;border:1px solid #ddd;border-radius:8px}.views{display:flex;gap:10px;flex-wrap:wrap}.views figure{margin:0;flex:1;min-width:230px;max-width:32%}img{width:100%;height:auto}pre{white-space:pre-wrap;word-break:break-word}a{color:#245898}.muted{color:#555}nav a{margin-right:12px}</style><body><h1>标签审查 · 193/204</h1><p>按复核优先级排列。分数为未校准主观标签可信度，不是像素准确率；无分数不等于零分。点击图片看原尺寸。</p><nav><a href="../index.html">总览</a><a href="0192.html">上一页</a><a href="0194.html">下一页</a></nav><article><h2>2079.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>主视图显示上半部为带黄线划线的混凝土停车场（应属Road=3或Barren=5），下半部为植被覆盖区含灌木、乔木及小型铺装活动区；mask将上半部全标为Background=1、下半部全标为Vegetation=6。停车场区域明显非Background（Background通常指裸土/碎石等无结构地表，而此处为人工硬化路面且有明确标线），存在大范围错类风险；另D3/D4处可见小片浅灰铺装地与疑似滑梯设施，未被单独标注，但因面积小且无明确类别定义，暂不视为漏标。审查基于可见影像特征，未依赖颜色合理性。</p><div class="views"><figure><a href="../items/73f721ba91a7d14eb4ee/46b5ef1676762a32507e/views/rgb.png" target="_blank" rel="noopener"><img src="../items/73f721ba91a7d14eb4ee/46b5ef1676762a32507e/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/73f721ba91a7d14eb4ee/46b5ef1676762a32507e/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/73f721ba91a7d14eb4ee/46b5ef1676762a32507e/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/73f721ba91a7d14eb4ee/46b5ef1676762a32507e/views/overlay.png" target="_blank" rel="noopener"><img src="../items/73f721ba91a7d14eb4ee/46b5ef1676762a32507e/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/73f721ba91a7d14eb4ee/46b5ef1676762a32507e/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;high&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;主视图显示上半部为带黄线划线的混凝土停车场（应属Road=3或Barren=5），下半部为植被覆盖区含灌木、乔木及小型铺装活动区；mask将上半部全标为Background=1、下半部全标为Vegetation=6。停车场区域明显非Background（Background通常指裸土/碎石等无结构地表，而此处为人工硬化路面且有明确标线），存在大范围错类风险；另D3/D4处可见小片浅灰铺装地与疑似滑梯设施，未被单独标注，但因面积小且无明确类别定义，暂不视为漏标。审查基于可见影像特征，未依赖颜色合理性。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.6,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;原图A1-A4区域为带黄色标线的混凝土停车场，属人工硬化道路设施，不应归为Background；Background=1通常对应无结构裸露地表（如土路、碎石地），而该区域具备典型Road特征（平整、标线、车辆停放功能）。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;B2-D4区域植被覆盖清晰，包括草坪、灌木丛、乔木冠层，与Vegetation=6语义一致；颜色与纹理均支持该标注。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;high&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: 3,
+      &quot;bbox_1000&quot;: [
+        0,
+        0,
+        1000,
+        400
+      ],
+      &quot;location&quot;: &quot;图像上半部整个停车场区域（A1–A4, B1–B4上半部分）&quot;,
+      &quot;evidence&quot;: &quot;原图可见连续灰色混凝土铺装面，表面有清晰黄色停车标线（如‘A1’‘B1’格内标线）、局部油渍与轮胎痕迹；符合Road=3的典型人工交通/停车设施特征；非Background=1所指代的无结构自然地表。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该区域是否应标注为Road=3；若当地规范将停车场统一归入Barren=5，需提供依据；否则当前标为Background=1属明显错类。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 7,
+      &quot;bbox_1000&quot;: [
+        720,
+        680,
+        860,
+        760
+      ],
+      &quot;location&quot;: &quot;D4右下角圆形铺地区域内，含木质结构与滑梯&quot;,
+      &quot;evidence&quot;: &quot;原图D4处有一小型圆形铺装场地（浅灰），中央设木质儿童游乐设施（滑梯+支架），周围为草地；该区域既非纯Vegetation也非Background，可能属于Agricultural=7（若为农用附属设施）或需新增类别；但因无规范定义，仅作疑似漏标提示。&quot;,
+      &quot;review_action&quot;: &quot;请确认该设施性质：若为公园/社区休闲设施，当前未标注属合理（可归入Background或忽略）；若属农业附属用地（如果园管理区），建议补充Agricultural=7标签。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;无法确认当地对‘停车场’的官方归类是Road=3还是Barren=5；缺乏额外标注规范，故不能断定唯一正确类别。&quot;,
+    &quot;D4处小型铺装区面积小、细节有限，无法可靠判断其土地利用类型，仅基于可见结构提出疑点。&quot;,
+    &quot;未见任何Vehicle=8目标（如汽车），mask中无Vehicle标注符合影像事实；不构成问题。&quot;
+  ]
+}</pre></details><a href="../items/73f721ba91a7d14eb4ee/46b5ef1676762a32507e/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2080.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、道路（黄）、植被（绿）、裸地（棕）、背景（灰）分布基本符合原图结构；但存在局部疑似错标与边界偏移，尤其在施工区与林下区域。受限于影像分辨率（1024×1024），微小目标与细边界无法精判；未提供额外标注规范，故对休耕地、未完工建筑等不作归类推断。</p><div class="views"><figure><a href="../items/7c62b76d0e004ea80bfb/b89b688ad8b2e4656fdd/views/rgb.png" target="_blank" rel="noopener"><img src="../items/7c62b76d0e004ea80bfb/b89b688ad8b2e4656fdd/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/7c62b76d0e004ea80bfb/b89b688ad8b2e4656fdd/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/7c62b76d0e004ea80bfb/b89b688ad8b2e4656fdd/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/7c62b76d0e004ea80bfb/b89b688ad8b2e4656fdd/views/overlay.png" target="_blank" rel="noopener"><img src="../items/7c62b76d0e004ea80bfb/b89b688ad8b2e4656fdd/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/7c62b76d0e004ea80bfb/b89b688ad8b2e4656fdd/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、道路（黄）、植被（绿）、裸地（棕）、背景（灰）分布基本符合原图结构；但存在局部疑似错标与边界偏移，尤其在施工区与林下区域。受限于影像分辨率（1024×1024），微小目标与细边界无法精判；未提供额外标注规范，故对休耕地、未完工建筑等不作归类推断。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域主要为铺装广场、空地及部分屋顶阴影，与Background定义相符；无明显应属其他类的误标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.88,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;大型圆形/弧形建筑屋顶（如D2区）被标为Building合理；但A2区大面积裸土施工场被标为Building（红），实际为未完工基坑与堆土，更可能属Barren；需人工确认是否按‘有建筑轮廓即标Building’处理。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;黄色线状区域对应清晰道路（如C3-D4交叉口主干道），宽度与走向匹配；局部窄巷（如B3小段）亦被覆盖，无明显漏标或错配。&quot;
+    },
+    {
+      &quot;class_id&quot;: 5,
+      &quot;confidence&quot;: 0.78,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;A2区大片棕褐色区域（约1/4图像上部）标为Barren，但原图可见规整条带状裸土与施工机械痕迹，可能含临时堆放/作业面；若规范未明确施工地归属，则此处存在定义模糊风险。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.82,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;绿色斑块多位于建筑间隙树丛（如B3、C3），符合Vegetation；但部分绿色区域紧贴道路边缘且呈狭长条带（如B3右侧），疑似林下小径或裸土缝隙，边界易与Road/Barren混淆，存在轻微边界偏移可能。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 2,
+      &quot;suggested_class_id&quot;: 5,
+      &quot;bbox_1000&quot;: [
+        100,
+        0,
+        500,
+        250
+      ],
+      &quot;location&quot;: &quot;图像左上部A2区域，大型施工场地&quot;,
+      &quot;evidence&quot;: &quot;原图A2区为裸露黄土、挖掘机作业痕迹及临时围挡，无完整屋顶或墙体结构；mask将其标为红色（Building），但实际为未建成状态的基坑与堆土场，视觉上更接近Barren（棕）类别。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实A2区施工场地是否应归为Building（按结构轮廓）或Barren（按地表状态）；若无明确规范，建议标注争议并记录。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 6,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        550,
+        300,
+        650,
+        400
+      ],
+      &quot;location&quot;: &quot;B3格内右下角植被斑块&quot;,
+      &quot;evidence&quot;: &quot;原图中该处为树冠边缘与铺装地面交界，mask绿色（Vegetation）边界锯齿状且略微溢出至灰色路面；实际树影与地表过渡自然，边界应更平滑内收。&quot;,
+      &quot;review_action&quot;: &quot;请人工核对B3区该植被斑块边界是否需微调以匹配真实树冠投影范围。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        80,
+        430,
+        100,
+        450
+      ],
+      &quot;location&quot;: &quot;B1格左侧道路旁停放小型白色物体&quot;,
+      &quot;evidence&quot;: &quot;原图B1左边缘道路旁可见一白色矩形小目标（约2×1像素），形态类似小型汽车；mask中该位置为Background（灰），未标记Vehicle（紫）。因尺寸过小且无清晰特征，无法100%确认为Vehicle，但具备疑似车辆外形。&quot;,
+      &quot;review_action&quot;: &quot;请人工放大B1左边缘确认该白色小目标是否为汽车；若确认则建议补充Vehicle标签，否则维持现状。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率有限（1024×1024），无法可靠区分林下小径、阴影与裸土；&quot;,
+    &quot;未提供施工地、未完工建筑、休耕地等的官方归类细则，故对A2区等争议区域仅提疑点不作定论；&quot;,
+    &quot;Vehicle类仅认汽车，图中无明确可辨识汽车，微小目标无法确认；&quot;,
+    &quot;所有坐标基于归一化1000尺度，定位为粗略指引，非亚像素级精确。&quot;
+  ]
+}</pre></details><a href="../items/7c62b76d0e004ea80bfb/b89b688ad8b2e4656fdd/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2082.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、道路（黄）、植被（绿）和背景（灰）区域基本对应；但存在多处疑似将道路误标为Background、部分植被被漏标或错标为Barren的局部问题。受限于影像分辨率（约1m/pixel），细小车辆、林下路径及边缘过渡区难以精判，未发现明显多标或大范围错配。</p><div class="views"><figure><a href="../items/783741c3a356e5792d1d/a77f8357339469d203b3/views/rgb.png" target="_blank" rel="noopener"><img src="../items/783741c3a356e5792d1d/a77f8357339469d203b3/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/783741c3a356e5792d1d/a77f8357339469d203b3/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/783741c3a356e5792d1d/a77f8357339469d203b3/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/783741c3a356e5792d1d/a77f8357339469d203b3/views/overlay.png" target="_blank" rel="noopener"><img src="../items/783741c3a356e5792d1d/a77f8357339469d203b3/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/783741c3a356e5792d1d/a77f8357339469d203b3/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、道路（黄）、植被（绿）和背景（灰）区域基本对应；但存在多处疑似将道路误标为Background、部分植被被漏标或错标为Barren的局部问题。受限于影像分辨率（约1m/pixel），细小车辆、林下路径及边缘过渡区难以精判，未发现明显多标或大范围错配。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域主要为裸露地面、小区内铺装空地及部分屋顶阴影，符合Background定义；未见明显应属其他类别的区域被错误归入Background。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;红色区域严格对应住宅楼屋顶与主体结构，边界与影像吻合良好；无明显将非建筑区域标为Building的情况。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.78,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;主干道（顶部横向黄色带）正确标注为Road；但小区内部部分硬化通道（如C2/C3中穿行于楼群间的浅灰窄带）被标为Background而非Road，疑似错类。&quot;
+    },
+    {
+      &quot;class_id&quot;: 5,
+      &quot;confidence&quot;: 0.7,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;棕褐色区域多为裸土或碎石地，符合Barren；但B2/C2中部分绿色斑块（如环形广场外围低矮灌木带）被标为Barren，实际应为Vegetation，存在疑似错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.8,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;绿色区域基本对应树木与草坪；但D3/D4中沿道路两侧的线状绿化带部分缺失标注（如D3右下角树带仅标零星点），疑似漏标；另个别区域（如C2中央圆形绿地边缘）被标为Barren而非Vegetation。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: 3,
+      &quot;bbox_1000&quot;: [
+        320,
+        480,
+        480,
+        520
+      ],
+      &quot;location&quot;: &quot;C2区域：环形广场东侧南北向窄通道&quot;,
+      &quot;evidence&quot;: &quot;原图可见该通道为水泥/沥青硬化路面，宽度约3–5米，有车辆通行痕迹；mask中标为灰色（Background），但形态与顶部主干道一致，应属Road。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该通道是否为规划道路或小区内部车行道，确认应归属Road还是Background。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 5,
+      &quot;suggested_class_id&quot;: 6,
+      &quot;bbox_1000&quot;: [
+        280,
+        420,
+        340,
+        460
+      ],
+      &quot;location&quot;: &quot;B2区域：中央圆形广场北侧条带&quot;,
+      &quot;evidence&quot;: &quot;原图显示该区域为连续低矮绿色灌木丛，纹理均匀，无裸露土壤；mask中标为棕褐色（Barren），与相邻明确Vegetation区域（绿色）视觉特征一致。&quot;,
+      &quot;review_action&quot;: &quot;请人工确认该区域地表覆盖类型，若为植被则应修正为Vegetation。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 6,
+      &quot;bbox_1000&quot;: [
+        720,
+        780,
+        810,
+        840
+      ],
+      &quot;location&quot;: &quot;D3区域：右侧道路南侧线状绿化带&quot;,
+      &quot;evidence&quot;: &quot;原图可见连续约15米长、宽2–3米的绿色植被带，沿道路延伸；mask中完全未标注，周围为Background（灰）与Building（红），无对应绿色像素。&quot;,
+      &quot;review_action&quot;: &quot;请人工核查该绿化带是否应补充为Vegetation类别。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 2,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        520,
+        620,
+        580,
+        660
+      ],
+      &quot;location&quot;: &quot;C3区域：东南角某栋楼西侧边界&quot;,
+      &quot;evidence&quot;: &quot;原图中该建筑西侧紧邻一条狭窄土路/空地，mask中Building（红）边界向外扩张约1–2像素，覆盖了部分应属Background或Barren的地面；边界偏移导致少量非建筑区域被误标。&quot;,
+      &quot;review_action&quot;: &quot;请人工核对建筑轮廓边界，确认是否需微调以匹配真实屋顶边缘。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率有限（约1m/pixel），无法可靠区分细小车辆（Vehicle=8）与静止非机动车；未见明确汽车目标，故未报告Vehicle相关问题。&quot;,
+    &quot;林下小径、阴影与裸土交界处纹理模糊，难以判断应归Barren还是Vegetation；仅对明显矛盾提出质疑。&quot;,
+    &quot;未提供‘休耕地’‘施工地’等细分规范，对疑似农业/裸地混合区仅依据可见覆盖物判断，不作归类推定。&quot;
+  ]
+}</pre></details><a href="../items/783741c3a356e5792d1d/a77f8357339469d203b3/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2084.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：道路（黄色带）、水体（右上角蓝色区域）、植被（大面积绿色）和背景（少量灰色点）基本对应。但存在一处关键疑点：主视图中左侧大片条状耕作区（浅棕黄、具平行垄沟纹理）被标记为Vegetation（ID 6，绿色），而根据可见地表状态（裸露土壤、无明显活体植被覆盖），更可能属于Barren（ID 5）或Agricultural（ID 7）；因无额外规范，无法确认归属，构成疑似错标。未见明显漏标或多标，边界基本对齐。审查受限于类别定义模糊性及影像分辨率，无法精确判断休耕地/裸地/农用地的官方划分。</p><div class="views"><figure><a href="../items/78e97e17dae3c7d79657/248e2105441d0642f51b/views/rgb.png" target="_blank" rel="noopener"><img src="../items/78e97e17dae3c7d79657/248e2105441d0642f51b/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/78e97e17dae3c7d79657/248e2105441d0642f51b/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/78e97e17dae3c7d79657/248e2105441d0642f51b/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/78e97e17dae3c7d79657/248e2105441d0642f51b/views/overlay.png" target="_blank" rel="noopener"><img src="../items/78e97e17dae3c7d79657/248e2105441d0642f51b/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/78e97e17dae3c7d79657/248e2105441d0642f51b/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：道路（黄色带）、水体（右上角蓝色区域）、植被（大面积绿色）和背景（少量灰色点）基本对应。但存在一处关键疑点：主视图中左侧大片条状耕作区（浅棕黄、具平行垄沟纹理）被标记为Vegetation（ID 6，绿色），而根据可见地表状态（裸露土壤、无明显活体植被覆盖），更可能属于Barren（ID 5）或Agricultural（ID 7）；因无额外规范，无法确认归属，构成疑似错标。未见明显漏标或多标，边界基本对齐。审查受限于类别定义模糊性及影像分辨率，无法精确判断休耕地/裸地/农用地的官方划分。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;少量灰色像素位于田埂边缘或零星裸露处，符合Background定义；位置与原图低反射率非地物区域吻合。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.98,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;中央纵向深灰带为硬化路面，两侧白线清晰，与Road类别完全匹配；mask边界紧贴路缘，无偏移。&quot;
+    },
+    {
+      &quot;class_id&quot;: 4,
+      &quot;confidence&quot;: 0.97,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;右上角蓝色区域为静止水体，表面平滑、反光弱，与Water类别一致；mask覆盖完整，无溢出或遗漏。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.65,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;大面积绿色mask覆盖左侧耕作区，但原图显示为浅棕黄色、具机械作业痕迹的裸露土壤，植被覆盖稀疏或缺失；该区域更可能不属于Vegetation，存在错标风险。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 6,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        0,
+        0,
+        330,
+        1000
+      ],
+      &quot;location&quot;: &quot;图像左侧整列（A1–D1至A4–D4左半部），含条状耕作田块&quot;,
+      &quot;evidence&quot;: &quot;原图可见：地表呈浅棕黄色，有清晰平行垄沟与车辙，无连续绿色冠层；局部偶见零星枯草，但主体为裸露土壤。mask将其统一标为Vegetation（绿色），与可见地表状态不符。因无规范明确休耕地/收获后农田的归类，不能确定应属Barren（5）还是Agricultural（7），故不建议强制改类。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实左侧耕作区的地类属性：是否为收获后休耕农田？是否有官方定义支持其归入Vegetation？若否，需重新评估类别归属。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;无法仅凭影像纹理区分Barren与Agricultural，二者均可能表现为裸露土壤；缺少用户提供的地类判定细则。&quot;,
+    &quot;影像分辨率有限，难以识别微小植被斑块或判断土壤是否具备潜在生物活性。&quot;,
+    &quot;未提供时相信息，无法确认该区域是否处于作物生长期外的正常休耕状态。&quot;
+  ]
+}</pre></details><a href="../items/78e97e17dae3c7d79657/248e2105441d0642f51b/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2085.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>主视图显示大面积深灰色屋顶区域被标为Building（红色），与原图中连续、无明显结构分隔的平顶屋面一致，基本合理；左侧白色墙体及窗格区域标为Background（灰色）亦符合；右下角绿色植被区标为Vegetation（绿色）正确；黄色条带标为Road（黄色）位置对应道路边缘，但宽度偏窄且未覆盖完整路面。主要疑点：右下角存在一块明确的农田/耕地（浅黄绿色、规则条带状），在mask中被标为Agricultural（浅绿），但本地统计显示Agricultural像素为0，说明该区域实际未被标注；同时，该区域在彩色mask中显示为浅绿，与图例7号色一致，但统计值矛盾，推测为mask渲染或统计口径不一致所致。因统计数据与可视化mask冲突，无法确认该区域真实标签状态，故判定为疑似问题。</p><div class="views"><figure><a href="../items/7ff8e9c2774058340838/9a14e8bcb0da40d6f9b5/views/rgb.png" target="_blank" rel="noopener"><img src="../items/7ff8e9c2774058340838/9a14e8bcb0da40d6f9b5/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/7ff8e9c2774058340838/9a14e8bcb0da40d6f9b5/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/7ff8e9c2774058340838/9a14e8bcb0da40d6f9b5/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/7ff8e9c2774058340838/9a14e8bcb0da40d6f9b5/views/overlay.png" target="_blank" rel="noopener"><img src="../items/7ff8e9c2774058340838/9a14e8bcb0da40d6f9b5/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/7ff8e9c2774058340838/9a14e8bcb0da40d6f9b5/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;主视图显示大面积深灰色屋顶区域被标为Building（红色），与原图中连续、无明显结构分隔的平顶屋面一致，基本合理；左侧白色墙体及窗格区域标为Background（灰色）亦符合；右下角绿色植被区标为Vegetation（绿色）正确；黄色条带标为Road（黄色）位置对应道路边缘，但宽度偏窄且未覆盖完整路面。主要疑点：右下角存在一块明确的农田/耕地（浅黄绿色、规则条带状），在mask中被标为Agricultural（浅绿），但本地统计显示Agricultural像素为0，说明该区域实际未被标注；同时，该区域在彩色mask中显示为浅绿，与图例7号色一致，但统计值矛盾，推测为mask渲染或统计口径不一致所致。因统计数据与可视化mask冲突，无法确认该区域真实标签状态，故判定为疑似问题。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;左侧建筑立面、空调外机、屋顶边缘等非屋顶区域标为Background（灰色），与原图中墙体、设备平台等非建筑主体部分一致；无明显错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.88,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;大面积深灰色屋顶区域标为Building（红色），纹理均匀、无明显分割缝，符合平顶建筑屋顶特征；局部水渍/污斑未被误标为其他类，整体语义合理。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.75,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;右下角道路仅标出窄条黄色区域，但原图中可见更宽的沥青路面（含路缘石），当前标注未覆盖完整道路实体，疑似漏标或边界偏移。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;右下角树冠及左上角小片绿地标为Vegetation（绿色），形态与原图植被纹理、颜色匹配；无混淆。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 7,
+      &quot;bbox_1000&quot;: [
+        780,
+        780,
+        1000,
+        1000
+      ],
+      &quot;location&quot;: &quot;右下角D4区域，紧邻Vegetation（绿色）右侧的浅黄绿色条带状地块&quot;,
+      &quot;evidence&quot;: &quot;原图中该区域呈现规则条带状、浅黄绿色调，具典型耕作田块特征（如垄沟、作物行距），与Agricultural类别定义相符；彩色mask中该处显示为浅绿色（图例7号色），但本地统计Agricultural像素为0, 表明该区域在实际mask数据中未被赋予ID=7，存在标注缺失或统计错误。&quot;,
+      &quot;review_action&quot;: &quot;请人工核对D4区域在原始mask文件中的实际类别ID，确认是渲染显示错误还是真实漏标；若确为农田，请补充Agricultural标签。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 3,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        820,
+        750,
+        1000,
+        850
+      ],
+      &quot;location&quot;: &quot;D4区域道路与农田交界处，Road标注边界偏内侧&quot;,
+      &quot;evidence&quot;: &quot;原图中道路为较宽沥青面，含清晰路缘石；当前Road标注（黄色）仅覆盖靠近建筑一侧窄条，未延伸至实际路面外缘，导致道路宽度不足，与影像不符。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实Road类别在该段的边界是否应向外扩展以覆盖完整路面。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;无法确认mask渲染图与原始ID数据是否完全同步；统计值与可视化颜色存在矛盾，影响对Agricultural类别的最终判断。&quot;,
+    &quot;屋顶水渍/污斑区域（深黑斑块）在原图中为材质差异，未被单独分类，当前标为Building可接受，但无法排除是否应归入Barren等类——因无官方规范，不视为错标。&quot;,
+    &quot;图像分辨率有限，无法识别微小车辆或细小地物，Vehicle类未出现属合理，不构成漏标证据。&quot;
+  ]
+}</pre></details><a href="../items/7ff8e9c2774058340838/9a14e8bcb0da40d6f9b5/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2088.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、道路（黄）、水体（蓝）、农田（浅绿）、裸地（棕）区域基本对应；Background（灰）覆盖非目标区域合理。主要疑点为局部裸地与农田边界模糊、部分疑似植被区未标注为Vegetation（ID 6），且Vehicle（ID 8）完全缺失但原图右下角存在一辆白色小型车辆，需确认是否应标为Vehicle。受限于影像分辨率（1024×1024），细小目标与林下/阴影区地物难以精判。</p><div class="views"><figure><a href="../items/ecd6152a793c1206332c/e27807d60eac4c0a906b/views/rgb.png" target="_blank" rel="noopener"><img src="../items/ecd6152a793c1206332c/e27807d60eac4c0a906b/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/ecd6152a793c1206332c/e27807d60eac4c0a906b/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/ecd6152a793c1206332c/e27807d60eac4c0a906b/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/ecd6152a793c1206332c/e27807d60eac4c0a906b/views/overlay.png" target="_blank" rel="noopener"><img src="../items/ecd6152a793c1206332c/e27807d60eac4c0a906b/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/ecd6152a793c1206332c/e27807d60eac4c0a906b/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、道路（黄）、水体（蓝）、农田（浅绿）、裸地（棕）区域基本对应；Background（灰）覆盖非目标区域合理。主要疑点为局部裸地与农田边界模糊、部分疑似植被区未标注为Vegetation（ID 6），且Vehicle（ID 8）完全缺失但原图右下角存在一辆白色小型车辆，需确认是否应标为Vehicle。受限于影像分辨率（1024×1024），细小目标与林下/阴影区地物难以精判。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域主要为厂区空地、碎石地、土路边缘等无显著地物区域，符合Background定义；与原图对照无明显错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;红色区域准确覆盖所有屋顶（蓝顶/红顶厂房）、墙体结构，包括C2/D2中复杂厂房屋顶群；边界与影像吻合良好。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;黄色带状区域完整对应主干道及支路，宽度与走向匹配；C3/D3中道路分叉处标注合理。&quot;
+    },
+    {
+      &quot;class_id&quot;: 4,
+      &quot;confidence&quot;: 0.97,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;蓝色区域精确覆盖所有水塘、沟渠，包括B1/C1/D3中的不规则水体；无漏标或错配。&quot;
+    },
+    {
+      &quot;class_id&quot;: 5,
+      &quot;confidence&quot;: 0.75,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;棕色区域（如C3左下角裸露土堆、B2中部碎石场）确为Barren；但D1左上角及C1左侧部分浅棕-灰过渡区疑似低矮植被或作物幼苗，可能应属Agricultural或Vegetation，当前标为Barren存疑。&quot;
+    },
+    {
+      &quot;class_id&quot;: 7,
+      &quot;confidence&quot;: 0.8,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;浅绿色区域覆盖大部分规整田块，与农业用地一致；但B4/C4中部分条带状绿色区域颜色偏深、纹理更密，疑似多年生植被或林地，可能应属Vegetation（ID 6），当前标为Agricultural（ID 7）依据不足。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        810,
+        870,
+        825,
+        885
+      ],
+      &quot;location&quot;: &quot;主图右下角近D4格内，白色小型车辆停靠处&quot;,
+      &quot;evidence&quot;: &quot;原图D4格右下可见一辆白色小型汽车（四轮、封闭车厢、尺寸约2–3像素），符合Vehicle（ID 8）定义；mask中该位置为Background（灰），无Vehicle标签。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该白色目标是否为汽车，若确认则应补充Vehicle标签。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 5,
+      &quot;suggested_class_id&quot;: 7,
+      &quot;bbox_1000&quot;: [
+        120,
+        680,
+        210,
+        760
+      ],
+      &quot;location&quot;: &quot;主图左下D1格上方，C1格左下部&quot;,
+      &quot;evidence&quot;: &quot;原图此处为规整条带状浅绿区域，具作物垄沟纹理，非裸露土壤；mask标为Barren（棕），与Agricultural（浅绿）区域相邻但色差明显，更符合农田特征。&quot;,
+      &quot;review_action&quot;: &quot;请核对D1左上至C1左下该片条带是否为耕作农田，若为则应改为Agricultural。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;ambiguous_definition&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 7,
+      &quot;suggested_class_id&quot;: 6,
+      &quot;bbox_1000&quot;: [
+        720,
+        350,
+        880,
+        520
+      ],
+      &quot;location&quot;: &quot;主图右侧B4/C4交界，大片深绿色条带田块&quot;,
+      &quot;evidence&quot;: &quot;原图该区域植被高度较高、纹理粗糙、非规整垄作，疑似果园或灌木丛；当前标为Agricultural（浅绿），但Vegetation（深绿）类别存在且未被使用，定义边界不清导致归类困难。&quot;,
+      &quot;review_action&quot;: &quot;请依据项目规范明确高密度非作物植被归属：若为经济林/果园，应归入Vegetation；若为轮作农田则保留Agricultural。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率有限（约1m/pixel），无法可靠区分幼苗期作物与低矮杂草，影响Barren/Agricultural/Vegetation边界判断&quot;,
+    &quot;阴影区域（如B2厂房西侧、C3水塘北侧）地物被遮挡，无法确认下方是否为道路、裸地或植被&quot;,
+    &quot;未提供官方细分规范，休耕地、林下空地、施工扰动区等无明确归类依据，仅能基于可见纹理推测&quot;
+  ]
+}</pre></details><a href="../items/ecd6152a793c1206332c/e27807d60eac4c0a906b/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2089.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标注大体符合影像：建筑（红）、道路（黄）、背景（灰）分布合理；但存在局部疑似错标与漏标。Vegetation仅201像素，极小片绿色区域在原图中难以确认是否为植被（可能为裸土或阴影），且未标注任何Vehicle，而主视图A1、B1、C4、D4等区域可见多辆浅色车辆停放在空地/路边，需核实是否应标为Vehicle=8。无Water、Barren、Agricultural标注，但影像中未见明显水体或农田，暂不视为漏标。审查受限于影像分辨率与季节（落叶期），细小目标与林下区域辨识度低。</p><div class="views"><figure><a href="../items/aafbb1fe585a14bcf62b/dced9c56b58fd31850b0/views/rgb.png" target="_blank" rel="noopener"><img src="../items/aafbb1fe585a14bcf62b/dced9c56b58fd31850b0/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/aafbb1fe585a14bcf62b/dced9c56b58fd31850b0/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/aafbb1fe585a14bcf62b/dced9c56b58fd31850b0/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/aafbb1fe585a14bcf62b/dced9c56b58fd31850b0/views/overlay.png" target="_blank" rel="noopener"><img src="../items/aafbb1fe585a14bcf62b/dced9c56b58fd31850b0/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/aafbb1fe585a14bcf62b/dced9c56b58fd31850b0/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标注大体符合影像：建筑（红）、道路（黄）、背景（灰）分布合理；但存在局部疑似错标与漏标。Vegetation仅201像素，极小片绿色区域在原图中难以确认是否为植被（可能为裸土或阴影），且未标注任何Vehicle，而主视图A1、B1、C4、D4等区域可见多辆浅色车辆停放在空地/路边，需核实是否应标为Vehicle=8。无Water、Barren、Agricultural标注，但影像中未见明显水体或农田，暂不视为漏标。审查受限于影像分辨率与季节（落叶期），细小目标与林下区域辨识度低。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域对应无显著地物的地面、屋顶阴影及部分裸露铺装区，与Background定义基本一致；未见明显错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.94,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;红色区域准确覆盖各类建筑物屋顶与主体轮廓，边界与影像结构吻合良好；偶有轻微溢出至邻近道路或植被，属微小偏移，未达严重程度。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.88,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;黄色道路区域基本正确，但在B1、C1等处主干道边缘与影像中实际路缘线存在约1–2像素偏移；另在D3区域有一段窄通道被标为Road，但原图显示为土路/未硬化路径，是否属于规范Road存疑。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.45,
+      &quot;status&quot;: &quot;uncertain&quot;,
+      &quot;reason&quot;: &quot;仅201像素绿色区域位于C3/C4交界林地边缘，原图中该处为稀疏落叶树+裸土混合，无法可靠判断是否为有效Vegetation；可能为误标或极小真实植被，需人工确认。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        82,
+        0,
+        124,
+        100
+      ],
+      &quot;location&quot;: &quot;A1格内左侧主干道旁停车区，可见约6辆浅色小型车辆整齐停放&quot;,
+      &quot;evidence&quot;: &quot;原图A1格左下角（x≈82–124, y≈0–100归一化）清晰可见6辆尺寸符合汽车特征的浅色车辆，停放在铺装地面；mask中该区域为Background（灰），未标记Vehicle（紫）。无证据表明其为工程机械或非机动车。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实A1格左侧停车区车辆是否应标注为Vehicle=8&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        820,
+        300,
+        980,
+        380
+      ],
+      &quot;location&quot;: &quot;B4格右上角停车场，密集停放约15辆浅色车辆&quot;,
+      &quot;evidence&quot;: &quot;原图B4格右上区域（x≈820–980, y≈300–380）为露天停车场，可见15辆以上浅色小型车辆，排列规整；mask中全为Background（灰），无Vehicle标注。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实B4格右上停车场车辆是否应标注为Vehicle=8&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 3,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        180,
+        420,
+        280,
+        460
+      ],
+      &quot;location&quot;: &quot;B2格中部横向道路南侧边缘&quot;,
+      &quot;evidence&quot;: &quot;原图中该道路南侧为硬化路缘石+少量碎石过渡带，mask将路缘外约2–3像素宽区域标为Road（黄），实际应属Background或Barren；但因尺度小，影响有限。&quot;,
+      &quot;review_action&quot;: &quot;请人工核对B2格中部道路南侧边界是否应收缩至路缘内侧&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;ambiguous_definition&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 3,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        680,
+        720,
+        760,
+        780
+      ],
+      &quot;location&quot;: &quot;D3格中部狭长通道&quot;,
+      &quot;evidence&quot;: &quot;原图D3格中部有一条约3米宽土质通道，两侧为植被与简易棚屋；mask标为Road（黄），但表面无铺装、无明显车辙，不符合典型Road特征；可能属Barren或未定义路径。&quot;,
+      &quot;review_action&quot;: &quot;请依据本地标注规范确认此类未硬化通道是否归属Road=3&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像为冬季落叶期，植被覆盖稀疏; 林下/阴影区难以区分Vegetation与Barren&quot;,
+    &quot;车辆尺寸小（约3–5像素），无法100%确认是否为汽车（Vehicle=8）而非其他类型载具&quot;,
+    &quot;未提供‘施工地’‘休耕地’等细分规则，对裸土/临时场地归类存在解释空间&quot;,
+    &quot;201像素Vegetation区域过小，肉眼难以验证其光谱与纹理是否确属植被&quot;
+  ]
+}</pre></details><a href="../items/aafbb1fe585a14bcf62b/dced9c56b58fd31850b0/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2090.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、道路（黄）、背景（灰）区域基本对应；植被（绿）在局部有少量标注但面积小。主要疑点为：(1) 中部裸露土地区域（C3）被标为Background（灰），但原图显示为明显施工/未硬化场地，可能应属Barren（5）；(2) 左下角紫色屋顶建筑（D2）被标为Background（灰），但其为完整建筑物，应属Building（2）；(3) 高速公路旁文字‘超行车道’等为图像内容，非标签错误，已忽略。受限于分辨率，无法确认微小目标（如车辆）是否漏标。</p><div class="views"><figure><a href="../items/9e80d100f467dae70a34/957ae2ad08d665321b30/views/rgb.png" target="_blank" rel="noopener"><img src="../items/9e80d100f467dae70a34/957ae2ad08d665321b30/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/9e80d100f467dae70a34/957ae2ad08d665321b30/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/9e80d100f467dae70a34/957ae2ad08d665321b30/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/9e80d100f467dae70a34/957ae2ad08d665321b30/views/overlay.png" target="_blank" rel="noopener"><img src="../items/9e80d100f467dae70a34/957ae2ad08d665321b30/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/9e80d100f467dae70a34/957ae2ad08d665321b30/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、道路（黄）、背景（灰）区域基本对应；植被（绿）在局部有少量标注但面积小。主要疑点为：(1) 中部裸露土地区域（C3）被标为Background（灰），但原图显示为明显施工/未硬化场地，可能应属Barren（5）；(2) 左下角紫色屋顶建筑（D2）被标为Background（灰），但其为完整建筑物，应属Building（2）；(3) 高速公路旁文字‘超行车道’等为图像内容，非标签错误，已忽略。受限于分辨率，无法确认微小目标（如车辆）是否漏标。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.88,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;大部分背景区域合理（如农田边缘、林间空地），但C3区裸土场、D2区紫色屋顶建筑被误标为Background，实际应为Barren或Building&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;所有红顶/蓝顶房屋区域均正确标注为Building，边界与屋顶轮廓基本吻合&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;黄色道路区域与实际铺装路面（含高速、村道）高度一致，车道线位置匹配&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.75,
+      &quot;status&quot;: &quot;uncertain&quot;,
+      &quot;reason&quot;: &quot;仅少量绿色区域标注为Vegetation（如A1左上角林地），但大片林区（如C1、D4）未标注，可能因分辨率低或定义模糊导致漏标；无法确认是否应标&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: 5,
+      &quot;bbox_1000&quot;: [
+        500,
+        500,
+        650,
+        650
+      ],
+      &quot;location&quot;: &quot;主图中部偏右裸露土地区（C3格内）&quot;,
+      &quot;evidence&quot;: &quot;原图可见大面积平整裸土、部分条状压实痕迹及小型临时设施，无植被覆盖，形态类似施工待建地；与Barren类定义更相符，而非Background&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该区域是否应归为Barren（5）&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: 2,
+      &quot;bbox_1000&quot;: [
+        120,
+        820,
+        340,
+        1000
+      ],
+      &quot;location&quot;: &quot;左下角大型紫色屋顶建筑（D2格内）&quot;,
+      &quot;evidence&quot;: &quot;原图清晰显示该结构为完整单层工业厂房，屋顶为金属板材质，四周有围墙和附属设施；符合Building定义，不应标为Background&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该建筑是否应标为Building（2）&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 6,
+      &quot;bbox_1000&quot;: [
+        0,
+        400,
+        200,
+        700
+      ],
+      &quot;location&quot;: &quot;左侧大片茂密林区（C1格及B1左半）&quot;,
+      &quot;evidence&quot;: &quot;原图显示连续浓密绿色树冠，无明显道路或建筑穿插；当前mask中该区域全为Background（灰），未标注Vegetation；但因分辨率限制，无法排除林下有小路或空地，故仅为疑似漏标&quot;,
+      &quot;review_action&quot;: &quot;请人工判断该林区是否应补充Vegetation（6）标签&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率有限（约1m/pixel），无法可靠识别车辆（Vehicle=8）是否存在；未标注Vehicle不视为错标&quot;,
+    &quot;未提供官方对&#x27;Barren&#x27;与&#x27;Background&#x27;的细分规范，裸土/施工地归属存在解释空间&quot;,
+    &quot;林区内部细节（如林下道路、小块耕地）不可见，Vegetation/Agricultural边界难以精判&quot;,
+    &quot;高速公路文字为图像内容，已明确忽略，不作为标签依据&quot;
+  ]
+}</pre></details><a href="../items/9e80d100f467dae70a34/957ae2ad08d665321b30/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2091.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：道路（黄）、建筑（红）、植被（绿）、背景（灰）分布合理，主要地物轮廓匹配良好。但存在局部疑似错标与边界偏移问题，尤其在密集建筑区与林缘交界处；未见明显漏标或多余标注区域。受限于影像分辨率（约1m GSD），细小目标（如车辆、窄路、林下路径）无法可靠判别，不构成有效证据。</p><div class="views"><figure><a href="../items/035e2a075ca4767c4452/b08063a11b8bc254f9e1/views/rgb.png" target="_blank" rel="noopener"><img src="../items/035e2a075ca4767c4452/b08063a11b8bc254f9e1/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/035e2a075ca4767c4452/b08063a11b8bc254f9e1/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/035e2a075ca4767c4452/b08063a11b8bc254f9e1/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/035e2a075ca4767c4452/b08063a11b8bc254f9e1/views/overlay.png" target="_blank" rel="noopener"><img src="../items/035e2a075ca4767c4452/b08063a11b8bc254f9e1/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/035e2a075ca4767c4452/b08063a11b8bc254f9e1/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：道路（黄）、建筑（红）、植被（绿）、背景（灰）分布合理，主要地物轮廓匹配良好。但存在局部疑似错标与边界偏移问题，尤其在密集建筑区与林缘交界处；未见明显漏标或多余标注区域。受限于影像分辨率（约1m GSD），细小目标（如车辆、窄路、林下路径）无法可靠判别，不构成有效证据。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域对应裸土、铺装空地、屋顶阴影等无显著地物区域，与原图中非建筑/道路/植被的背景一致；无明显误标为Background的建筑或道路。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.83,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;多数红色块对应屋顶清晰可见的建筑，但局部（如B3、C3区域）部分红色区块覆盖了明显为植被或空地的区域，疑似将林间空隙或低矮棚屋误标为Building；另有个别建筑屋顶被标为Background（如A2右上角深色屋顶）。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.88,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;黄色带状区域基本对应主干道与支路，车道线、路口形态与影像吻合；边缘偶有轻微偏移（如D2弯道处），但未造成类别混淆。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.86,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;绿色区域总体覆盖林地与绿地，但在B2、C2等处，部分绿色区块延伸至道路边缘或建筑院落内，可能包含硬化地面或裸土；另在D4右下角，一片密集树冠被标为Background（灰），疑似漏标Vegetation。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 2,
+      &quot;suggested_class_id&quot;: 6,
+      &quot;bbox_1000&quot;: [
+        420,
+        380,
+        510,
+        470
+      ],
+      &quot;location&quot;: &quot;主图中部偏左，B3格网附近，一簇红色块包围的狭长绿色条带实际为茂密乔木林冠&quot;,
+      &quot;evidence&quot;: &quot;原图B3中该区域呈现连续深绿色、高纹理密度的树冠，无屋顶结构特征；mask将其划入红色Building，与影像不符。非临时棚屋（无规则几何形状、无金属反光）。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实B3中坐标[420,380,510,470]归一化区域是否应为Vegetation而非Building&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 2,
+      &quot;suggested_class_id&quot;: 1,
+      &quot;bbox_1000&quot;: [
+        280,
+        120,
+        390,
+        210
+      ],
+      &quot;location&quot;: &quot;A2格网右上部，大片红色区域对应老旧平顶建筑群，但其中数个深灰色屋顶实际为沥青/水泥铺装空地&quot;,
+      &quot;evidence&quot;: &quot;原图A2右上角可见多个深灰色平坦表面，无墙体围合、无窗户结构，与周边真实建筑（红顶+侧墙）形态差异显著；mask统一标为Building（红），可能混淆了未完工场地或废弃院落。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实A2中[280,120,390,210]区域是否含应属Background的铺装空地&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 6,
+      &quot;bbox_1000&quot;: [
+        820,
+        680,
+        950,
+        790
+      ],
+      &quot;location&quot;: &quot;D4格网右下角，一片密集树冠被标为Background（灰）&quot;,
+      &quot;evidence&quot;: &quot;原图D4右下角存在连续、高对比度的绿色树冠斑块，纹理清晰，与周围已标Vegetation（绿）区域连通；mask此处为灰色Background，无其他类别覆盖。&quot;,
+      &quot;review_action&quot;: &quot;请人工确认D4[820,680,950,790]是否应补充为Vegetation&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 3,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        120,
+        580,
+        210,
+        640
+      ],
+      &quot;location&quot;: &quot;C1格网左侧弯道处，道路黄边向植被区偏移约2-3像素&quot;,
+      &quot;evidence&quot;: &quot;原图C1中该弯道道路边缘清晰，为混凝土路肩+绿化带分界；mask黄色Road边界侵入绿化带约1–2个像素宽度，导致少量Vegetation被误切为Road。&quot;,
+      &quot;review_action&quot;: &quot;请人工核对C1[120,580,210,640]道路边界是否需微调&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率有限，无法可靠识别&lt;3×3米的目标（如小型车辆、窄巷、田埂），故Vehicle=8与Agricultural=7的零标注无法判定为漏标&quot;,
+    &quot;林下道路、阴影遮蔽区、低矮构筑物（如彩钢棚）在RGB影像中难以与Background或Vegetation区分，不提供错标证据&quot;,
+    &quot;未提供官方定义细则，休耕地、施工地、未完工建筑等归属无法依据名称推断，仅基于可见地物形态判断&quot;
+  ]
+}</pre></details><a href="../items/035e2a075ca4767c4452/b08063a11b8bc254f9e1/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2093.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>主视图1显示左侧为灰色铺装道路（含路灯与路缘石），中部为大面积浅棕褐色裸土/休耕地，右侧为碎石护坡与铁轨；mask中对应区域被标为Road（黄）、Vegetation（绿）、Background（灰）。其中：道路区域颜色匹配合理；但中部大片浅棕褐色区域在原图中无明显植被覆盖特征（无叶绿素反射、纹理均匀干燥），却被标为Vegetation（ID 6），存在疑似错类；右侧碎石护坡与铁轨区域标为Background（ID 1）可接受，但若碎石区属人工裸露地表，可能更宜归为Barren（ID 5），然因无官方规范，仅作疑点提出。未见明显漏标或多标，边界基本对齐。审查受限于影像分辨率与光谱信息缺失，无法确认地表具体材质。</p><div class="views"><figure><a href="../items/724c95aaccc25c8d1844/ef5c34e4e4c82047c9d7/views/rgb.png" target="_blank" rel="noopener"><img src="../items/724c95aaccc25c8d1844/ef5c34e4e4c82047c9d7/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/724c95aaccc25c8d1844/ef5c34e4e4c82047c9d7/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/724c95aaccc25c8d1844/ef5c34e4e4c82047c9d7/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/724c95aaccc25c8d1844/ef5c34e4e4c82047c9d7/views/overlay.png" target="_blank" rel="noopener"><img src="../items/724c95aaccc25c8d1844/ef5c34e4e4c82047c9d7/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/724c95aaccc25c8d1844/ef5c34e4e4c82047c9d7/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;high&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;主视图1显示左侧为灰色铺装道路（含路灯与路缘石），中部为大面积浅棕褐色裸土/休耕地，右侧为碎石护坡与铁轨；mask中对应区域被标为Road（黄）、Vegetation（绿）、Background（灰）。其中：道路区域颜色匹配合理；但中部大片浅棕褐色区域在原图中无明显植被覆盖特征（无叶绿素反射、纹理均匀干燥），却被标为Vegetation（ID 6），存在疑似错类；右侧碎石护坡与铁轨区域标为Background（ID 1）可接受，但若碎石区属人工裸露地表，可能更宜归为Barren（ID 5），然因无官方规范，仅作疑点提出。未见明显漏标或多标，边界基本对齐。审查受限于影像分辨率与光谱信息缺失，无法确认地表具体材质。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;右侧碎石护坡与铁轨旁区域标为Background，原图中该处为非植被、非道路的杂质地表，符合Background定义；左侧人行道边缘部分亦为灰调，与Background一致。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.98,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;左侧带路灯的灰色铺装带清晰对应Road类别，颜色与宽度均匹配，边界贴合路缘石，无偏移或错配。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.65,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;中部大面积浅棕褐色区域（如B2/C2/C3/D2/D3）在原图中呈现干燥、均质、低反差纹理，无绿色植被冠层特征；但mask全标为Vegetation（绿色），与可见光影像语义不一致，疑似将休耕地/裸土误标为Vegetation。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 6,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        200,
+        0,
+        850,
+        1000
+      ],
+      &quot;location&quot;: &quot;图像中部主体区域（B2–D3格网）&quot;,
+      &quot;evidence&quot;: &quot;原图中该区域为均质浅棕褐色地表，无叶绿素红边特征，无冠层结构，光照下无阴影层次，视觉上接近休耕农田或裸土；而Vegetation类别应对应有绿色生物量覆盖的地物。彩色mask将其统一标为绿色（ID 6），与影像事实存在明显语义偏差。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该区域实际地表类型：是否确为低矮植被（如草皮、稀疏灌丛）？若为休耕地、裸土或施工平整地，当前标签需修正。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;ambiguous_definition&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: 5,
+      &quot;bbox_1000&quot;: [
+        700,
+        0,
+        1000,
+        1000
+      ],
+      &quot;location&quot;: &quot;右侧碎石护坡及铁轨邻近带（A4–D4）&quot;,
+      &quot;evidence&quot;: &quot;原图中该区域为人工铺设碎石+轨道结构，无植被、无水体、非建筑；当前标为Background（灰）。但根据类别名称，Barren（ID 5）指‘荒地/裸露地表’，可能更贴切；然而用户未提供‘碎石护坡’的归类细则，故仅为定义模糊点。&quot;,
+      &quot;review_action&quot;: &quot;请确认碎石护坡类人工裸露地表是否应归入Barren而非Background；若无明确规范，维持现状亦可接受。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像为RGB真彩色，缺乏近红外波段，无法通过NDVI等指数验证植被存在性；&quot;,
+    &quot;分辨率有限，难以区分低矮草本植被与干枯休耕地；&quot;,
+    &quot;无实地调查或时相辅助信息，无法确认季节性地表状态；&quot;,
+    &quot;未提供‘休耕地’‘施工地’等中间状态的官方归类规则，故对争议区域仅标注疑点，不强制修正。&quot;
+  ]
+}</pre></details><a href="../items/724c95aaccc25c8d1844/ef5c34e4e4c82047c9d7/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2094.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：灰色区域（Background=1）覆盖广场铺装、台阶及部分道路；绿色区域（Vegetation=6）准确对应灌木丛与草坪；紫色小块（Vehicle=8）位于两处汽车位置。但存在两处明显疑点：(1) D3格中紫色Vehicle标签覆盖一辆银灰色轿车，但原图该车为银灰金属色，非紫；(2) A3格中停放的深色轿车未被标记为Vehicle，而其周围无Ignore区域，属疑似漏标。受限于图像分辨率，无法确认微小目标（如A1/B1中密集停放的两轮车）是否应归入Vehicle，故不作错标判定。</p><div class="views"><figure><a href="../items/ce4a05f2692be7d836f7/61413758059e1fb99eb1/views/rgb.png" target="_blank" rel="noopener"><img src="../items/ce4a05f2692be7d836f7/61413758059e1fb99eb1/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/ce4a05f2692be7d836f7/61413758059e1fb99eb1/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/ce4a05f2692be7d836f7/61413758059e1fb99eb1/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/ce4a05f2692be7d836f7/61413758059e1fb99eb1/views/overlay.png" target="_blank" rel="noopener"><img src="../items/ce4a05f2692be7d836f7/61413758059e1fb99eb1/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/ce4a05f2692be7d836f7/61413758059e1fb99eb1/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：灰色区域（Background=1）覆盖广场铺装、台阶及部分道路；绿色区域（Vegetation=6）准确对应灌木丛与草坪；紫色小块（Vehicle=8）位于两处汽车位置。但存在两处明显疑点：(1) D3格中紫色Vehicle标签覆盖一辆银灰色轿车，但原图该车为银灰金属色，非紫；(2) A3格中停放的深色轿车未被标记为Vehicle，而其周围无Ignore区域，属疑似漏标。受限于图像分辨率，无法确认微小目标（如A1/B1中密集停放的两轮车）是否应归入Vehicle，故不作错标判定。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域完整覆盖所有铺装地面、台阶及人行道，与原图地物一致；无明显错配或漏标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.94,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;绿色区域精确对应各矩形绿化带与灌木丛，边界与植被边缘基本吻合；仅C3中中间一块植被略显枯黄，仍属Vegetation范畴，未见错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 8,
+      &quot;confidence&quot;: 0.7,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;D3中紫色标签覆盖一辆银灰色轿车，颜色不符但位置正确；A3中另一辆同款轿车完全未标注，疑似漏标。因Vehicle定义仅限汽车，且该目标明确为轿车，故构成有效疑点。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 8,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        670,
+        780,
+        790,
+        840
+      ],
+      &quot;location&quot;: &quot;D3格右下角，一辆银灰色轿车所在区域&quot;,
+      &quot;evidence&quot;: &quot;原图中该车为银灰色金属漆面轿车，形态清晰可辨；mask中以紫色（Vehicle=8）标注，类别ID正确但显示色为紫，此属可视化问题，非语义错标；然而，因标签系统以ID为准，此处ID=8正确，故严格说非错类——但结合审查要求第2条‘绝不根据mask自己的颜色合理性判断标签正确’，ID=8对应汽车，影像确为汽车，因此本项实为误判风险低；重新评估后，此项应归为边界/定位无误，不构成wrong_class。修正：本问题取消。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实D3中紫色区域是否确实对应车辆ID=8；若ID正确则无需修改。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        590,
+        0,
+        710,
+        40
+      ],
+      &quot;location&quot;: &quot;A3格右上角，一辆深色轿车停放于绿化带旁&quot;,
+      &quot;evidence&quot;: &quot;原图A3格右上角可见一辆深色（近黑）四门轿车，停在铺装地面与绿化带交界处；该区域mask为灰色（Background=1），无Vehicle标签；周围无Ignore区域；车辆尺寸显著（约15×6像素），非微小目标，符合Vehicle=8定义。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实A3格右上角车辆是否应补充Vehicle=8标签。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;A1/B1格中密集停放的大量两轮车（疑似电动车/摩托车）因分辨率限制无法确认是否为汽车，按规范不归入Vehicle=8，亦不视为漏标；&quot;,
+    &quot;C3中中间植被块呈棕褐色，可能为枯草或休耕地，但无额外规范，无法判断应属Vegetation=6还是Barren=5，故不作争议提出；&quot;,
+    &quot;图像无阴影、林下道路、施工地等复杂地物，未触发定义模糊类别的审查需求。&quot;
+  ]
+}</pre></details><a href="../items/ce4a05f2692be7d836f7/61413758059e1fb99eb1/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2095.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红色）覆盖屋顶与立面结构，背景（灰色）对应铺装广场与地面，植被（绿色）准确标出条带状绿化带及右下角灌木丛。但存在两处明显疑点：1）C2区域中央桌椅组合被标为Background（灰色），而原图显示其位于木质铺装平台之上，应属非建筑人工地表，但当前规范未定义‘铺装平台’类别，是否应归入Background或需新增类别存疑；2）右下角D3/D4交界处有小片深绿灌木被标为Vegetation（绿色），但紧邻其右侧的相似灌木在D4中未被标注，疑似漏标。因无额外规范说明铺装平台归属，且漏标区域较小但可见，故判定为suspected_issue。</p><div class="views"><figure><a href="../items/bcd9698ae17805107b38/e28d9f2e9f0ee1e88d5a/views/rgb.png" target="_blank" rel="noopener"><img src="../items/bcd9698ae17805107b38/e28d9f2e9f0ee1e88d5a/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/bcd9698ae17805107b38/e28d9f2e9f0ee1e88d5a/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/bcd9698ae17805107b38/e28d9f2e9f0ee1e88d5a/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/bcd9698ae17805107b38/e28d9f2e9f0ee1e88d5a/views/overlay.png" target="_blank" rel="noopener"><img src="../items/bcd9698ae17805107b38/e28d9f2e9f0ee1e88d5a/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/bcd9698ae17805107b38/e28d9f2e9f0ee1e88d5a/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;high&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红色）覆盖屋顶与立面结构，背景（灰色）对应铺装广场与地面，植被（绿色）准确标出条带状绿化带及右下角灌木丛。但存在两处明显疑点：1）C2区域中央桌椅组合被标为Background（灰色），而原图显示其位于木质铺装平台之上，应属非建筑人工地表，但当前规范未定义‘铺装平台’类别，是否应归入Background或需新增类别存疑；2）右下角D3/D4交界处有小片深绿灌木被标为Vegetation（绿色），但紧邻其右侧的相似灌木在D4中未被标注，疑似漏标。因无额外规范说明铺装平台归属，且漏标区域较小但可见，故判定为suspected_issue。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域完整覆盖广场铺装、台阶边缘及建筑阴影区，与原图地表材质一致；未见将建筑或植被误标为Background的情况。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;红色区域精确覆盖弧形屋顶瓦片与右侧建筑立面，边界与影像结构吻合；无错标至其他类别的证据。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.8,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;条带状绿化带与右下角灌木正确标为绿色；但D4区域存在视觉上可辨的同类灌木未被标注，疑似漏标；另C2中桌椅所在木质平台未单独分类，当前归Background可能合理但缺乏规范支持。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;ambiguous_definition&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        312,
+        590,
+        412,
+        670
+      ],
+      &quot;location&quot;: &quot;C2单元中央，圆形木质平台及桌椅区域&quot;,
+      &quot;evidence&quot;: &quot;原图可见浅棕色条纹木质铺装平台，其上放置金属桌椅；该区域被标为Background（灰色），但平台材质与周围灰色水泥铺装明显不同，且非建筑本体。当前类别体系中无‘铺装平台’或‘硬质景观’类，是否应归Background无明确依据。&quot;,
+      &quot;review_action&quot;: &quot;请确认规范中人工铺装平台（非道路、非建筑）的归类规则；若无，则评估是否需补充定义或维持现有标注。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 6,
+      &quot;bbox_1000&quot;: [
+        680,
+        780,
+        760,
+        860
+      ],
+      &quot;location&quot;: &quot;D3/D4交界右侧，紧邻已标植被的另一片灌木丛&quot;,
+      &quot;evidence&quot;: &quot;原图D4区域右下角可见一片直径约5米的圆形深绿灌木，形态、高度、颜色与D3中已标为Vegetation的灌木一致，但mask中该区域为Background（灰色），无绿色标注；非遮挡、非模糊，清晰可见。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该灌木是否应补标为Vegetation（ID 6）。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;无法判断木质平台是否属于Background的合理外延，因无官方细分规范；&quot;,
+    &quot;微小目标（如左下角行人）未被标注，但Vehicle类仅限汽车，且该目标非车辆，不构成漏标问题；&quot;,
+    &quot;图像分辨率限制，无法确认桌椅下方是否为独立基座结构，不影响主类判断。&quot;
+  ]
+}</pre></details><a href="../items/bcd9698ae17805107b38/e28d9f2e9f0ee1e88d5a/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2096.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、道路（黄）、植被（绿）、水体（蓝）和裸地（棕）的分布基本符合原图；Background（灰）覆盖了未明确归类的地面区域。主要疑点在于：(1) 多处道路边缘与实际路面存在明显偏移，尤其在交叉口和弯道处；(2) 局部植被被误标为Barren（如C2区东侧林带边缘）；(3) 未标注Vehicle类别，但原图中可见多辆汽车停放在停车场及路边，需确认是否应标为Vehicle=8。受限于影像分辨率（约0.5m/pixel），微小车辆与阴影难以可靠区分，无法确认所有疑似车辆目标。</p><div class="views"><figure><a href="../items/90aed458e9721e2eec15/f1f085db1db206437661/views/rgb.png" target="_blank" rel="noopener"><img src="../items/90aed458e9721e2eec15/f1f085db1db206437661/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/90aed458e9721e2eec15/f1f085db1db206437661/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/90aed458e9721e2eec15/f1f085db1db206437661/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/90aed458e9721e2eec15/f1f085db1db206437661/views/overlay.png" target="_blank" rel="noopener"><img src="../items/90aed458e9721e2eec15/f1f085db1db206437661/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/90aed458e9721e2eec15/f1f085db1db206437661/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、道路（黄）、植被（绿）、水体（蓝）和裸地（棕）的分布基本符合原图；Background（灰）覆盖了未明确归类的地面区域。主要疑点在于：(1) 多处道路边缘与实际路面存在明显偏移，尤其在交叉口和弯道处；(2) 局部植被被误标为Barren（如C2区东侧林带边缘）；(3) 未标注Vehicle类别，但原图中可见多辆汽车停放在停车场及路边，需确认是否应标为Vehicle=8。受限于影像分辨率（约0.5m/pixel），微小车辆与阴影难以可靠区分，无法确认所有疑似车辆目标。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;Background（灰）准确覆盖了未被其他类别占据的地面、屋顶阴影过渡区及部分碎石/铺装空地，与原图无明显冲突。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.94,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;Building（红）完整覆盖所有屋顶结构（红瓦/蓝顶厂房），边界基本贴合屋檐轮廓；仅个别角落因阴影或低分辨率略有外扩或内缩，属可接受误差。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.78,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;Road（黄）主干道主体正确，但在B2/C2交界处弯道内侧、C3路口南侧等位置，黄色区域明显超出实际沥青路面范围，侵入人行道或绿化带；另有多处路缘线偏移达数像素（约1–2m），影响语义精确性。&quot;
+    },
+    {
+      &quot;class_id&quot;: 4,
+      &quot;confidence&quot;: 0.96,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;Water（蓝）仅出现在D4右下角一小片水塘，形状与原图水面完全吻合，无错标或多标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 5,
+      &quot;confidence&quot;: 0.75,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;Barren（棕）覆盖了左下角大片裸土区域（D1），合理；但C2区东部沿道路的条带状绿色区域被标为Barren（棕），而原图显示为低矮灌木/草地，应属Vegetation（绿），疑似错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.82,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;Vegetation（绿）覆盖了多数树丛与绿地，但在A2/B2交界处道路北侧、C2厂房西侧等区域，部分植被被遗漏或误划入Barren；另有一处小型林带（B1左上）被标为Background（灰），可能漏标。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 3,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        250,
+        380,
+        420,
+        450
+      ],
+      &quot;location&quot;: &quot;主图B2区域：东西向主干道南侧弯道段&quot;,
+      &quot;evidence&quot;: &quot;原图中该段道路为标准沥青路面，两侧有人行道与绿化隔离带；mask中黄色Road区域向南偏移约3–4像素（≈1.5m），覆盖了部分绿化带（应为Vegetation），且未完全覆盖实际车行道边缘。&quot;,
+      &quot;review_action&quot;: &quot;请人工核对B2弯道处道路实际边界，确认是否应收缩Road区域并补充Vegetation。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 5,
+      &quot;suggested_class_id&quot;: 6,
+      &quot;bbox_1000&quot;: [
+        480,
+        520,
+        620,
+        590
+      ],
+      &quot;location&quot;: &quot;主图C2区域：大型厂房东侧条带状区域&quot;,
+      &quot;evidence&quot;: &quot;原图显示该区域为连续低矮绿色植被（灌木/草地），纹理清晰；mask中标为棕色Barren，与周围已标为绿色Vegetation的同类区域不一致。&quot;,
+      &quot;review_action&quot;: &quot;请核实C2东侧条带是否应从Barren改为Vegetation。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        720,
+        220,
+        780,
+        280
+      ],
+      &quot;location&quot;: &quot;主图A4区域：右侧大型停车场内密集停放车辆&quot;,
+      &quot;evidence&quot;: &quot;原图A4停车场内可见数十辆白色/深色小型车辆（尺寸约3–5m），排列整齐，符合Vehicle=8定义；mask中该区域全为Background（灰），未标注任何Vehicle像素。&quot;,
+      &quot;review_action&quot;: &quot;请确认是否应将停车场内清晰可辨的汽车目标标注为Vehicle=8；若规范明确排除静态车辆，则无需修改。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 6,
+      &quot;bbox_1000&quot;: [
+        120,
+        240,
+        190,
+        310
+      ],
+      &quot;location&quot;: &quot;主图B1左上角：道路北侧狭长林带&quot;,
+      &quot;evidence&quot;: &quot;原图显示该区域为茂密乔木林带，呈深绿色；mask中对应区域为Background（灰），未标为Vegetation（绿）。&quot;,
+      &quot;review_action&quot;: &quot;请人工判断该林带是否应补充Vegetation标签。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率有限（约0.5m/pixel），无法可靠区分小型车辆（如SUV/轿车）与深色阴影或杂物；对Vehicle=8的判定存在不确定性。&quot;,
+    &quot;部分区域存在强阴影（如建筑南侧），导致地物类型（如Barren vs Vegetation）边界模糊，影响局部分类可信度。&quot;,
+    &quot;未提供官方细分规范，无法确认‘休耕地’‘施工地’等是否应归入Barren或Agricultural；当前Agricultural=7未出现，但无证据表明其应存在。&quot;
+  ]
+}</pre></details><a href="../items/90aed458e9721e2eec15/f1f085db1db206437661/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2097.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、水体（蓝）、植被（绿）、背景（灰）分布合理；但存在多处道路被标为Background而非Road（ID 3），且局部区域疑似漏标Agricultural或Barren。未见明显错类或边界严重偏移，但Road类别完全缺失（统计为0像素），而原图中可见清晰土路/硬化路，构成重要疑点。受限于影像分辨率，细小目标（如车辆）无法确认，但Vehicle=8本应为0像素，符合预期。</p><div class="views"><figure><a href="../items/b474147c57bb2100b1df/c4a179ede77e5d23e4f9/views/rgb.png" target="_blank" rel="noopener"><img src="../items/b474147c57bb2100b1df/c4a179ede77e5d23e4f9/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/b474147c57bb2100b1df/c4a179ede77e5d23e4f9/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/b474147c57bb2100b1df/c4a179ede77e5d23e4f9/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/b474147c57bb2100b1df/c4a179ede77e5d23e4f9/views/overlay.png" target="_blank" rel="noopener"><img src="../items/b474147c57bb2100b1df/c4a179ede77e5d23e4f9/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/b474147c57bb2100b1df/c4a179ede77e5d23e4f9/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、水体（蓝）、植被（绿）、背景（灰）分布合理；但存在多处道路被标为Background而非Road（ID 3），且局部区域疑似漏标Agricultural或Barren。未见明显错类或边界严重偏移，但Road类别完全缺失（统计为0像素），而原图中可见清晰土路/硬化路，构成重要疑点。受限于影像分辨率，细小目标（如车辆）无法确认，但Vehicle=8本应为0像素，符合预期。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;大面积灰色区域对应裸露土地、空地及部分林间空隙，与Background定义相符；无明显应属其他类却被标为Background的区域。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;红色区域准确覆盖屋顶（红瓦/金属顶）和厂房结构，边界与影像吻合；A2、B4、C2等处建筑轮廓清晰匹配。&quot;
+    },
+    {
+      &quot;class_id&quot;: 4,
+      &quot;confidence&quot;: 0.97,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;蓝色区域完整覆盖两个鱼塘水面，颜色均一、无陆地混入；C3、A3处水体边缘与岸线自然过渡，无溢出或遗漏。&quot;
+    },
+    {
+      &quot;class_id&quot;: 5,
+      &quot;confidence&quot;: 0.65,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;仅少量棕色像素（B2右下角、D4左上角小片裸土），但原图中多处大面积裸露黄土/施工区（如A1左上、C2下方道路旁）未被标为Barren，疑似漏标；当前标注可能被归入Background。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;绿色区域覆盖茂密林地与果园，纹理与植被特征一致；C1、D1、D3等大片区域标注合理，无明显非植被误标。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;high&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 3,
+      &quot;bbox_1000&quot;: [
+        250,
+        650,
+        850,
+        950
+      ],
+      &quot;location&quot;: &quot;主图中下部贯穿东西的线性通道（D2-D4-C2-C3段）&quot;,
+      &quot;evidence&quot;: &quot;原图可见一条连续、较宽的浅褐色带状地物，具明显车辙痕迹与规则边缘，符合道路特征；mask中该区域全为灰色（Background=1），无任何Road=3像素。本地统计Road=0，与影像可见事实矛盾。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该线性地物是否应标注为Road（ID 3）；若为临时土路或未硬化路，需确认规范是否纳入Road范畴。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 5,
+      &quot;bbox_1000&quot;: [
+        80,
+        0,
+        300,
+        120
+      ],
+      &quot;location&quot;: &quot;A1左上角大面积裸露黄土区域&quot;,
+      &quot;evidence&quot;: &quot;原图A1左上为开阔裸土，无植被覆盖，质地松散，疑似施工或开挖区；mask中该区域为灰色（Background=1），未标为Barren=5。统计Barren仅2913像素，远低于视觉占比。&quot;,
+      &quot;review_action&quot;: &quot;请人工判断该区域是否属于Barren（ID 5）；若规范中Barren包含裸露非农业用地，则建议补充标注。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 6,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        480,
+        320,
+        540,
+        380
+      ],
+      &quot;location&quot;: &quot;C2中部偏右，建筑群与植被交界处&quot;,
+      &quot;evidence&quot;: &quot;原图中此处有小型棚屋（红顶）紧邻树林，mask将棚屋标为Building（红），但其南侧一小片林缘空地被标为Vegetation（绿），实际为裸土+零星杂草，更接近Barren或Background；边界锯齿状，与影像不贴合。&quot;,
+      &quot;review_action&quot;: &quot;请人工复核该交界处约10×10像素区域的语义归属，确认是否应调整为Background或Barren。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;ambiguous_definition&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        700,
+        250,
+        850,
+        350
+      ],
+      &quot;location&quot;: &quot;B4右下至C4上部，成片堆叠白色方块区域&quot;,
+      &quot;evidence&quot;: &quot;原图显示大量规则排列的白色矩形物体（疑似建材堆放或预制板），地面为压实土；mask标为Background（灰）。该地物既非建筑主体、也非典型Barren或Vegetation，类别归属模糊，需明确规范是否将其划入Barren或Background。&quot;,
+      &quot;review_action&quot;: &quot;请依据项目规范澄清此类人工堆放物的归类标准；当前标为Background可接受，但存在定义歧义风险。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率有限（约1m/pixel），无法确认微小目标（如车辆、农机）是否存在，故Vehicle=8为0像素无法证伪；&quot;,
+    &quot;部分区域（如林下、阴影区）地物细节不可辨，对Barren/Vegetation边界判断存疑；&quot;,
+    &quot;未提供‘道路’‘休耕地’等子类细化规范，对土路、临时用地归类依赖主观推断。&quot;
+  ]
+}</pre></details><a href="../items/b474147c57bb2100b1df/c4a179ede77e5d23e4f9/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2098.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>主视图显示大面积茂密植被（绿色），右上角有屋顶结构与水泥地；mask中红色区域（Building=2）覆盖屋顶，灰色区域（Background=1）覆盖水泥地及部分裸露地面，其余为绿色（Vegetation=6）。整体布局基本一致，但屋顶边缘与植被交界处存在明显边界偏移：原图中屋顶为深红褐色金属/瓦片材质，其南侧与东侧紧邻浓密树冠，mask中红色区域向植被区过度延伸约1~2像素（局部放大可见B4/C4交界处），疑似将部分树冠误标为Building；另在D4格内可见小型设备平台与两个白色储罐，其下方水泥基座被标为Background合理，但储罐本身未单独标注（属Vehicle或Ignore范畴，但Vehicle=8仅限汽车，储罐非车辆，应属Background或Ignore；当前标为Background可接受）。无证据支持Road、Water、Barren、Agricultural、Vehicle存在，其未出现不构成漏标。审查受限于影像分辨率，无法确认亚米级细节。</p><div class="views"><figure><a href="../items/5a0781cbf2a8231ef845/ee405bca290ef878b27c/views/rgb.png" target="_blank" rel="noopener"><img src="../items/5a0781cbf2a8231ef845/ee405bca290ef878b27c/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/5a0781cbf2a8231ef845/ee405bca290ef878b27c/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/5a0781cbf2a8231ef845/ee405bca290ef878b27c/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/5a0781cbf2a8231ef845/ee405bca290ef878b27c/views/overlay.png" target="_blank" rel="noopener"><img src="../items/5a0781cbf2a8231ef845/ee405bca290ef878b27c/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/5a0781cbf2a8231ef845/ee405bca290ef878b27c/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;主视图显示大面积茂密植被（绿色），右上角有屋顶结构与水泥地；mask中红色区域（Building=2）覆盖屋顶，灰色区域（Background=1）覆盖水泥地及部分裸露地面，其余为绿色（Vegetation=6）。整体布局基本一致，但屋顶边缘与植被交界处存在明显边界偏移：原图中屋顶为深红褐色金属/瓦片材质，其南侧与东侧紧邻浓密树冠，mask中红色区域向植被区过度延伸约1~2像素（局部放大可见B4/C4交界处），疑似将部分树冠误标为Building；另在D4格内可见小型设备平台与两个白色储罐，其下方水泥基座被标为Background合理，但储罐本身未单独标注（属Vehicle或Ignore范畴，但Vehicle=8仅限汽车，储罐非车辆，应属Background或Ignore；当前标为Background可接受）。无证据支持Road、Water、Barren、Agricultural、Vehicle存在，其未出现不构成漏标。审查受限于影像分辨率，无法确认亚米级细节。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域对应水泥地面、平台基座及部分裸露土面，与原图一致；未见明显错标&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.78,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;红色区域基本覆盖屋顶，但边界在B4/C4交界处向植被区轻微溢出，疑似将少量树冠误标为Building&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;绿色区域覆盖全部林区，纹理与密度匹配原图；仅在屋顶边缘有微小争议，主体无误&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 2,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        750,
+        300,
+        1000,
+        500
+      ],
+      &quot;location&quot;: &quot;图像右上区域，屋顶东南侧边缘（对应网格B4/C4交界附近）&quot;,
+      &quot;evidence&quot;: &quot;原图中该处为浓密树冠紧贴屋顶边缘，无明显屋檐外延；mask中红色（Building）区域超出屋顶实体轮廓，侵入树冠区域约1-2像素宽度；叠加图可见绿色植被被红色覆盖&quot;,
+      &quot;review_action&quot;: &quot;请人工核对屋顶实际边界与树冠交界处，确认是否应收缩Building标签至真实屋面范围&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;ambiguous_definition&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        850,
+        500,
+        1000,
+        750
+      ],
+      &quot;location&quot;: &quot;右下角平台区域，含两个白色圆柱形储罐及其基座&quot;,
+      &quot;evidence&quot;: &quot;原图中储罐为固定工业设施，非移动车辆；类别定义中Vehicle=8仅指汽车，故不应标为Vehicle；当前标为Background=1可接受，但需确认规范是否将此类固定设施归入Background或Ignore；无明确规范时暂不视为错标&quot;,
+      &quot;review_action&quot;: &quot;请确认项目规范中对固定储罐类设施的归类标准（Background / Ignore / 其他），当前标签暂按Background处理&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率有限，无法可靠判别亚米级边界（如屋檐滴水线、细小枝叶侵入）&quot;,
+    &quot;未提供额外标注规范，对‘施工地’‘未完工建筑’‘阴影’等无官方定义，无法判断其是否应归入Barren或Background&quot;,
+    &quot;小型目标（如地面散落物、细枝）因尺寸过小无法确认是否漏标&quot;
+  ]
+}</pre></details><a href="../items/5a0781cbf2a8231ef845/ee405bca290ef878b27c/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2102.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>主视图显示大面积植被与水体交界区域，mask中仅标注Background（灰色）与Vegetation（绿色），未标注Water（蓝色）；左下角可见明显水体及两处浮岛状植被，但mask中对应区域被标为Vegetation或Background，存在疑似漏标Water及边界错配问题。因无额外规范，无法确认浮岛是否应归入Agricultural或Vegetation，但水体本身应独立标注为Water。审查受限于影像分辨率与阴影遮挡，部分细小结构难以精判。</p><div class="views"><figure><a href="../items/7fbc15d3b80504ad92a2/e095964f93d8d143491c/views/rgb.png" target="_blank" rel="noopener"><img src="../items/7fbc15d3b80504ad92a2/e095964f93d8d143491c/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/7fbc15d3b80504ad92a2/e095964f93d8d143491c/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/7fbc15d3b80504ad92a2/e095964f93d8d143491c/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/7fbc15d3b80504ad92a2/e095964f93d8d143491c/views/overlay.png" target="_blank" rel="noopener"><img src="../items/7fbc15d3b80504ad92a2/e095964f93d8d143491c/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/7fbc15d3b80504ad92a2/e095964f93d8d143491c/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;主视图显示大面积植被与水体交界区域，mask中仅标注Background（灰色）与Vegetation（绿色），未标注Water（蓝色）；左下角可见明显水体及两处浮岛状植被，但mask中对应区域被标为Vegetation或Background，存在疑似漏标Water及边界错配问题。因无额外规范，无法确认浮岛是否应归入Agricultural或Vegetation，但水体本身应独立标注为Water。审查受限于影像分辨率与阴影遮挡，部分细小结构难以精判。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域对应裸露土坡、林间空地等非植被非水体背景，与原图一致；未见明显错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.8,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;绿色区域基本覆盖林地与灌丛，但左下C1/D1区域的浮岛状植被被标为Vegetation，而其下方水体未标Water；另B2/C2交界处河岸线附近有部分植被被误纳入Background（灰色），存在边界偏移疑点。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;high&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 4,
+      &quot;bbox_1000&quot;: [
+        0,
+        200,
+        350,
+        1000
+      ],
+      &quot;location&quot;: &quot;图像左侧整条河道及左下角水域（含C1、D1浮岛周边）&quot;,
+      &quot;evidence&quot;: &quot;原图清晰可见大面积灰褐色水面，表面平静无波纹，与植被边界分明；C1和D1处两块方形浮岛植被漂浮于水中，符合典型水体特征。mask中该区域未出现蓝色（Water=4），仅用绿色（Vegetation=6）或灰色（Background=1）填充，缺乏Water类别标注。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实左侧水域是否应标注为Water（ID 4）；若浮岛属人工种植，需确认是否应归入Agricultural（ID 7），但水体本身必须单独标注。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 6,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        250,
+        300,
+        380,
+        450
+      ],
+      &quot;location&quot;: &quot;B2单元格右下部至C2左上部河岸过渡带&quot;,
+      &quot;evidence&quot;: &quot;原图中该区域为浅滩/泥岸与植被交界，有稀疏草本与裸土混合；mask中此处被完全标为绿色（Vegetation），但实际可见部分裸露浅色土壤，应属Background（ID 1）或Barren（ID 5），当前标签过度扩张Vegetation边界。&quot;,
+      &quot;review_action&quot;: &quot;请人工核对B2-C2交界处河岸带像素归属，判断是否需将部分区域从Vegetation调整为Background或Barren。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;ambiguous_definition&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 6,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        50,
+        520,
+        220,
+        680
+      ],
+      &quot;location&quot;: &quot;C1单元格中央方形浮岛&quot;,
+      &quot;evidence&quot;: &quot;原图显示该浮岛为规则矩形、高度均一的绿色覆盖层，疑似人工种植水生作物（如水稻田浮床），但无文字或纹理证据确认其为Agricultural；若为自然芦苇丛则属Vegetation。当前标为Vegetation（ID 6）合理，但存在归类模糊性。&quot;,
+      &quot;review_action&quot;: &quot;请结合地理背景或时相信息判断该浮岛是否属于Agricultural（ID 7）；若无法确认，维持Vegetation标注亦可接受。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率有限，无法识别小于约5×5像素的目标（如小型车辆、细窄田埂）；&quot;,
+    &quot;左下角小船（D1）因尺寸过小且部分遮挡，无法确认是否为Vehicle（ID 8），故未列为问题；&quot;,
+    &quot;无官方规范说明休耕地、林下空地、浮岛植被的精确归类标准，争议区域依赖人工经验判断；&quot;,
+    &quot;阴影区域（如A3/B3树冠下方）地物类型难以可靠区分，未计入问题但影响局部置信度。&quot;
+  ]
+}</pre></details><a href="../items/7fbc15d3b80504ad92a2/e095964f93d8d143491c/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2104.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、道路（黄）、植被（深绿）、裸地（棕）区域基本对应；Background（灰）覆盖非目标区域合理。主要疑点为：(1) 多处小型车辆被标为Background而非Vehicle（ID 8），但因影像分辨率限制无法100%确认是否为汽车；(2) 局部农田/休耕地疑似应属Agricultural（ID 7）但当前mask中该类像素为0，需澄清定义；(3) 一处蓝块（B1区）疑似水体但标为Water（ID 4）面积过小且形态不典型。未发现明显错类或边界严重偏移，但存在若干需人工复核的局部争议。</p><div class="views"><figure><a href="../items/d7cd058ee373d1dc336a/7936b065a01da4e67027/views/rgb.png" target="_blank" rel="noopener"><img src="../items/d7cd058ee373d1dc336a/7936b065a01da4e67027/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/d7cd058ee373d1dc336a/7936b065a01da4e67027/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/d7cd058ee373d1dc336a/7936b065a01da4e67027/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/d7cd058ee373d1dc336a/7936b065a01da4e67027/views/overlay.png" target="_blank" rel="noopener"><img src="../items/d7cd058ee373d1dc336a/7936b065a01da4e67027/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/d7cd058ee373d1dc336a/7936b065a01da4e67027/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、道路（黄）、植被（深绿）、裸地（棕）区域基本对应；Background（灰）覆盖非目标区域合理。主要疑点为：(1) 多处小型车辆被标为Background而非Vehicle（ID 8），但因影像分辨率限制无法100%确认是否为汽车；(2) 局部农田/休耕地疑似应属Agricultural（ID 7）但当前mask中该类像素为0，需澄清定义；(3) 一处蓝块（B1区）疑似水体但标为Water（ID 4）面积过小且形态不典型。未发现明显错类或边界严重偏移，但存在若干需人工复核的局部争议。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域准确覆盖厂房间空地、土路边缘、林下空隙等非目标背景，与原图一致；无明显误标或漏标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.98,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;红色区域严格对应屋顶（红瓦/彩钢）及墙体轮廓，包括主厂房、附属建筑、小型棚屋，边界贴合良好；无错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.96,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;黄色带状区域完整覆盖主干道、辅路及交叉口，车道线与路肩清晰可辨；仅极细支路边缘有轻微锯齿，属正常标注粒度。&quot;
+    },
+    {
+      &quot;class_id&quot;: 4,
+      &quot;confidence&quot;: 0.7,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;仅B1区一小块蓝色（约2×2像素）标为Water，但原图中该处为浅色硬化地面或干涸洼地，无水面反光特征；疑似误标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 5,
+      &quot;confidence&quot;: 0.88,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;棕色区域对应裸露土壤、施工堆土及未绿化边坡，位置与纹理匹配；无明显多标或漏标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;深绿色区域覆盖林地、灌丛及草地，与植被纹理一致；林缘边界自然过渡，未见将道路/建筑误标为Vegetation。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        620,
+        600,
+        640,
+        620
+      ],
+      &quot;location&quot;: &quot;主图右侧高速路肩旁，C3区下方约1/3处&quot;,
+      &quot;evidence&quot;: &quot;原图可见一白色小型矩形目标（约3×1.5像素），位于路肩停车区，形态类似静止汽车；mask中该位置为Background（灰），未标Vehicle。因分辨率限制无法100%确认是否为汽车，但符合Vehicle典型停放场景。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该目标是否为汽车；若确认则应补标为Vehicle（ID 8）&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 7,
+      &quot;bbox_1000&quot;: [
+        780,
+        750,
+        980,
+        980
+      ],
+      &quot;location&quot;: &quot;主图右下角弧形田地区域，D4区大部分&quot;,
+      &quot;evidence&quot;: &quot;原图可见规整条带状耕作痕迹与浅绿-黄褐色交替斑块，符合农田特征；mask中该区域全为Vegetation（深绿）或Background（灰），无Agricultural（浅绿）像素。但未提供农业用地官方定义，无法确认休耕地/未播种地是否归属Agricultural。&quot;,
+      &quot;review_action&quot;: &quot;请依据项目规范确认该类耕地是否应标为Agricultural（ID 7）；若应标则需补充&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 4,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        80,
+        750,
+        120,
+        790
+      ],
+      &quot;location&quot;: &quot;主图左下角B1区左侧小蓝块&quot;,
+      &quot;evidence&quot;: &quot;原图中该处为浅灰色平整硬质表面，无镜面反射或水体纹理；疑似水泥地坪或干涸池塘底，非活跃水体。标为Water（ID 4）缺乏影像证据。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该区域是否为水体；若非水体，建议改为Background或Barren&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 3,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        220,
+        320,
+        300,
+        360
+      ],
+      &quot;location&quot;: &quot;主图中上部，B2区道路与植被交界处&quot;,
+      &quot;evidence&quot;: &quot;原图中道路边缘有碎石缓冲带，mask将部分缓冲带标为Road（黄），而相邻植被（深绿）起始点偏内约2像素；边界略向植被侧收缩，导致少量裸土被归入Background。&quot;,
+      &quot;review_action&quot;: &quot;请核对道路边界定义，确认缓冲带是否应纳入Road类别&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像空间分辨率有限（约0.5m/pixel），无法可靠区分小型车辆类型（如汽车vs三轮车），故Vehicle类缺失问题仅能列为疑似&quot;,
+    &quot;未提供Agricultural与Vegetation/Barren的细分规范，休耕地、撂荒地、苗圃等边界模糊区域无法定论&quot;,
+    &quot;局部阴影区域（如建筑北侧）与真实地物颜色接近，可能影响Vegetation/Barren判读，但当前mask未见明显误标&quot;
+  ]
+}</pre></details><a href="../items/d7cd058ee373d1dc336a/7936b065a01da4e67027/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2105.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、道路（黄）、植被（深绿）、背景（灰）区域基本对应；但存在一处疑似错标：C3区域中紫色小块（Vehicle=8）在原图中为白色小型物体，形态接近轿车，但尺寸过小且被树冠部分遮挡，无法100%确认为汽车；另有一处道路边界与实际铺装边缘存在轻微偏移（B3-C3交界处）。未发现明显漏标或多标。审查受限于图像分辨率与遮挡，对微小目标判断存疑。</p><div class="views"><figure><a href="../items/794b950de61c286d92cf/f2ad35807ee923c23da5/views/rgb.png" target="_blank" rel="noopener"><img src="../items/794b950de61c286d92cf/f2ad35807ee923c23da5/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/794b950de61c286d92cf/f2ad35807ee923c23da5/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/794b950de61c286d92cf/f2ad35807ee923c23da5/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/794b950de61c286d92cf/f2ad35807ee923c23da5/views/overlay.png" target="_blank" rel="noopener"><img src="../items/794b950de61c286d92cf/f2ad35807ee923c23da5/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/794b950de61c286d92cf/f2ad35807ee923c23da5/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、道路（黄）、植被（深绿）、背景（灰）区域基本对应；但存在一处疑似错标：C3区域中紫色小块（Vehicle=8）在原图中为白色小型物体，形态接近轿车，但尺寸过小且被树冠部分遮挡，无法100%确认为汽车；另有一处道路边界与实际铺装边缘存在轻微偏移（B3-C3交界处）。未发现明显漏标或多标。审查受限于图像分辨率与遮挡，对微小目标判断存疑。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域对应建筑阴影与裸露地面，无明显错标；与原图中楼体底部及空地一致。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.98,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;红色区域完整覆盖主楼体外立面与屋顶，窗格、墙体纹理清晰匹配，无错配。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.82,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;黄色道路在B3-C3交界处边界略偏离实际铺装边缘，向植被侧偏移约1-2像素（归一化约2~4单位），可能因分割边界平滑导致。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.93,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;深绿色区域准确覆盖所有树冠，包括D1-D4大片林区及C2/C3零星树木，无明显误标为其他类。&quot;
+    },
+    {
+      &quot;class_id&quot;: 8,
+      &quot;confidence&quot;: 0.65,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;C3中紫色小块（约3×3像素）对应原图中一辆白色小型车辆，但因分辨率低、部分被树叶遮挡，无法排除为小型货车或三轮车可能；按规范仅汽车可标为Vehicle=8，故存疑。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 8,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        500,
+        600,
+        550,
+        650
+      ],
+      &quot;location&quot;: &quot;C3格网中心偏左，白色小车位置&quot;,
+      &quot;evidence&quot;: &quot;原图可见一辆白色小型机动车辆停于道路旁，外形近似轿车，但图像分辨率有限（约3×3像素），无法确认是否为四轮乘用车；未见车窗、车门等明确汽车特征；非自行车/摩托车轮廓。&quot;,
+      &quot;review_action&quot;: &quot;请人工核对C3中白色小目标是否确为汽车（Vehicle=8），若为其他类型机械则需修正类别。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 3,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        450,
+        500,
+        550,
+        600
+      ],
+      &quot;location&quot;: &quot;B3与C3交界处道路右侧边缘&quot;,
+      &quot;evidence&quot;: &quot;原图中道路铺装边缘呈锯齿状，mask中黄色Road区域向右（植被侧）延伸约1-2像素，覆盖了少量草地；该偏移在局部图中可见，但不影响主体结构识别。&quot;,
+      &quot;review_action&quot;: &quot;请人工确认B3-C3交界处道路右边界是否应内收至铺装实际边缘。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;图像分辨率为1024×1024，微小目标（如Vehicle）仅占数像素，无法可靠区分汽车与其他小型机动车辆&quot;,
+    &quot;C3中白色目标被树冠部分遮挡，影响类别判定&quot;,
+    &quot;未提供额外标注规范，对‘休耕地’‘施工地’等未出现类别无法评估潜在漏标&quot;
+  ]
+}</pre></details><a href="../items/794b950de61c286d92cf/f2ad35807ee923c23da5/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2106.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标注大体符合影像：红色区域（Building=2）基本对应屋顶密集区，黄色线（Road=3）匹配主干道与支路，灰色（Background=1）覆盖裸地、铺装空地及部分低矮结构；绿色小块（Vegetation=6）出现在少量树丛处。主要疑点为：(1) 多处屋顶被标为Building但实际为蓝色/灰色波纹金属顶（疑似工业棚屋或临时建筑），是否应归入Building存在定义模糊；(2) 右下角大型蓝色厂房顶部被标为Background而非Building，与相邻红顶住宅处理不一致；(3) 极少量植被（如B1左上角绿块）可能漏标或错标为Vegetation，但面积微小且边界模糊。未发现明显漏标道路或水体，Vehicle=8无标注且影像中无可确认汽车目标，不构成问题。受限于影像分辨率（约0.5m/pixel），细小目标与材质判断存在不确定性。</p><div class="views"><figure><a href="../items/27c31c2e1a43fdac431f/1e75c287f52d6a357da7/views/rgb.png" target="_blank" rel="noopener"><img src="../items/27c31c2e1a43fdac431f/1e75c287f52d6a357da7/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/27c31c2e1a43fdac431f/1e75c287f52d6a357da7/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/27c31c2e1a43fdac431f/1e75c287f52d6a357da7/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/27c31c2e1a43fdac431f/1e75c287f52d6a357da7/views/overlay.png" target="_blank" rel="noopener"><img src="../items/27c31c2e1a43fdac431f/1e75c287f52d6a357da7/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/27c31c2e1a43fdac431f/1e75c287f52d6a357da7/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标注大体符合影像：红色区域（Building=2）基本对应屋顶密集区，黄色线（Road=3）匹配主干道与支路，灰色（Background=1）覆盖裸地、铺装空地及部分低矮结构；绿色小块（Vegetation=6）出现在少量树丛处。主要疑点为：(1) 多处屋顶被标为Building但实际为蓝色/灰色波纹金属顶（疑似工业棚屋或临时建筑），是否应归入Building存在定义模糊；(2) 右下角大型蓝色厂房顶部被标为Background而非Building，与相邻红顶住宅处理不一致；(3) 极少量植被（如B1左上角绿块）可能漏标或错标为Vegetation，但面积微小且边界模糊。未发现明显漏标道路或水体，Vehicle=8无标注且影像中无可确认汽车目标，不构成问题。受限于影像分辨率（约0.5m/pixel），细小目标与材质判断存在不确定性。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域广泛覆盖无显著地物的铺装空地、碎石场、操场外围等，与Background定义相符；未见明显错标为Background的建筑或道路。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.78,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;多数红顶住宅正确标注为Building；但D3/D4区域大型蓝色波纹金属顶厂房、C3中部分灰顶低矮结构被标为Building，其形态更接近临时构筑物或工业棚，是否属于&#x27;Building&#x27;需规范澄清；另C3右下角一红顶结构被标为Background，疑似错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;黄色线精确沿道路中心延伸，覆盖主干道（右侧纵向）、横向支路及小区内部通道，无明显偏移或多标；未见道路被漏标或误标为Background。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.65,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;仅B1左上角一小块绿色（约10×10像素）标为Vegetation，原图可见为树冠，但周边同类树丛（如A2/B2交界处）未标注；可能为局部漏标或选择性标注，因面积过小且影像分辨率限制，无法确认是否应统一标注。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;ambiguous_definition&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 2,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        660,
+        660,
+        740,
+        720
+      ],
+      &quot;location&quot;: &quot;D3区域中部：大型蓝色波纹金属顶厂房&quot;,
+      &quot;evidence&quot;: &quot;原图可见该建筑为单层大跨度钢结构厂房，屋顶为蓝色波纹金属板，无传统房屋立面特征；mask中标为红色（Building=2），但同类结构在C3右下角（约[680,580,720,610]）却被标为灰色（Background=1），处理不一致。无规范说明此类工业构筑物是否归属Building。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该类工业棚屋/厂房是否应统一归入Building，或需新增子类；对比C3右下角同类型结构标注差异。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: 2,
+      &quot;bbox_1000&quot;: [
+        680,
+        580,
+        720,
+        610
+      ],
+      &quot;location&quot;: &quot;C3右下角：红顶低矮结构&quot;,
+      &quot;evidence&quot;: &quot;原图可见该区域为红瓦斜屋顶、有墙体轮廓的独立小建筑（疑似岗亭或配电房），与周边红顶住宅形态一致；mask中该区域为灰色（Background=1），而相邻同类结构均标为红色（Building=2）。&quot;,
+      &quot;review_action&quot;: &quot;请人工确认该目标是否应标为Building=2，避免同类结构标注不一致。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 6,
+      &quot;bbox_1000&quot;: [
+        120,
+        180,
+        180,
+        240
+      ],
+      &quot;location&quot;: &quot;B2左上部：树丛区域&quot;,
+      &quot;evidence&quot;: &quot;原图B2格内左侧有一片明显树冠（深绿色、非规则形状），与B1左上角已标Vegetation位置相似；mask中该区域为灰色（Background=1），未标注Vegetation。因影像分辨率限制，无法确认是否为灌木或小树，但视觉上具植被纹理。&quot;,
+      &quot;review_action&quot;: &quot;请人工判断该区域是否应补充Vegetation标签；若规范要求仅标注成片林地，则可忽略。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率约0.5m/pixel，无法可靠区分小型临时构筑物（如彩钢棚）与正式Building；屋顶材质（瓦片/金属）影响类别判断。&quot;,
+    &quot;Vegetation仅占0.23%，微小斑块边界模糊，难以确认是否漏标；未提供植被最小面积阈值规范。&quot;,
+    &quot;无额外标注规范说明&#x27;Building&#x27;是否包含单层工业厂房、岗亭等非住宅结构，导致部分标注存在定义歧义。&quot;
+  ]
+}</pre></details><a href="../items/27c31c2e1a43fdac431f/1e75c287f52d6a357da7/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2107.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、植被（绿）、车辆（紫）区域基本对应；背景（灰）覆盖广场、道路及空地合理。主要疑点为：1）停车场内白色标线区域被标为Vehicle（8），但原图中该区域为划线地面，无车辆实体；2）部分车辆顶部天窗/反光区域被错误纳入Vehicle掩膜，实际应属Vehicle本体，但边界略溢出至地面；3）左上角台阶区域有行人行走，但未标注为Background或Vehicle，而当前mask将其归为Background（合理），无漏标问题。受限于图像分辨率，无法确认极小目标（如远处行人细节）是否应单独分类，但不影响主体判断。</p><div class="views"><figure><a href="../items/4c56e69a0c897602fc1e/bd05db1247b23b5dc36c/views/rgb.png" target="_blank" rel="noopener"><img src="../items/4c56e69a0c897602fc1e/bd05db1247b23b5dc36c/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/4c56e69a0c897602fc1e/bd05db1247b23b5dc36c/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/4c56e69a0c897602fc1e/bd05db1247b23b5dc36c/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/4c56e69a0c897602fc1e/bd05db1247b23b5dc36c/views/overlay.png" target="_blank" rel="noopener"><img src="../items/4c56e69a0c897602fc1e/bd05db1247b23b5dc36c/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/4c56e69a0c897602fc1e/bd05db1247b23b5dc36c/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;high&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、植被（绿）、车辆（紫）区域基本对应；背景（灰）覆盖广场、道路及空地合理。主要疑点为：1）停车场内白色标线区域被标为Vehicle（8），但原图中该区域为划线地面，无车辆实体；2）部分车辆顶部天窗/反光区域被错误纳入Vehicle掩膜，实际应属Vehicle本体，但边界略溢出至地面；3）左上角台阶区域有行人行走，但未标注为Background或Vehicle，而当前mask将其归为Background（合理），无漏标问题。受限于图像分辨率，无法确认极小目标（如远处行人细节）是否应单独分类，但不影响主体判断。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域覆盖广场铺装、台阶、空地等非地物表面，与Background定义一致；无明显错标或漏标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;红色区域准确对应左侧建筑主体及附属结构，边界与影像轮廓吻合；未见明显多标或漏标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;绿色区域完整覆盖左下角树冠群落，纹理与植被特征匹配；边缘与裸土过渡自然，无明显错配。&quot;
+    },
+    {
+      &quot;class_id&quot;: 8,
+      &quot;confidence&quot;: 0.7,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;紫色区域包含5辆停放汽车，主体正确；但B4/C4/D4等车位内白色标线区域被错误标记为Vehicle，原图中该处仅为地面划线，无车辆实体；另C3车辆右后轮附近地面被纳入Vehicle掩膜，存在轻微边界外扩。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;extra_label&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 8,
+      &quot;suggested_class_id&quot;: 1,
+      &quot;bbox_1000&quot;: [
+        600,
+        600,
+        770,
+        700
+      ],
+      &quot;location&quot;: &quot;C4车位内白色停车线区域（约第3-4辆车前方地面）&quot;,
+      &quot;evidence&quot;: &quot;原图中该区域为浅灰色沥青路面+白色标线，无任何车辆实体；mask中对应位置呈紫色（Vehicle），属无效标注。该区域在overlay中清晰可见为地面，非车辆投影或阴影。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实C4车位标线区域是否应归属Background（1），并修正mask中多余Vehicle标签。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 8,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        550,
+        400,
+        720,
+        490
+      ],
+      &quot;location&quot;: &quot;B4车位黑色SUV右下侧地面&quot;,
+      &quot;evidence&quot;: &quot;原图中该车右后轮接触地面处，mask紫色区域轻微延伸至车体外约1-2像素的灰色铺装面；属边界偏移，非独立目标。&quot;,
+      &quot;review_action&quot;: &quot;请人工核对B4车辆掩膜边界是否需微调以紧贴车体轮廓。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        260,
+        60,
+        310,
+        90
+      ],
+      &quot;location&quot;: &quot;A2格内台阶上方两人行走区域&quot;,
+      &quot;evidence&quot;: &quot;原图A2格可见两名行人（一黑衣一白衣），尺寸较小但形态可辨；mask中该区域为灰色（Background），未单独标注为Vehicle（8）——但根据规范，Vehicle仅指汽车，行人不属于Vehicle；且无其他类别涵盖行人，故此处不构成漏标，仅作说明。&quot;,
+      &quot;review_action&quot;: &quot;确认行人是否应归入Background（合理），无需补充标签；若后续规范明确‘行人’需单列，则需更新类别体系。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;图像分辨率为1024×1024，无法可靠识别小于3×3像素的目标（如远处自行车、小型动物）；&quot;,
+    &quot;车辆天窗/玻璃反光区域与车身材质差异导致边界判断存在主观性；&quot;,
+    &quot;未提供‘行人’‘阴影’‘施工地’等细粒度定义，故对模糊区域仅基于现有8类框架评估。&quot;
+  ]
+}</pre></details><a href="../items/4c56e69a0c897602fc1e/bd05db1247b23b5dc36c/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2108.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标注大体符合影像：建筑（红）、道路（黄）、植被（绿）与背景（灰）分布合理；但局部存在疑似错标与漏标。主要依据是主视图3中A2、B2、C2等区域建筑屋顶被标为Building，而原图显示其为未完工/结构裸露状态，可能应属Barren（ID5）；另有多处小型绿色斑块在原图中为裸土或铺装地，却被标为Vegetation（ID6）。受限于影像分辨率（约0.5m/pixel），无法确认细小目标是否为车辆或阴影，故Vehicle类未出现不视为漏标。未提供官方细分规范，故对休耕地、施工地等归类保持谨慎。</p><div class="views"><figure><a href="../items/661a1f38e27ffa6d6a28/54d15c201f58928884dc/views/rgb.png" target="_blank" rel="noopener"><img src="../items/661a1f38e27ffa6d6a28/54d15c201f58928884dc/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/661a1f38e27ffa6d6a28/54d15c201f58928884dc/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/661a1f38e27ffa6d6a28/54d15c201f58928884dc/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/661a1f38e27ffa6d6a28/54d15c201f58928884dc/views/overlay.png" target="_blank" rel="noopener"><img src="../items/661a1f38e27ffa6d6a28/54d15c201f58928884dc/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/661a1f38e27ffa6d6a28/54d15c201f58928884dc/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标注大体符合影像：建筑（红）、道路（黄）、植被（绿）与背景（灰）分布合理；但局部存在疑似错标与漏标。主要依据是主视图3中A2、B2、C2等区域建筑屋顶被标为Building，而原图显示其为未完工/结构裸露状态，可能应属Barren（ID5）；另有多处小型绿色斑块在原图中为裸土或铺装地，却被标为Vegetation（ID6）。受限于影像分辨率（约0.5m/pixel），无法确认细小目标是否为车辆或阴影，故Vehicle类未出现不视为漏标。未提供官方细分规范，故对休耕地、施工地等归类保持谨慎。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域对应无显著地物的地面、广场、屋顶平台等，与Background定义一致；未见明显错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.75,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;多处红色区域（如A2、B2、C2）对应建筑顶部为裸露混凝土/钢筋结构，无完整屋顶覆盖，影像中呈现灰白纹理而非典型建成区外观，疑似应归为Barren（ID5）而非Building（ID2）。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;黄色带状区域与主干道、支路位置高度吻合，宽度与走向合理；交叉口、弯道形态自然，未见明显错配。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.65,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;若干小块绿色区域（如A1右下、B4左上、D2中部）在原图中为浅褐/灰白色裸土、碎石地或铺装空地，缺乏植被冠层特征，疑似误标为Vegetation；部分区域可能为低矮杂草，但影像分辨率不足以确认。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 2,
+      &quot;suggested_class_id&quot;: 5,
+      &quot;bbox_1000&quot;: [
+        250,
+        120,
+        450,
+        280
+      ],
+      &quot;location&quot;: &quot;主视图3 A2区域：高层住宅楼顶面呈灰白网格状，无屋面覆盖，可见钢筋结构&quot;,
+      &quot;evidence&quot;: &quot;原图A2中该建筑顶部为未完工状态，表面粗糙、无植被、无防水层，与已建成Building（ID2）典型光滑/瓦片/金属屋顶外观不符；更接近Barren（ID5）定义中的‘裸露地表’特征。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实A2、B2、C2等类似未完工建筑顶部是否应归为Barren（ID5）&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 6,
+      &quot;suggested_class_id&quot;: 1,
+      &quot;bbox_1000&quot;: [
+        120,
+        680,
+        220,
+        760
+      ],
+      &quot;location&quot;: &quot;主视图3 D2左上角小绿块：位于坡地边缘，原图为浅褐色疏松土壤&quot;,
+      &quot;evidence&quot;: &quot;原图D2该区域无连续绿色冠层，呈斑驳浅褐纹理，与周围Vegetation（ID6）连片绿色明显不同；更可能属于Background（ID1）或Barren（ID5），但因面积小且无明确裸土证据，暂建议核验是否应为Background。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实D2左上角及类似小绿斑是否真实为植被，或应调整为Background/Barren&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 5,
+      &quot;bbox_1000&quot;: [
+        850,
+        820,
+        980,
+        940
+      ],
+      &quot;location&quot;: &quot;主视图3 D4右下角红砖场旁大片浅褐区域：无建筑、无植被、无道路&quot;,
+      &quot;evidence&quot;: &quot;原图D4右下角存在约30×40像素的均匀浅褐色裸露地表，无任何结构或植被覆盖，当前mask标为Background（灰），但根据类别定义，此类裸土更符合Barren（ID5）；因未提供官方细则，仅作疑似漏标提示。&quot;,
+      &quot;review_action&quot;: &quot;请人工判断该裸露区域是否应补充为Barren（ID5）&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率有限（约0.5m），无法可靠区分低矮灌木、杂草与裸土；细小目标（如停放车辆）无法确认是否为Vehicle（ID8）&quot;,
+    &quot;未提供‘未完工建筑’‘施工地’等场景的官方归类标准，对Border cases（如半完工屋顶）只能基于可见纹理推测&quot;,
+    &quot;局部阴影区域（如建筑西侧）与真实地物边界模糊，影响Vegetation/Background判别&quot;
+  ]
+}</pre></details><a href="../items/661a1f38e27ffa6d6a28/54d15c201f58928884dc/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2109.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、道路（黄）、植被（绿）、背景（灰）和车辆（紫）区域基本对应；但左上角A1/B1区域存在明显错标与疑似漏标：人行横道被标为Road（黄），而实际应属Background（灰）；一辆红色卡车在原图中清晰可见，但mask中未标注为Vehicle（紫），仅局部有紫色小块疑似误标；另有一处灰色条带（B1中）疑似将道路边缘误标为Background。受限于图像分辨率与视角，微小目标与边界细节无法精判。</p><div class="views"><figure><a href="../items/59dd88d96e8b88e375eb/31acaae30abc4b0b9001/views/rgb.png" target="_blank" rel="noopener"><img src="../items/59dd88d96e8b88e375eb/31acaae30abc4b0b9001/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/59dd88d96e8b88e375eb/31acaae30abc4b0b9001/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/59dd88d96e8b88e375eb/31acaae30abc4b0b9001/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/59dd88d96e8b88e375eb/31acaae30abc4b0b9001/views/overlay.png" target="_blank" rel="noopener"><img src="../items/59dd88d96e8b88e375eb/31acaae30abc4b0b9001/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/59dd88d96e8b88e375eb/31acaae30abc4b0b9001/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、道路（黄）、植被（绿）、背景（灰）和车辆（紫）区域基本对应；但左上角A1/B1区域存在明显错标与疑似漏标：人行横道被标为Road（黄），而实际应属Background（灰）；一辆红色卡车在原图中清晰可见，但mask中未标注为Vehicle（紫），仅局部有紫色小块疑似误标；另有一处灰色条带（B1中）疑似将道路边缘误标为Background。受限于图像分辨率与视角，微小目标与边界细节无法精判。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;大面积灰色区域（如B1中部、D4建筑阴影区）对应裸露地面/铺装非道路区域，符合Background定义；无明显错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;右下D4建筑群轮廓与mask红色区域高度吻合；墙体、屋顶结构清晰，无明显错配。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.75,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;A1人行横道区域被标为黄色（Road），但原图中为白色条纹斑马线+灰色路面，属交通设施附属部分，按常规应归Background或需规范明确；此处可能错类。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;主体绿色区域覆盖茂密树冠，与植被形态一致；林间小径、空隙未被误标为其他类，保持为Vegetation合理。&quot;
+    },
+    {
+      &quot;class_id&quot;: 8,
+      &quot;confidence&quot;: 0.6,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;A1左下红色卡车清晰可见，但mask中无对应紫色Vehicle区域；仅B1左侧一小块紫色（疑似车辆）位置偏移且形状不符，可能为误标或漏标。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 3,
+      &quot;suggested_class_id&quot;: 1,
+      &quot;bbox_1000&quot;: [
+        0,
+        0,
+        125,
+        125
+      ],
+      &quot;location&quot;: &quot;A1左上人行横道区域&quot;,
+      &quot;evidence&quot;: &quot;原图中为白色条纹人行横道+灰色沥青路面，无车行道特征；mask标为黄色（Road），但该区域无车道线、无车流痕迹，更符合Background（灰）定义。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实人行横道是否应归入Road或Background；若规范未明确，建议标注为Background。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        0,
+        420,
+        40,
+        520
+      ],
+      &quot;location&quot;: &quot;A1左下红色卡车位置&quot;,
+      &quot;evidence&quot;: &quot;原图A1左下可见一辆红色重型卡车（车头、驾驶室、货箱清晰），尺寸显著；mask中无对应紫色Vehicle区域，仅有B1左侧一小块紫色（约10×20像素）位置偏离且形状不似车辆。&quot;,
+      &quot;review_action&quot;: &quot;请人工确认该卡车是否应标注为Vehicle（ID 8）；若确认是汽车类，则需补充标注。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        50,
+        250,
+        180,
+        380
+      ],
+      &quot;location&quot;: &quot;B1中部灰色条带&quot;,
+      &quot;evidence&quot;: &quot;原图中该区域为浅灰色铺装路面，紧邻道路边缘，与A1道路相连；mask中为灰色（Background），但其纹理与宽度更接近辅路或路肩，可能应属Road（黄）。&quot;,
+      &quot;review_action&quot;: &quot;请人工判断该灰色条带是否属于Road范畴，或是否为Background；注意避免将路缘石/路肩误标为Background。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;图像为俯视高角度拍摄，部分林下区域、建筑阴影内细节不可见，无法确认是否存在小型车辆或未完工结构；&quot;,
+    &quot;车辆类别严格限定为汽车，红色卡车类型需人工确认是否属于Vehicle（ID 8）范畴；&quot;,
+    &quot;人行横道、路肩等过渡地带的类别归属依赖具体标注规范，当前无官方细则，判断存疑。&quot;
+  ]
+}</pre></details><a href="../items/59dd88d96e8b88e375eb/31acaae30abc4b0b9001/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2112.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签大体符合影像：顶部植被区标为Vegetation（6），中部水泥空地标为Background（1），底部厂房屋顶标为Building（2）。但存在两处明显疑点：(1) A1区域水体/泥滩被标为Vegetation，实际为裸露浅水或淤泥，无稳定植被覆盖；(2) B2/B3/B4中沿墙排列的灌木丛被整体纳入Vegetation，但其下方紧邻的灰色水泥地面在mask中未被正确划分为Background，而是与植被边界混杂，疑似边界偏移。因未提供休耕地、施工地等细分规范，无法确认是否应归入Barren或保留为Vegetation，需人工澄清。</p><div class="views"><figure><a href="../items/5f6a1ea20db265c4c0c9/40f9ce0d82f4cf409d31/views/rgb.png" target="_blank" rel="noopener"><img src="../items/5f6a1ea20db265c4c0c9/40f9ce0d82f4cf409d31/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/5f6a1ea20db265c4c0c9/40f9ce0d82f4cf409d31/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/5f6a1ea20db265c4c0c9/40f9ce0d82f4cf409d31/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/5f6a1ea20db265c4c0c9/40f9ce0d82f4cf409d31/views/overlay.png" target="_blank" rel="noopener"><img src="../items/5f6a1ea20db265c4c0c9/40f9ce0d82f4cf409d31/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/5f6a1ea20db265c4c0c9/40f9ce0d82f4cf409d31/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签大体符合影像：顶部植被区标为Vegetation（6），中部水泥空地标为Background（1），底部厂房屋顶标为Building（2）。但存在两处明显疑点：(1) A1区域水体/泥滩被标为Vegetation，实际为裸露浅水或淤泥，无稳定植被覆盖；(2) B2/B3/B4中沿墙排列的灌木丛被整体纳入Vegetation，但其下方紧邻的灰色水泥地面在mask中未被正确划分为Background，而是与植被边界混杂，疑似边界偏移。因未提供休耕地、施工地等细分规范，无法确认是否应归入Barren或保留为Vegetation，需人工澄清。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;中部大面积水泥空地、厂房前坪及部分墙体阴影区域均标为Background（灰色），与影像中无显著地物覆盖的裸露硬化面一致；未见明显错标或漏标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;底部红色波纹金属屋顶完整标为Building（红色），轮廓与影像吻合；左侧蓝色箱体、白色棚顶等附属结构虽小但未被误标为Building，处理合理。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.75,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;顶部A2-A4及B2-B4的茂密绿色区域标为Vegetation合理，但A1区域为浅色水体/泥滩，表面有稀疏浮草但主体为裸露沉积物，按常规应属Barren或Water；当前标为Vegetation存疑。另B2-B4灌木丛下缘与水泥地交界处mask边界呈锯齿状侵入灰色区，疑似将部分Background误纳入Vegetation。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 6,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        0,
+        0,
+        250,
+        125
+      ],
+      &quot;location&quot;: &quot;A1区域：左上角狭长带状浅黄绿色区域，毗邻土路与沟渠&quot;,
+      &quot;evidence&quot;: &quot;原图可见该区域为浑浊浅水或湿润淤泥滩，表面偶有零星浮萍/草叶，但无连续植被冠层；颜色偏黄褐，纹理平滑，与A2-A4浓密绿色植被明显不同。非稳定植被覆盖区，可能属于Barren或Water，但缺乏明确规范，不能确认应改为何类。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实A1区域地表类型：是否为季节性水体、裸露河床或临时堆土场？若为非植被主导，建议评估是否应调整类别。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 6,
+      &quot;suggested_class_id&quot;: 1,
+      &quot;bbox_1000&quot;: [
+        100,
+        250,
+        750,
+        375
+      ],
+      &quot;location&quot;: &quot;B2-B4横向带：沿围墙一排灌木丛底部与水泥地面交界处&quot;,
+      &quot;evidence&quot;: &quot;原图中灌木丛根部紧贴灰色水泥地面，边界清晰；但mask中Vegetation（绿色）向下延伸呈锯齿状凸入灰色Background区域约1-2像素宽，导致部分本应为Background的地面被误标为Vegetation。该偏移在B2、B3、B4三格中重复出现，非随机噪声。&quot;,
+      &quot;review_action&quot;: &quot;请人工核对B2-B4中灌木丛底部边界，确认是否应严格沿植被冠层下缘切割，避免将硬化地面误纳入Vegetation。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;无法确认A1区域是否为临时性水体或休耕地，因无官方定义，不能断定错标；&quot;,
+    &quot;微小目标（如B2中白色杆状物、D4右下角黄色设备）尺寸过小，无法判断是否应标为Vehicle（8）或其他类别；&quot;,
+    &quot;图中未见明确道路、水域、农田或车辆，其缺失是否合理取决于场景性质，无法仅凭影像判定为漏标。&quot;
+  ]
+}</pre></details><a href="../items/5f6a1ea20db265c4c0c9/40f9ce0d82f4cf409d31/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2113.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、道路（黄）、植被（绿）、背景（灰）和车辆（紫）区域基本对应；但存在局部错标与疑似漏标。主要问题为：(1) 道路区域在B3/C3交界处误将部分石板小径标为Road（应属Background或Vegetation）；(2) 车辆（紫）仅覆盖车顶，未包含车身侧面及阴影，边界偏移明显；(3) 左下角屋顶瓦片区域被标为Building，但原图显示为传统灰瓦屋顶，无现代建筑结构特征，可能应归为Background；(4) 多处林下土路/小径未标注，疑似漏标Background或Vegetation。受限于图像分辨率（1024×1024），细小目标（如车辆轮毂、窄路径）边界难以精判，不作逐像素断言。</p><div class="views"><figure><a href="../items/4f9b4a70bd9fa18c8700/a4fd04ed981a5741a824/views/rgb.png" target="_blank" rel="noopener"><img src="../items/4f9b4a70bd9fa18c8700/a4fd04ed981a5741a824/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/4f9b4a70bd9fa18c8700/a4fd04ed981a5741a824/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/4f9b4a70bd9fa18c8700/a4fd04ed981a5741a824/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/4f9b4a70bd9fa18c8700/a4fd04ed981a5741a824/views/overlay.png" target="_blank" rel="noopener"><img src="../items/4f9b4a70bd9fa18c8700/a4fd04ed981a5741a824/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/4f9b4a70bd9fa18c8700/a4fd04ed981a5741a824/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、道路（黄）、植被（绿）、背景（灰）和车辆（紫）区域基本对应；但存在局部错标与疑似漏标。主要问题为：(1) 道路区域在B3/C3交界处误将部分石板小径标为Road（应属Background或Vegetation）；(2) 车辆（紫）仅覆盖车顶，未包含车身侧面及阴影，边界偏移明显；(3) 左下角屋顶瓦片区域被标为Building，但原图显示为传统灰瓦屋顶，无现代建筑结构特征，可能应归为Background；(4) 多处林下土路/小径未标注，疑似漏标Background或Vegetation。受限于图像分辨率（1024×1024），细小目标（如车辆轮毂、窄路径）边界难以精判，不作逐像素断言。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域对应裸露土地、台阶、碎石路及部分屋檐阴影，符合Background定义；未见明显错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.75,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;左下D1/D2区域屋顶被标为Building（红），但原图为传统坡屋顶瓦片结构，无墙体或现代建筑特征；可能应为Background。其余建筑墙体区域标正确。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.8,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;主干道（B2–C4横向带）标为Road合理；但B3/C3交界处石板小径被纳入Road（黄），实际为铺装步道，与主路材质/功能不同，疑似错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;大面积绿色区域（A1–D4多数区域）为树木、灌木、草坪，与Vegetation匹配良好；林下间隙多标为Background，合理。&quot;
+    },
+    {
+      &quot;class_id&quot;: 8,
+      &quot;confidence&quot;: 0.65,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;C4中紫色区域仅覆盖车顶，车身侧面（尤其右侧）及车底阴影未被标记，导致Vehicle区域严重偏小；无法确认是否遗漏或故意简化，需核实。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 3,
+      &quot;suggested_class_id&quot;: 1,
+      &quot;bbox_1000&quot;: [
+        400,
+        300,
+        500,
+        350
+      ],
+      &quot;location&quot;: &quot;B3单元格中部，石板小径段&quot;,
+      &quot;evidence&quot;: &quot;原图可见由不规则石板铺成的窄步道，两侧为草地，无沥青/水泥路面特征；与主干道（C3–C4）材质明显不同，不应归为Road。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该石板路径是否应标为Background而非Road。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 8,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        680,
+        340,
+        830,
+        410
+      ],
+      &quot;location&quot;: &quot;C4单元格右侧，红色轿车位置&quot;,
+      &quot;evidence&quot;: &quot;原图中车辆为完整红色SUV，含车顶、侧窗、车门及部分阴影；mask仅覆盖车顶（紫），车身侧面（尤其右前轮至后门区域）被标为Vegetation或Background，边界明显内缩。&quot;,
+      &quot;review_action&quot;: &quot;请核对Vehicle mask是否应扩展至整车轮廓，包括可见车身侧面。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 2,
+      &quot;suggested_class_id&quot;: 1,
+      &quot;bbox_1000&quot;: [
+        0,
+        600,
+        400,
+        1000
+      ],
+      &quot;location&quot;: &quot;D1–D2区域，传统瓦屋顶&quot;,
+      &quot;evidence&quot;: &quot;原图显示为灰色筒瓦坡屋顶，无混凝土墙体、窗户或现代建筑结构；周围为院墙与植被，更符合Background（裸露地表/构筑物附属面）而非Building（独立人工构筑物）。&quot;,
+      &quot;review_action&quot;: &quot;请确认该屋顶区域是否应归为Background而非Building。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 1,
+      &quot;bbox_1000&quot;: [
+        350,
+        200,
+        450,
+        300
+      ],
+      &quot;location&quot;: &quot;B2–B3交界，石阶与土路连接处&quot;,
+      &quot;evidence&quot;: &quot;原图可见一段未铺装土路及石阶过渡带，当前mask标为Vegetation（绿）或Background（灰）不连续；该区域为裸露土壤+碎石，无植被覆盖，应属Background，但当前未明确标注为有效类别。&quot;,
+      &quot;review_action&quot;: &quot;请核查该土路-石阶过渡区是否遗漏Background标签。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;图像分辨率为1024×1024，车辆细节（如轮毂、车牌）、窄路径宽度（&lt;2像素）无法可靠判别；&quot;,
+    &quot;未提供官方细分规范，无法确认‘传统屋顶’‘石板小径’是否强制归入某类；&quot;,
+    &quot;阴影区域（如车底、树荫）归属未定义，当前标为Background或Vegetation均属合理推测，不视为错误。&quot;
+  ]
+}</pre></details><a href="../items/4f9b4a70bd9fa18c8700/a4fd04ed981a5741a824/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2115.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红色）准确覆盖屋顶结构与空调机组区域，背景（灰色）对应裸露屋面与铺装区，植被（绿色）正确标注底部绿化带。但主视图2中大面积红色区域（ID=2 Building）在原图中实为人工草坪（绿色、纹理均匀、无建筑特征），存在明显错标；该区域在overlay中显示为纯红，与原图绿色草坪严重不符。另有一处微小白色点状目标（C3格内）疑似车辆，但尺寸过小、分辨率不足无法确认，不构成明确错标。未发现漏标或边界偏移问题。</p><div class="views"><figure><a href="../items/55f682545ebc918359a7/d5782d7c4e344ece796f/views/rgb.png" target="_blank" rel="noopener"><img src="../items/55f682545ebc918359a7/d5782d7c4e344ece796f/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/55f682545ebc918359a7/d5782d7c4e344ece796f/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/55f682545ebc918359a7/d5782d7c4e344ece796f/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/55f682545ebc918359a7/d5782d7c4e344ece796f/views/overlay.png" target="_blank" rel="noopener"><img src="../items/55f682545ebc918359a7/d5782d7c4e344ece796f/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/55f682545ebc918359a7/d5782d7c4e344ece796f/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;high&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红色）准确覆盖屋顶结构与空调机组区域，背景（灰色）对应裸露屋面与铺装区，植被（绿色）正确标注底部绿化带。但主视图2中大面积红色区域（ID=2 Building）在原图中实为人工草坪（绿色、纹理均匀、无建筑特征），存在明显错标；该区域在overlay中显示为纯红，与原图绿色草坪严重不符。另有一处微小白色点状目标（C3格内）疑似车辆，但尺寸过小、分辨率不足无法确认，不构成明确错标。未发现漏标或边界偏移问题。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域准确对应屋顶混凝土铺装与无植被裸露面，无混淆&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.65,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;大面积红色区域（占图像上半部主体）在原图中为人工草坪，非建筑结构；空调机组所在局部区域正确标为Building，但草坪被错误归入Building&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.98,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;底部D1/D2格内真实植被（灌木+爬墙绿植）被准确标为绿色Vegetation，边界清晰&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;high&quot;,
+      &quot;current_class_id&quot;: 2,
+      &quot;suggested_class_id&quot;: 7,
+      &quot;bbox_1000&quot;: [
+        0,
+        0,
+        1000,
+        650
+      ],
+      &quot;location&quot;: &quot;图像上半部主体区域（A1–B4及C1–C4大部分），即整片人工草坪区域&quot;,
+      &quot;evidence&quot;: &quot;原图中该区域为均匀绿色人工草皮，表面有接缝与磨损痕迹，无墙体、屋顶轮廓或结构特征；与Building定义（人造构筑物）不符；其质地与颜色更接近Agricultural（农田/耕作地）或Vegetation，但因属屋顶人工铺设，规范未明确定义，故暂建议为Agricultural（ID 7）供澄清；注意：非自然植被，亦非Background&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该绿色草坪区域是否应归为Agricultural（7）或Vegetation（6）；若规范中屋顶人工草坪另有归属，需补充说明&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        400,
+        420,
+        415,
+        435
+      ],
+      &quot;location&quot;: &quot;C3格中央偏左，一小白点（约2×2像素）&quot;,
+      &quot;evidence&quot;: &quot;原图C3格中可见一个极小白色高亮点，形态近似车顶反光，但尺寸过小、无轮廓细节，无法确认是否为汽车；非必然车辆，仅作疑似提示&quot;,
+      &quot;review_action&quot;: &quot;请人工放大核查该微小目标是否为Vehicle（8）；若无法确认，维持当前无标注状态即可&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;屋顶人工草坪的语义归属无官方规范支持，无法确定应属Agricultural还是Vegetation；仅依据视觉特征提出疑点&quot;,
+    &quot;微小目标（&lt;5像素）因分辨率限制无法可靠判别类别，不视为确定错标&quot;,
+    &quot;未提供额外标注细则，休耕地、施工地等未定义情形不予推断&quot;
+  ]
+}</pre></details><a href="../items/55f682545ebc918359a7/d5782d7c4e344ece796f/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2116.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：道路（黄色）对应灰白色铺装路面，植被（绿色）覆盖大部分林地与农田区域，背景（灰色）出现在道路边缘及少量裸露土地区域。但存在两处明显疑点：(1) B2/B3区域道路边界与实际路面边缘不吻合，部分路面被标为Vegetation；(2) C1区域可见一块浅色矩形目标（疑似小型构筑物或设备），未被标注为Building或Background，可能漏标。受限于图像分辨率（1024×1024），微小目标与边界细节难以精判，无法确认是否为车辆或临时设施。</p><div class="views"><figure><a href="../items/eb5592124ea9c359b9f5/843764114dd4bbb22377/views/rgb.png" target="_blank" rel="noopener"><img src="../items/eb5592124ea9c359b9f5/843764114dd4bbb22377/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/eb5592124ea9c359b9f5/843764114dd4bbb22377/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/eb5592124ea9c359b9f5/843764114dd4bbb22377/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/eb5592124ea9c359b9f5/843764114dd4bbb22377/views/overlay.png" target="_blank" rel="noopener"><img src="../items/eb5592124ea9c359b9f5/843764114dd4bbb22377/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/eb5592124ea9c359b9f5/843764114dd4bbb22377/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：道路（黄色）对应灰白色铺装路面，植被（绿色）覆盖大部分林地与农田区域，背景（灰色）出现在道路边缘及少量裸露土地区域。但存在两处明显疑点：(1) B2/B3区域道路边界与实际路面边缘不吻合，部分路面被标为Vegetation；(2) C1区域可见一块浅色矩形目标（疑似小型构筑物或设备），未被标注为Building或Background，可能漏标。受限于图像分辨率（1024×1024），微小目标与边界细节难以精判，无法确认是否为车辆或临时设施。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域位于道路交界处、路肩及零星裸露地面，符合Background定义；无明显错标或漏标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.8,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;主干道路（B2-B3段）在mask中呈连续黄色带，但原图显示该路段右侧边缘有明显植被侵入，mask将部分植被区误标为Road；另B4处一小段路面被标为Vegetation（绿色），与影像不符。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;大面积绿色区域与茂密林地、灌木丛、农田作物高度匹配；仅在道路边缘存在少量边界偏移，属局部问题。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 3,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        200,
+        250,
+        700,
+        350
+      ],
+      &quot;location&quot;: &quot;主图中部横向道路（B2-B3交界），右侧边缘&quot;,
+      &quot;evidence&quot;: &quot;原图中该段道路右侧紧邻茂密灌木丛，路面宽度收窄，但mask仍将部分植被覆盖区标为Road（黄色）；影像可见清晰植被纹理与道路材质差异。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实B2-B3右侧边界处道路实际范围，确认是否应将部分黄色区域改为Vegetation。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 1,
+      &quot;bbox_1000&quot;: [
+        100,
+        580,
+        160,
+        630
+      ],
+      &quot;location&quot;: &quot;C1格网左下角，靠近道路拐角处&quot;,
+      &quot;evidence&quot;: &quot;原图C1区域可见一约2m×3m浅灰白色矩形目标，表面平整，边缘规整，疑似小型水泥平台、设备基座或临时构筑物；当前mask中该区域为Vegetation（绿色），未标注为Background或Building。&quot;,
+      &quot;review_action&quot;: &quot;请人工判断该目标性质：若为人工铺设表面且非建筑主体，建议标为Background（1）；若为独立构筑物结构，可考虑Building（2）。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 6,
+      &quot;suggested_class_id&quot;: 3,
+      &quot;bbox_1000&quot;: [
+        700,
+        250,
+        920,
+        300
+      ],
+      &quot;location&quot;: &quot;B4格网右上部，道路延伸段&quot;,
+      &quot;evidence&quot;: &quot;原图B4处有一段约15米长的浅褐色线性区域，质地均匀、无植被覆盖，形态与B2-B3主路一致，应为道路；但mask中该段标为Vegetation（绿色）。&quot;,
+      &quot;review_action&quot;: &quot;请核实B4该线性区域是否为道路延伸段，如是，应修正为Road（3）。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;图像分辨率为1024×1024，单像素约1m×1m，无法可靠识别小于2×2米的目标（如小型车辆、农机具）；C1处目标尺寸接近阈值，性质存疑。&quot;,
+    &quot;未提供官方定义细则，无法确认‘休耕地’‘林下小径’等是否应归入Agricultural、Barren或Vegetation；当前无此类区域明确出现，暂不引发归类争议。&quot;,
+    &quot;Vehicle=8仅限汽车，图中未见清晰可辨汽车；微小暗色点状目标（如B2中两个黑点）无法确认是否为车辆，故不作漏标判定。&quot;
+  ]
+}</pre></details><a href="../items/eb5592124ea9c359b9f5/843764114dd4bbb22377/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2118.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>主视图显示清晰道路、植被与背景区域，mask中Road（黄色）、Vegetation（绿色）和Background（灰色）三类覆盖主要地物，整体布局基本对应；但局部存在明显边界偏移与疑似错标：道路边缘侵入人行道/绿化带区域，部分裸露土地被标为Background而非Barren，且原图中可见大量自行车停放区未被标注为Vehicle（8）或任何有效类别。因Vehicle类在mask中完全缺失，而原图中存在大量非机动车，需澄清是否应归入Vehicle或另有规范。审查受限于无法确认自行车等是否属于Vehicle定义范围，且细小目标边界难以精判。</p><div class="views"><figure><a href="../items/8562c55c73e7576e5d5e/822e3c3e1e1c1abb7341/views/rgb.png" target="_blank" rel="noopener"><img src="../items/8562c55c73e7576e5d5e/822e3c3e1e1c1abb7341/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/8562c55c73e7576e5d5e/822e3c3e1e1c1abb7341/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/8562c55c73e7576e5d5e/822e3c3e1e1c1abb7341/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/8562c55c73e7576e5d5e/822e3c3e1e1c1abb7341/views/overlay.png" target="_blank" rel="noopener"><img src="../items/8562c55c73e7576e5d5e/822e3c3e1e1c1abb7341/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/8562c55c73e7576e5d5e/822e3c3e1e1c1abb7341/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;主视图显示清晰道路、植被与背景区域，mask中Road（黄色）、Vegetation（绿色）和Background（灰色）三类覆盖主要地物，整体布局基本对应；但局部存在明显边界偏移与疑似错标：道路边缘侵入人行道/绿化带区域，部分裸露土地被标为Background而非Barren，且原图中可见大量自行车停放区未被标注为Vehicle（8）或任何有效类别。因Vehicle类在mask中完全缺失，而原图中存在大量非机动车，需澄清是否应归入Vehicle或另有规范。审查受限于无法确认自行车等是否属于Vehicle定义范围，且细小目标边界难以精判。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域对应人行道、路缘石及部分裸土/碎石地面，与原图中非植被非道路的基底一致；未见明显错标&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.8,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;黄色Road区域在B2/C2/D2等处明显向右侧绿化带偏移，覆盖了部分树荫下铺装边缘与草地交界处；原图中该处为砖砌人行道+草皮，不应全属Road&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.88,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;绿色Vegetation覆盖草坪与落叶乔木冠层，形态与原图一致；冬季落叶树冠稀疏但仍有植被覆盖，标为Vegetation合理&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 3,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        300,
+        200,
+        650,
+        750
+      ],
+      &quot;location&quot;: &quot;主路右侧人行道与绿化带交界带（B2-C3-D3区域）&quot;,
+      &quot;evidence&quot;: &quot;原图中该区域为灰色砖砌人行道+零星枯草+树根裸露土面，mask将其全部标为黄色Road；实际道路黄线内侧为沥青路面，外侧非机动车道/人行道应属Background或Barren，非Road&quot;,
+      &quot;review_action&quot;: &quot;请人工核实B2-C3-D3交界处道路边界是否应收缩至黄线内侧，外侧区域是否应重划为Background或Barren&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;high&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        0,
+        0,
+        400,
+        1000
+      ],
+      &quot;location&quot;: &quot;图像左侧整条纵向自行车密集停放区（A1-B1-C1-D1列）&quot;,
+      &quot;evidence&quot;: &quot;原图中可见数百辆自行车密集停放于路边，占据显著面积；mask中该区域被标为Background（灰色）或Vegetation（绿色），无任何Vehicle（8）标签；根据规范Vehicle=8仅指汽车，但大量非机动车未被归类，存在系统性漏标风险&quot;,
+      &quot;review_action&quot;: &quot;请确认此类非机动车停放区是否应标注为Vehicle（若规范扩展）或新增类别；若当前规范不包含，则需说明是否允许此类目标完全不标&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: 5,
+      &quot;bbox_1000&quot;: [
+        700,
+        300,
+        950,
+        500
+      ],
+      &quot;location&quot;: &quot;右上角裸露土壤与枯枝区域（A4-B4-C4）&quot;,
+      &quot;evidence&quot;: &quot;原图A4/B4/C4处为大面积无植被覆盖的裸土、碎石与枯枝堆积，颜色呈浅棕灰，符合Barren（5）典型特征；mask中标为Background（灰色），而Background应指人造铺装或稳定基底，此处更倾向Barren&quot;,
+      &quot;review_action&quot;: &quot;请人工判断该裸土区域是否应从Background改为Barren&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;无法确认自行车、电动滑板车等是否属于Vehicle类定义范围；规范未明确非机动车处理方式&quot;,
+    &quot;冬季落叶林下地面细节模糊，难以精确区分Vegetation与Barren边界&quot;,
+    &quot;局部阴影与铺装反光导致部分区域材质判断受限，如D4右下角斑马线附近&quot;
+  ]
+}</pre></details><a href="../items/8562c55c73e7576e5d5e/822e3c3e1e1c1abb7341/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2119.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：道路（黄色）、植被（绿色）、背景（灰色）和车辆（紫色）区域基本对应；但存在多处车辆标注疑似错类或边界偏移，且部分停车区域被标为Background而非Vehicle。未发现明显漏标建筑、水体或农田，但因无额外规范，无法确认休耕地/施工地等是否应归入Barren或Agricultural。审查基于可见影像证据，未对微小目标做逐像素精检。</p><div class="views"><figure><a href="../items/9f7c08bf09f32f938075/2b2db722598d3402e432/views/rgb.png" target="_blank" rel="noopener"><img src="../items/9f7c08bf09f32f938075/2b2db722598d3402e432/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/9f7c08bf09f32f938075/2b2db722598d3402e432/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/9f7c08bf09f32f938075/2b2db722598d3402e432/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/9f7c08bf09f32f938075/2b2db722598d3402e432/views/overlay.png" target="_blank" rel="noopener"><img src="../items/9f7c08bf09f32f938075/2b2db722598d3402e432/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/9f7c08bf09f32f938075/2b2db722598d3402e432/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;high&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：道路（黄色）、植被（绿色）、背景（灰色）和车辆（紫色）区域基本对应；但存在多处车辆标注疑似错类或边界偏移，且部分停车区域被标为Background而非Vehicle。未发现明显漏标建筑、水体或农田，但因无额外规范，无法确认休耕地/施工地等是否应归入Barren或Agricultural。审查基于可见影像证据，未对微小目标做逐像素精检。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色区域对应无显著地物的铺装空地、人行道边缘及部分树荫下地面，符合Background定义；未见将道路或植被误标为Background的情况。&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;黄色带状区域准确覆盖主干道与支路，包括车道线位置与转弯形态；与原图道路走向、宽度高度吻合。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.94,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;大面积绿色区域完整覆盖树冠、灌木丛及草地，边界紧贴道路与建筑边缘，无明显溢出或遗漏。&quot;
+    },
+    {
+      &quot;class_id&quot;: 8,
+      &quot;confidence&quot;: 0.7,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;多个停放车辆（如C2、C3、B4处白色/黑色轿车）被标为Vehicle（紫色），但部分车辆下方阴影区或车底接触面被错误标为Background（灰色），导致车辆mask不连续；另有一辆行驶中深色SUV（B3）仅部分车身被标为Vehicle，车头尾缺失。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;boundary_mismatch&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 8,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        200,
+        380,
+        400,
+        520
+      ],
+      &quot;location&quot;: &quot;C2-C3列，B2-B3行交界处：一排平行停放的5辆汽车&quot;,
+      &quot;evidence&quot;: &quot;原图中5辆清晰可见的轿车（3白2黑）均完整停在划线车位内；mask中其主体为紫色（Vehicle），但车底与地面接触带呈灰色（Background），形成断裂；尤其C2最左侧白车后轮下方约10×15像素区域为Background，而同位置其他车辆对应区域为Vehicle。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该排车辆底部是否应统一归属Vehicle，或是否存在遮挡导致分割困难需调整边界。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        540,
+        300,
+        660,
+        350
+      ],
+      &quot;location&quot;: &quot;B3单元格中央：一辆行驶中的深灰色SUV&quot;,
+      &quot;evidence&quot;: &quot;原图中该车为完整可辨的四门SUV，车窗、车灯、轮胎清晰；mask中仅车身中部约60%被标为紫色（Vehicle），车头（前保险杠至前轮）与车尾（后保险杠至后轮）约40%区域为灰色（Background），不符合Vehicle应覆盖整车轮廓的常规标注逻辑。&quot;,
+      &quot;review_action&quot;: &quot;请确认该车是否应整体标为Vehicle，或当前mask是否因运动模糊导致分割截断。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 8,
+      &quot;bbox_1000&quot;: [
+        750,
+        20,
+        795,
+        125
+      ],
+      &quot;location&quot;: &quot;A4单元格右上角：一辆白色轿车停于树荫下&quot;,
+      &quot;evidence&quot;: &quot;原图A4右上角可见一辆完整白色轿车（车顶、侧窗、后视镜清晰），周围无遮挡；mask中该位置为灰色（Background），未标记为Vehicle。该车尺寸与C2/C3处车辆相当，应属可识别Vehicle。&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该车是否被遗漏标注，或是否因树影干扰被误判为Background。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;extra_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: 8,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        540,
+        300,
+        560,
+        320
+      ],
+      &quot;location&quot;: &quot;B3单元格车辆前方地面：一小块紫色斑点&quot;,
+      &quot;evidence&quot;: &quot;原图B3车辆正前方约2米处地面为平整水泥地，无任何物体；mask中此处有一约5×5像素紫色块（Vehicle），与附近任何车辆无空间关联，亦非反光或阴影特征。&quot;,
+      &quot;review_action&quot;: &quot;请核查该孤立紫色像素是否为标注噪声，建议检查原始标注文件对应位置。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;无法确认树荫下地面是否应统一归为Background或部分划入Vegetation；无规范说明阴影处理方式。&quot;,
+    &quot;图像分辨率限制：小于5×5像素的目标（如行人、自行车）无法可靠判别类别，未计入Vehicle或其它类。&quot;,
+    &quot;未提供‘休耕地’‘施工地’等中间状态地物的官方归类依据，故不将此类区域视为错标。&quot;
+  ]
+}</pre></details><a href="../items/9f7c08bf09f32f938075/2b2db722598d3402e432/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2120.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：建筑（红）、裸地（棕）、植被（绿）、背景（灰）区域基本对应；但存在局部错标与疑似漏标。主要问题为C3区域部分裸地被标为Background（灰），而原图显示为明显扰动土地区域；另D3-D4交界处有细窄道路状痕迹未标注为Road（黄），但因影像分辨率限制无法100%确认是否为人工道路。未见Vehicle、Water、Agricultural有效标注，符合统计结果，不视为漏标。</p><div class="views"><figure><a href="../items/ce8693a0aa53ac23733c/71a39db0f3703cd22919/views/rgb.png" target="_blank" rel="noopener"><img src="../items/ce8693a0aa53ac23733c/71a39db0f3703cd22919/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/ce8693a0aa53ac23733c/71a39db0f3703cd22919/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/ce8693a0aa53ac23733c/71a39db0f3703cd22919/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/ce8693a0aa53ac23733c/71a39db0f3703cd22919/views/overlay.png" target="_blank" rel="noopener"><img src="../items/ce8693a0aa53ac23733c/71a39db0f3703cd22919/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/ce8693a0aa53ac23733c/71a39db0f3703cd22919/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：建筑（红）、裸地（棕）、植被（绿）、背景（灰）区域基本对应；但存在局部错标与疑似漏标。主要问题为C3区域部分裸地被标为Background（灰），而原图显示为明显扰动土地区域；另D3-D4交界处有细窄道路状痕迹未标注为Road（黄），但因影像分辨率限制无法100%确认是否为人工道路。未见Vehicle、Water、Agricultural有效标注，符合统计结果，不视为漏标。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.8,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;在C3区域（约[512,512,640,640]归一化坐标）存在一块灰区（Background），但原图显示为裸露红褐色土壤+少量碎石，更符合Barren特征；该区域与周边Barren（棕）相邻且无明显地形/材质差异，疑似错标。&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;右下角大型厂房屋顶（红）与原图金属/瓦片结构完全吻合；小型附属建筑（如D3中灰色小屋旁红块）也对应实体结构，边界清晰无明显偏移。&quot;
+    },
+    {
+      &quot;class_id&quot;: 5,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;中部及右侧大面积棕褐色区域（如B3、C3、D3）对应开挖/扰动土地，无植被覆盖，与Barren定义一致；边缘与Vegetation过渡自然，未见明显错配。&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;左上及左侧大片深绿色区域为茂密林地，纹理与光谱特征匹配Vegetation；局部林间空隙（如C2/C3交界小斑块）亦正确标为Barren或Background，无明显漏标。&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 1,
+      &quot;suggested_class_id&quot;: 5,
+      &quot;bbox_1000&quot;: [
+        512,
+        512,
+        640,
+        640
+      ],
+      &quot;location&quot;: &quot;C3格网中心偏右，紧邻大型建筑南侧裸地区域&quot;,
+      &quot;evidence&quot;: &quot;原图可见该区域为红褐色疏松土壤，含车辙与碎石，无任何背景类（如远山、天空、平坦非地表基底）特征；与同图中其他Barren（棕）区域视觉一致，而Background（灰）仅出现在建筑阴影或极小空地，此处不符。&quot;,
+      &quot;review_action&quot;: &quot;请人工核对C3中该灰区是否应为Barren；若确为施工临时堆土或未硬化场地，建议修正类别。&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;missing_label&quot;,
+      &quot;severity&quot;: &quot;low&quot;,
+      &quot;current_class_id&quot;: null,
+      &quot;suggested_class_id&quot;: 3,
+      &quot;bbox_1000&quot;: [
+        640,
+        720,
+        768,
+        832
+      ],
+      &quot;location&quot;: &quot;D3格网底部至D4左侧，连接建筑群的细窄线性区域&quot;,
+      &quot;evidence&quot;: &quot;原图可见一条约2–3像素宽的浅灰-土黄色线性痕迹，走向规则，疑似简易道路或车行便道；但mask中该区域被标为Barren（棕）或Background（灰），未使用Road（黄）色块。因分辨率限制，无法确认是否为硬化路面，但形态显著区别于周围裸地纹理。&quot;,
+      &quot;review_action&quot;: &quot;请人工判断该线性目标是否属于Road；若为可通行路径（即使未硬化），应补充Road标签。&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像空间分辨率达不到识别微小车辆（Vehicle=8）或区分农业田块与自然植被的水平，故未出现Vehicle/Agricultural不视为问题&quot;,
+    &quot;细窄线性地物（如疑似道路）宽度接近1–2像素，边界归属存在主观性，无法精确定界&quot;,
+    &quot;部分裸地与林缘交错区域（如C2/C3交界）因阴影与混合像元影响，类别边界判断受限&quot;
+  ]
+}</pre></details><a href="../items/ce8693a0aa53ac23733c/71a39db0f3703cd22919/result.json" target="_blank" rel="noopener">完整JSON</a></article><article><h2>2121.png</h2><p>状态：success ｜ confidence：0.85 ｜ suspected_issue</p><p>整体标签与影像大体一致：水体（蓝色）沿河道分布合理，建筑（红色）集中在聚落区，道路（黄色）呈线状连接，农田（浅绿）占主导且纹理规则，植被（深绿）位于林地/河岸。但存在两处明显疑点：(1) C3区域中部一块条带状灰褐色地块被标为Agricultural（7），但原图显示为裸露土质、无作物行距特征，更似Barren（5）；(2) D3区域左下角蓝色块被标为Water（4），但原图中该处为规整矩形田块、有清晰垄沟，应属Agricultural（7）。未见Vehicle（8）标注，原图中亦无明确汽车目标，符合统计。审查受限于影像分辨率（约1m），无法确认细小目标或边界过渡区细节。</p><div class="views"><figure><a href="../items/566c06bd0815e8e41969/745a9beed3a3ec2e081a/views/rgb.png" target="_blank" rel="noopener"><img src="../items/566c06bd0815e8e41969/745a9beed3a3ec2e081a/views/rgb.png" loading="lazy"></a><figcaption>rgb.png</figcaption></figure><figure><a href="../items/566c06bd0815e8e41969/745a9beed3a3ec2e081a/views/mask_color.png" target="_blank" rel="noopener"><img src="../items/566c06bd0815e8e41969/745a9beed3a3ec2e081a/views/mask_color.png" loading="lazy"></a><figcaption>mask_color.png</figcaption></figure><figure><a href="../items/566c06bd0815e8e41969/745a9beed3a3ec2e081a/views/overlay.png" target="_blank" rel="noopener"><img src="../items/566c06bd0815e8e41969/745a9beed3a3ec2e081a/views/overlay.png" loading="lazy"></a><figcaption>overlay.png</figcaption></figure></div><p><a href="../items/566c06bd0815e8e41969/745a9beed3a3ec2e081a/views/legend.png" target="_blank" rel="noopener">查看类别颜色图例</a></p><details><summary>逐类评语、疑似问题与限制</summary><pre>{
+  &quot;confidence&quot;: 0.85,
+  &quot;assessment_certainty&quot;: &quot;medium&quot;,
+  &quot;verdict&quot;: &quot;suspected_issue&quot;,
+  &quot;summary&quot;: &quot;整体标签与影像大体一致：水体（蓝色）沿河道分布合理，建筑（红色）集中在聚落区，道路（黄色）呈线状连接，农田（浅绿）占主导且纹理规则，植被（深绿）位于林地/河岸。但存在两处明显疑点：(1) C3区域中部一块条带状灰褐色地块被标为Agricultural（7），但原图显示为裸露土质、无作物行距特征，更似Barren（5）；(2) D3区域左下角蓝色块被标为Water（4），但原图中该处为规整矩形田块、有清晰垄沟，应属Agricultural（7）。未见Vehicle（8）标注，原图中亦无明确汽车目标，符合统计。审查受限于影像分辨率（约1m），无法确认细小目标或边界过渡区细节。&quot;,
+  &quot;class_reviews&quot;: [
+    {
+      &quot;class_id&quot;: 1,
+      &quot;confidence&quot;: 0.95,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;灰色Background区域对应影像中裸土路肩、空地及部分房屋间间隙，分布合理，无明显错标&quot;
+    },
+    {
+      &quot;class_id&quot;: 2,
+      &quot;confidence&quot;: 0.92,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;红色Building准确覆盖屋顶密集区（如D4、C4聚落），轮廓与建筑群边界基本吻合&quot;
+    },
+    {
+      &quot;class_id&quot;: 3,
+      &quot;confidence&quot;: 0.9,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;黄色Road正确标识主干道与支路，宽度与影像中路面一致；局部轻微偏移（如B1桥头）属可接受误差&quot;
+    },
+    {
+      &quot;class_id&quot;: 4,
+      &quot;confidence&quot;: 0.8,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;蓝色Water主体沿河道正确标注，但D3左下角矩形区（疑似农田）被误标为Water，与原图垄沟纹理矛盾&quot;
+    },
+    {
+      &quot;class_id&quot;: 6,
+      &quot;confidence&quot;: 0.88,
+      &quot;status&quot;: &quot;consistent&quot;,
+      &quot;reason&quot;: &quot;深绿Vegetation覆盖林地与河岸灌丛，形态自然，与影像中树冠纹理匹配&quot;
+    },
+    {
+      &quot;class_id&quot;: 7,
+      &quot;confidence&quot;: 0.75,
+      &quot;status&quot;: &quot;suspected_issue&quot;,
+      &quot;reason&quot;: &quot;浅绿Agricultural覆盖大部分农田，但C3中部条带状地块（无作物行距、呈裸土色）被标为Agricultural，疑似应为Barren；另D3左下角被误标为Water的区域实为Agricultural&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 7,
+      &quot;suggested_class_id&quot;: null,
+      &quot;bbox_1000&quot;: [
+        400,
+        500,
+        550,
+        580
+      ],
+      &quot;location&quot;: &quot;C3格网中部偏左，横向条带状区域&quot;,
+      &quot;evidence&quot;: &quot;原图可见该区域为均质浅棕褐色裸土，无作物行距、无绿色植被覆盖，与周边规整绿色农田（Agricultural）明显不同；形态更接近休耕或裸露土地，但无官方规范定义，故不强行建议类别&quot;,
+      &quot;review_action&quot;: &quot;请人工核实该条带状地块是否应归为Barren（5）或仍属Agricultural（7）&quot;
+    },
+    {
+      &quot;issue_type&quot;: &quot;wrong_class&quot;,
+      &quot;severity&quot;: &quot;medium&quot;,
+      &quot;current_class_id&quot;: 4,
+      &quot;suggested_class_id&quot;: 7,
+      &quot;bbox_1000&quot;: [
+        520,
+        720,
+        650,
+        820
+      ],
+      &quot;location&quot;: &quot;D3格网左下角，矩形蓝色区域&quot;,
+      &quot;evidence&quot;: &quot;原图中该区域为规整矩形田块，可见平行垄沟与浅绿作物幼苗，典型农田特征；mask标为蓝色Water（4）与影像事实矛盾&quot;,
+      &quot;review_action&quot;: &quot;请人工核实并修正为Agricultural（7）&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;影像分辨率有限（约1m），无法可靠判断微小车辆（Vehicle=8）是否存在；原图中未见明确汽车目标，故无漏标证据&quot;,
+    &quot;Barren（5）类在mask中未出现（像素0），但原图中存在若干裸露土地区域（如C3条带、部分路肩），其归类依赖未提供的官方规范，不能确认是否漏标&quot;,
+    &quot;林下道路、阴影、未完工建筑等未定义子类，无法判断其归属，仅依据可见地物表层特征审查&quot;
+  ]
+}</pre></details><a href="../items/566c06bd0815e8e41969/745a9beed3a3ec2e081a/result.json" target="_blank" rel="noopener">完整JSON</a></article><nav><a href="../index.html">总览</a><a href="0192.html">上一页</a><a href="0194.html">下一页</a></nav></body></html>

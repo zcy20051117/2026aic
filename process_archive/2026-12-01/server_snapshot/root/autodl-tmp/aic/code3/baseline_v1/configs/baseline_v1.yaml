@@ -1,0 +1,61 @@
+schema_version: 1
+project_root: /root/autodl-tmp/aic/code3/baseline_v1
+seed: 42
+data:
+  images_dir: /root/autodl-tmp/aic/train/images
+  masks_dir: /root/autodl-tmp/aic/train/masks
+  train_list: /root/autodl-tmp/aic/splits/v1/train.txt
+  val_list: /root/autodl-tmp/aic/splits/v1/val.txt
+  image_size: 1024
+  train_count: 5597
+  val_count: 1399
+model:
+  backbone: facebook/dinov3-vitl16-pretrain-lvd1689m
+  backbone_weights: /root/autodl-tmp/aic/code3/models/dinov3/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
+  interaction_indexes: [4, 11, 17, 23]
+  adapter_pretrain_size: 1024
+  adapter_conv_inplane: 64
+  adapter_deform_heads: 16
+  adapter_drop_path: 0.0
+  hidden_dim: 256
+  mask_dim: 256
+  conv_dim: 256
+  pixel_decoder_encoder_layers: 6
+  pixel_decoder_attention_heads: 8
+  pixel_decoder_ffn_dim: 1024
+  transformer_decoder_layers: 9
+  transformer_decoder_attention_heads: 8
+  transformer_decoder_ffn_dim: 2048
+  num_queries: 100
+  num_classes: 8
+  common_stride: 4
+  dropout: 0.0
+loss:
+  class_weight: 2.0
+  mask_weight: 5.0
+  dice_weight: 5.0
+  no_object_weight: 0.1
+  num_points: 12544
+  oversample_ratio: 3.0
+  importance_sample_ratio: 0.75
+training:
+  output_dir: /root/autodl-tmp/aic/code3/baseline_v1/outputs/dinov3_vitl16_m2f_frozen_baseline_v1
+  max_epochs: 150
+  patience: 20
+  optimizer: AdamW
+  learning_rate: 0.0001
+  weight_decay: 0.05
+  warmup_epochs: 3
+  warmup_start_factor: 0.001
+  scheduler: polynomial
+  poly_power: 0.9
+  min_learning_rate: 0.000001
+  target_effective_batch: 8
+  physical_batch_size: 2
+  num_workers: 8
+  drop_last: false
+  bf16: true
+  gradient_clip_norm: 1.0
+validation:
+  batch_size: 1
+  query_chunk: 20

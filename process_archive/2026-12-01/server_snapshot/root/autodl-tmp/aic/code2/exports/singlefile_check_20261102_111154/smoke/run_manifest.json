@@ -1,0 +1,221 @@
+{
+  "event": "full_training_ready",
+  "training_record_counts": {
+    "original": 7,
+    "trainadd": 1
+  },
+  "train_records": 8,
+  "validation_count": 0,
+  "max_epochs": 2,
+  "steps_per_epoch": 1,
+  "total_optimizer_steps": 2,
+  "parameter_counts": {
+    "dino_adapter": {
+      "trainable": 16654284,
+      "frozen": 0
+    },
+    "dino_backbone": {
+      "trainable": 0,
+      "frozen": 303154176
+    },
+    "projection": {
+      "trainable": 1050624,
+      "frozen": 0
+    },
+    "decoder": {
+      "trainable": 19776457,
+      "frozen": 0
+    }
+  },
+  "initialization": "pretrained DINO; fresh downstream",
+  "selected_checkpoint": "last.pth",
+  "output": "/root/autodl-tmp/aic/code2/exports/singlefile_check_20261102_111154/smoke",
+  "signature": {
+    "config": {
+      "schema_version": 1,
+      "seed": 42,
+      "data": {
+        "images_dir": "/root/train/images",
+        "masks_dir": "/root/train/masks",
+        "hard_images_dir": "/root/trainadd",
+        "train_list": "/root/splits/v1/train.txt",
+        "val_list": "/root/splits/v1/val.txt",
+        "hard_list": "/root/splits/v1/trainadd.txt",
+        "image_size": 1024,
+        "original_count": 5464,
+        "hard_count": 1024,
+        "val_count": 1368,
+        "hard_source_weight": 0.5,
+        "split_mode": "full"
+      },
+      "model": {
+        "dino_weights": "/root/autodl-tmp/aic/code2/model/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth",
+        "yolo_weights": null,
+        "interaction_indexes": [
+          5,
+          11,
+          17,
+          23
+        ],
+        "adapter_pretrain_size": 1024,
+        "adapter_conv_inplane": 64,
+        "adapter_deform_heads": 16,
+        "adapter_drop_path": 0.0,
+        "fusion_channels": 256,
+        "hidden_dim": 256,
+        "mask_dim": 256,
+        "conv_dim": 256,
+        "pixel_decoder_encoder_layers": 6,
+        "pixel_decoder_attention_heads": 8,
+        "pixel_decoder_ffn_dim": 1024,
+        "transformer_decoder_layers": 9,
+        "transformer_decoder_attention_heads": 8,
+        "transformer_decoder_ffn_dim": 2048,
+        "num_queries": 100,
+        "num_classes": 8,
+        "common_stride": 4,
+        "dropout": 0.0,
+        "encoder": "dino",
+        "block_fusion_groups": [
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            10,
+            11,
+            12
+          ],
+          [
+            16,
+            17,
+            18
+          ],
+          [
+            21,
+            22,
+            23
+          ]
+        ]
+      },
+      "loss": {
+        "semantic_class_weights": [
+          0.535,
+          0.662,
+          0.948,
+          1.129,
+          2.09,
+          0.528,
+          1.062,
+          3.0
+        ],
+        "class_weight": 2.0,
+        "mask_weight": 5.0,
+        "dice_weight": 5.0,
+        "no_object_weight": 0.1,
+        "num_points": 12544,
+        "oversample_ratio": 3.0,
+        "importance_sample_ratio": 0.75
+      },
+      "training": {
+        "max_epochs": 2,
+        "patience": null,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.05,
+        "warmup_epochs": 0,
+        "warmup_start_factor": 0.001,
+        "poly_power": 0.9,
+        "min_learning_rate": 1e-06,
+        "physical_batch_size": 2,
+        "target_effective_batch": 8,
+        "bf16": true,
+        "gradient_clip_norm": 1.0,
+        "initial_checkpoint": null
+      },
+      "augmentation": {
+        "enabled": true,
+        "horizontal_flip_probability": 0.5,
+        "vertical_flip_probability": 0.5,
+        "rotation_probability": 0.5,
+        "color_jitter": {
+          "brightness": 0.2,
+          "contrast": 0.2,
+          "saturation": 0.2,
+          "hue": 0.04
+        },
+        "scale_range": [
+          0.9,
+          1.25
+        ],
+        "rare_crop_probability": 0.35,
+        "rare_crop_classes_official": [
+          5,
+          8
+        ],
+        "rare_crop_side": 640
+      },
+      "validation": {
+        "batch_size": 1,
+        "query_chunk": 20,
+        "loss_seed": 20261026,
+        "enabled": false
+      },
+      "diagnostics": {
+        "train_limit": 8,
+        "val_limit": null
+      }
+    },
+    "file_sha256": {
+      "train_list": "a8ded26b0551858739246f2b5d000d39fe9aa8425e66ce2c6983a4604780001d",
+      "val_list": "4428110242565d99eff2b35910d8cbb88b74a63dc7d20db5162f09cebf93a4e3",
+      "hard_list": "0c08ccd9d0ccfc8347122d6038ca523059ca29ffd2385d248749dd1294b26d21",
+      "dino_weights": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+    }
+  },
+  "training_records": [
+    [
+      "/root/train/images/5377.png",
+      "/root/train/masks/5377.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0931.png",
+      "/root/train/masks/0931.png",
+      "original"
+    ],
+    [
+      "/root/train/images/0204.png",
+      "/root/train/masks/0204.png",
+      "original"
+    ],
+    [
+      "/root/train/images/6238.png",
+      "/root/train/masks/6238.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2280.png",
+      "/root/train/masks/2280.png",
+      "original"
+    ],
+    [
+      "/root/train/images/2030.png",
+      "/root/train/masks/2030.png",
+      "original"
+    ],
+    [
+      "/root/train/images/1849.png",
+      "/root/train/masks/1849.png",
+      "original"
+    ],
+    [
+      "/root/trainadd/1927.png",
+      "/root/train/masks/1927.png",
+      "trainadd"
+    ]
+  ],
+  "validation_records": [],
+  "diagnostic_run": true,
+  "expected_source_weight": 0.9375
+}

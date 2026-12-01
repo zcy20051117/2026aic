@@ -1,0 +1,116 @@
+pretrained_model: /root/autodl-tmp/aic/code_speedtest/models/yolo26l-sem.pt
+project: /root/autodl-tmp/aic/code_speedtest/outputs/train
+folds: [0, 1]
+
+common:
+  task: semantic
+  imgsz: 1024
+  batch: 16
+  workers: 8
+  device: 0
+  seed: 42
+  deterministic: true
+  amp: true
+  optimizer: SGD
+  momentum: 0.937
+  weight_decay: 0.0005
+  freeze: null
+  cache: ram
+  val: true
+  save: true
+  save_period: -1
+  exist_ok: false
+  plots: true
+  cls_pw: 0.0
+  bgr: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  multi_scale: 0.0
+  degrees: 0.0
+  shear: 0.0
+  perspective: 0.0
+
+screen:
+  epochs: 20
+  patience: 0
+  lr0: 0.01
+  lrf: 0.01
+  warmup_epochs: 3.0
+  cos_lr: true
+
+final:
+  epochs: 80
+  patience: 15
+  lr0: 0.01
+  lrf: 0.01
+  warmup_epochs: 3.0
+  cos_lr: true
+
+candidates:
+  p0_current:
+    augmentation:
+      hsv_h: 0.015
+      hsv_s: 0.20
+      hsv_v: 0.20
+      translate: 0.05
+      scale: 0.15
+      flipud: 0.50
+      fliplr: 0.50
+      rotate90_p: 0.50
+    loss:
+      name: ce_lovasz
+      dice_weight: 0.0
+      lovasz_weight: 0.50
+    sampling:
+      enabled: true
+      class_multipliers:
+        Barren: 2.5
+        Agricultural: 1.5
+      combined_cap: 3.0
+  p1_mild:
+    augmentation:
+      hsv_h: 0.010
+      hsv_s: 0.12
+      hsv_v: 0.12
+      translate: 0.02
+      scale: 0.08
+      flipud: 0.50
+      fliplr: 0.50
+      rotate90_p: 0.50
+    loss:
+      name: ce_lovasz
+      dice_weight: 0.0
+      lovasz_weight: 0.50
+    sampling:
+      enabled: true
+      class_multipliers:
+        Barren: 2.5
+        Agricultural: 1.5
+      combined_cap: 3.0
+  p2_mild_stronger_sampling:
+    augmentation:
+      hsv_h: 0.010
+      hsv_s: 0.12
+      hsv_v: 0.12
+      translate: 0.02
+      scale: 0.08
+      flipud: 0.50
+      fliplr: 0.50
+      rotate90_p: 0.50
+    loss:
+      name: ce_lovasz
+      dice_weight: 0.0
+      lovasz_weight: 0.25
+    sampling:
+      enabled: true
+      class_multipliers:
+        Barren: 3.0
+        Agricultural: 1.5
+      combined_cap: 3.5
+
+evaluation:
+  screen_batch: 16
+  final_batch: 1
+  worst_count: 30

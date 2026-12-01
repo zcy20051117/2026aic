@@ -1,0 +1,52 @@
+model: /root/autodl-tmp/aic/code/models/yolo26l-sem.pt
+data: /root/autodl-tmp/aic/code/configs/aic_yolo26_semantic.yaml
+project: /root/autodl-tmp/aic/code/outputs/train
+name: yolo26l_sem_baseline_v1
+task: semantic
+imgsz: 1024
+epochs: 150
+patience: 20
+batch: 8
+workers: 8
+device: 0
+seed: 42
+deterministic: true
+amp: true
+optimizer: auto
+freeze: null
+cache: false
+val: true
+save: true
+save_period: -1
+exist_ok: false
+plots: true
+
+#v2：在v1基础上进行数据增强，只动了一些参数
+#| 类别 | 原 Baseline | 增强后 | 变化 |
+#|---|---:|---:|---:|
+#| Background | 0.762 | **0.768** | +0.006 |
+#| Building | 0.879 | **0.886** | +0.007 |
+#| Road | 0.861 | **0.864** | +0.003 |
+#| Water | 0.900 | **0.904** | +0.004 |
+#| **Barren** | 0.506 | **0.526** | **+0.020** |
+#| Vegetation | 0.906 | **0.909** | +0.003 |
+#| Agricultural | 0.781 | **0.792** | **+0.011** |
+#| Vehicle | **0.863** | 0.856 | **-0.007** |
+
+cls_pw: 0.0
+hsv_h: 0.015
+hsv_s: 0.15
+hsv_v: 0.10
+degrees: 0.0
+translate: 0.05
+scale: 0.10
+shear: 0.0
+perspective: 0.0
+flipud: 0.5
+fliplr: 0.5
+bgr: 0.0
+mosaic: 0.0
+mixup: 0.0
+cutmix: 0.0
+copy_paste: 0.0
+multi_scale: 0.0

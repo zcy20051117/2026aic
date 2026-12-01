@@ -1,0 +1,62 @@
+Official mIoU:   0%|          | 0/1399 [00:00<?, ?it/s]Official mIoU:   0%|          | 0/1399 [00:41<?, ?it/s]
+Traceback (most recent call last):
+  File "/root/autodl-tmp/aic/code/train/evaluate_val.py", line 78, in <module>
+    main()
+  File "/root/autodl-tmp/aic/code/train/evaluate_val.py", line 69, in main
+    metrics = evaluate(args.model, names, args.output, args.batch, args.device)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/aic/code/train/evaluate_val.py", line 22, in evaluate
+    for result, name in tqdm(zip(results, names), total=len(names), desc="Official mIoU"):
+  File "/root/miniconda3/lib/python3.12/site-packages/tqdm/std.py", line 1181, in __iter__
+    for obj in iterable:
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 38, in generator_context
+    response = gen.send(None)
+               ^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/aic/code/.venv/lib/python3.12/site-packages/ultralytics/engine/predictor.py", line 350, in stream_inference
+    self.model.warmup(im=im)
+  File "/root/autodl-tmp/aic/code/.venv/lib/python3.12/site-packages/ultralytics/nn/autobackend.py", line 364, in warmup
+    self.forward(im)  # warmup model
+    ^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/aic/code/.venv/lib/python3.12/site-packages/ultralytics/nn/autobackend.py", line 321, in forward
+    y = self.backend.forward(im, **forward_kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/aic/code/.venv/lib/python3.12/site-packages/ultralytics/nn/backends/pytorch.py", line 96, in forward
+    return self.model(im, augment=augment, embed=embed, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/aic/code/.venv/lib/python3.12/site-packages/ultralytics/nn/tasks.py", line 159, in forward
+    return self.predict(x, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/aic/code/.venv/lib/python3.12/site-packages/ultralytics/nn/tasks.py", line 175, in predict
+    return self._predict_once(x, profile, embed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/aic/code/.venv/lib/python3.12/site-packages/ultralytics/nn/tasks.py", line 196, in _predict_once
+    x = m(x)  # run
+        ^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/aic/code/.venv/lib/python3.12/site-packages/ultralytics/nn/modules/conv.py", line 89, in forward_fuse
+    return self.act(self.conv(x))
+                    ^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py", line 548, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/conv.py", line 543, in _conv_forward
+    return F.conv2d(
+           ^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 87.44 GiB. GPU 0 has a total capacity of 31.48 GiB of which 14.72 GiB is free. Including non-PyTorch memory, this process has 16.75 GiB memory in use. Of the allocated memory 16.46 GiB is allocated by PyTorch, and 3.18 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

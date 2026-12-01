@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>CN121482375B - 一种遥感图像开放世界目标检测方法及系统 
+        - Google Patents</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="referrer" content="origin-when-crossorigin">
+    <link rel="canonical" href="https://patents.google.com/patent/CN121482375B/zh">
+    <meta name="description" content="
+     本发明提供了一种遥感图像开放世界目标检测方法及系统，方法包括：步骤一、遥感图像数据集处理：处理遥感图像数据集 ，其中， ， 表示 张遥感图像， 表示第 张遥感图像， 表示第 张遥感图像， 表示对应遥感图像的标签， 表示对应第 张遥感图像的标签， 表示对应第 张遥感图像的标签；步骤二、遥感图像数据集检测：将遥感图像数据集 输入构建及训练完成并且用于开放世界目标检测的New‑Known模型，所述New‑Known模型输出遥感图像数据集 的类别信息和定位信息。本发明的系统基于上述所公开的方法。本发明所设计的目标检测模型采用Old‑New known框架，对目标检测任务在学习New known类别的同时保持对Old known类别的记忆性，提升了目标检测任务的检测性能。 
+     
+   
+   ">
+    <meta name="DC.type" content="patent">
+    <meta name="DC.title" content="一种遥感图像开放世界目标检测方法及系统 
+       ">
+    <meta name="DC.date" content="2026-01-08" scheme="dateSubmitted">
+    <meta name="DC.description" content="
+     本发明提供了一种遥感图像开放世界目标检测方法及系统，方法包括：步骤一、遥感图像数据集处理：处理遥感图像数据集 ，其中， ， 表示 张遥感图像， 表示第 张遥感图像， 表示第 张遥感图像， 表示对应遥感图像的标签， 表示对应第 张遥感图像的标签， 表示对应第 张遥感图像的标签；步骤二、遥感图像数据集检测：将遥感图像数据集 输入构建及训练完成并且用于开放世界目标检测的New‑Known模型，所述New‑Known模型输出遥感图像数据集 的类别信息和定位信息。本发明的系统基于上述所公开的方法。本发明所设计的目标检测模型采用Old‑New known框架，对目标检测任务在学习New known类别的同时保持对Old known类别的记忆性，提升了目标检测任务的检测性能。 
+     
+   
+   ">
+    <meta name="citation_patent_application_number" content="CN:202610018541.XA">
+    <meta name="citation_patent_number" content="CN:121482375:B">
+    <meta name="DC.date" content="2026-04-10" scheme="issue">
+    <meta name="DC.contributor" content="闵令通" scheme="inventor">
+    <meta name="DC.contributor" content="范子满" scheme="inventor">
+    <meta name="DC.contributor" content="钟东东" scheme="inventor">
+    <meta name="DC.contributor" content="于清霖" scheme="inventor">
+    <meta name="DC.contributor" content="王子豪" scheme="inventor">
+    <meta name="DC.contributor" content="吕勤毅" scheme="inventor">
+    <meta name="DC.contributor" content="李枭扬" scheme="inventor">
+    <meta name="DC.contributor" content="Northwestern Polytechnical University" scheme="assignee">
+    <meta name="DC.relation" content="CN:116152721:A" scheme="references">
+    <meta name="DC.relation" content="CN:118196616:A" scheme="references">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,400italic,500,500italic,700">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Product+Sans">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700">
+
+    <style>
+      
+      #gb { position: absolute; top: 6px; left: auto; right: 0; width: auto; min-width: 135px !important; }   
+      body { transition: none; }
+    </style>
+    <script></script>
+
+    <script>
+      window.version = 'patent-search.search_20261106_RC00';
+
+      function sendFeedback() {
+        userfeedback.api.startFeedback({
+          'productId': '713680',
+          'bucket': 'patent-search-web',
+          'productVersion': window.version,
+        });
+      }
+
+      window.experiments = {};
+      window.experiments.patentCountries = "ae,ag,al,am,ao,ap,ar,at,au,aw,az,ba,bb,bd,be,bf,bg,bh,bj,bn,bo,br,bw,bx,by,bz,ca,cf,cg,ch,ci,cl,cm,cn,co,cr,cs,cu,cy,cz,dd,de,dj,dk,dm,do,dz,ea,ec,ee,eg,em,ep,es,fi,fr,ga,gb,gc,gd,ge,gh,gm,gn,gq,gr,gt,gw,hk,hn,hr,hu,ib,id,ie,il,in,ir,is,it,jo,jp,ke,kg,kh,km,kn,kp,kr,kw,kz,la,lc,li,lk,lr,ls,lt,lu,lv,ly,ma,mc,md,me,mg,mk,ml,mn,mo,mr,mt,mw,mx,my,mz,na,ne,ng,ni,nl,no,nz,oa,om,pa,pe,pg,ph,pl,pt,py,qa,ro,rs,ru,rw,sa,sc,sd,se,sg,si,sk,sl,sm,sn,st,su,sv,sy,sz,td,tg,th,tj,tm,tn,tr,tt,tw,tz,ua,ug,us,uy,uz,vc,ve,vn,wo,yu,za,zm,zw";
+      
+      
+      window.experiments.keywordWizard = true;
+      
+      
+      
+      window.experiments.definitions = true;
+      window.experiments.plogs = true;
+
+      window.Polymer = {
+        dom: 'shady',
+        lazyRegister: true,
+      };
+    </script>
+
+    <script src="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/webcomponentsjs/webcomponents-lite.min.js"></script>
+    <link rel="import" href="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/search-app-vulcanized.html">
+  </head>
+  <body unresolved>
+    
+    
+    <script></script>
+    <script src="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/search-app-vulcanized.js"></script>
+    <search-app>
+      
+      
+
+      <article class="result" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <h1 itemprop="pageTitle">CN121482375B - 一种遥感图像开放世界目标检测方法及系统 
+        - Google Patents</h1>
+  <span itemprop="title">一种遥感图像开放世界目标检测方法及系统 
+       </span>
+
+  <meta itemprop="type" content="patent">
+  
+  <h2>Info</h2>
+
+  <dl>
+    <dt>Publication number</dt>
+    <dd itemprop="publicationNumber">CN121482375B</dd>
+    <meta itemprop="numberWithoutCodes" content="121482375">
+    <meta itemprop="kindCode" content="B">
+    <meta itemprop="publicationDescription" content="Granted patent for invention">
+    <span>CN121482375B</span>
+    <span>CN202610018541.XA</span>
+    <span>CN202610018541A</span>
+    <span>CN121482375B</span>
+    <span>CN 121482375 B</span>
+    <span>CN121482375 B</span>
+    <span>CN 121482375B</span>
+    <span>  </span>
+    <span> </span>
+    <span> </span>
+    <span>CN 202610018541 A</span>
+    <span>CN202610018541 A</span>
+    <span>CN 202610018541A</span>
+    <span>CN 121482375 B</span>
+    <span>CN121482375 B</span>
+    <span>CN 121482375B</span>
+
+    <dt>Authority</dt>
+    <dd itemprop="countryCode">CN</dd>
+    <dd itemprop="countryName">China</dd>
+
+    <dt>Prior art keywords</dt>
+    <dd itemprop="priorArtKeywords" repeat>remote sensing</dd>
+    <dd itemprop="priorArtKeywords" repeat>sensing image</dd>
+    <dd itemprop="priorArtKeywords" repeat>model</dd>
+    <dd itemprop="priorArtKeywords" repeat>new</dd>
+    <dd itemprop="priorArtKeywords" repeat>old</dd>
+
+    <dt>Prior art date</dt>
+    <dd><time itemprop="priorArtDate" datetime="2026-01-08">2026-01-08</time></dd>
+
+    <dt>Legal status (The legal status is an assumption and is not a legal conclusion. Google has not performed a legal analysis and makes no representation as to the accuracy of the status listed.)</dt>
+    <dd itemprop="legalStatusIfi" itemscope>
+      <span itemprop="status">Active</span>
+    </dd>
+  </dl>
+
+  <dt>Application number</dt>
+  <dd itemprop="applicationNumber">CN202610018541.XA</dd>
+
+  <dt>Other languages</dt>
+  <dd itemprop="otherLanguages" itemscope repeat>
+    <a href="/patent/CN121482375B/en">
+      <span itemprop="name">English</span> (<span itemprop="code">en</span>)
+    </a>
+  </dd>
+
+  <dt>Other versions</dt>
+  <dd itemprop="directAssociations" itemscope repeat>
+    <a href="/patent/CN121482375A/zh">
+      <span itemprop="publicationNumber">CN121482375A</span>
+      (<span itemprop="primaryLanguage">zh</span>
+    </a>
+  </dd>
+
+  <dt>Inventor</dt>
+  <dd itemprop="inventor" repeat>闵令通</dd>
+  <dd itemprop="inventor" repeat>范子满</dd>
+  <dd itemprop="inventor" repeat>钟东东</dd>
+  <dd itemprop="inventor" repeat>于清霖</dd>
+  <dd itemprop="inventor" repeat>王子豪</dd>
+  <dd itemprop="inventor" repeat>吕勤毅</dd>
+  <dd itemprop="inventor" repeat>李枭扬</dd>
+
+  <dt>Current Assignee (The listed assignees may be inaccurate. Google has not performed a legal analysis and makes no representation or warranty as to the accuracy of the list.)</dt>
+  <dd itemprop="assigneeCurrent" repeat>
+    Northwestern Polytechnical University
+  </dd>
+
+  <dt>Original Assignee</dt>
+  <dd itemprop="assigneeOriginal" repeat>Northwestern Polytechnical University</dd>
+
+  <dt>Priority date (The priority date is an assumption and is not a legal conclusion. Google has not performed a legal analysis and makes no representation as to the accuracy of the date listed.)</dt>
+  <dd><time itemprop="priorityDate" datetime="2026-01-08">2026-01-08</time></dd>
+
+  <dt>Filing date</dt>
+  <dd><time itemprop="filingDate" datetime="2026-01-08">2026-01-08</time></dd>
+
+  <dt>Publication date</dt>
+  <dd><time itemprop="publicationDate" datetime="2026-04-10">2026-04-10</time></dd>
+
+  
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-01-08">2026-01-08</time>
+    <span itemprop="title">Application filed by Northwestern Polytechnical University</span>
+    <span itemprop="type">filed</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    <span itemprop="assigneeSearch">Northwestern Polytechnical University</span>
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-01-08">2026-01-08</time>
+    <span itemprop="title">Priority to CN202610018541.XA</span>
+    <span itemprop="type">priority</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/CN121482375B/zh</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-02-06">2026-02-06</time>
+    <span itemprop="title">Publication of CN121482375A</span>
+    <span itemprop="type">publication</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/CN121482375A/zh</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-04-10">2026-04-10</time>
+    <span itemprop="title">Application granted</span>
+    <span itemprop="type">granted</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-04-10">2026-04-10</time>
+    <span itemprop="title">Publication of CN121482375B</span>
+    <span itemprop="type">publication</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/CN121482375B/zh</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date">Status</time>
+    <span itemprop="title">Active</span>
+    <span itemprop="type">legal-status</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    <span itemprop="current" content="true" bool>Current</span>
+    
+    
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2046-01-08">2046-01-08</time>
+    <span itemprop="title">Anticipated expiration</span>
+    <span itemprop="type">legal-status</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    
+  </dd>
+
+  <h2>Links</h2>
+  <ul>
+    
+
+    <li itemprop="links" itemscope repeat>
+        <meta itemprop="id" content="espacenetLink">
+        <a href="https://worldwide.espacenet.com/publicationDetails/biblio?CC=CN&amp;NR=121482375B&amp;KC=B&amp;FT=D" itemprop="url" target="_blank"><span itemprop="text">Espacenet</span></a>
+      </li>
+      
+
+    
+
+    <li itemprop="links" itemscope repeat>
+      <meta itemprop="id" content="globalDossierLink">
+      <a href="https://globaldossier.uspto.gov/result/application/CN/202610018541/1" itemprop="url" target="_blank"><span itemprop="text">Global Dossier</span></a>
+    </li>
+
+    
+
+      
+
+      
+
+      
+      <li itemprop="links" itemscope repeat>
+        <meta itemprop="id" content="stackexchangeLink">
+        <a href="https://patents.stackexchange.com/questions/tagged/CN121482375B" itemprop="url"><span itemprop="text">Discuss</span></a>
+      </li>
+  </ul>
+
+  
+
+  
+
+  <section>
+    <h2>Classifications</h2>
+    <ul>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/00</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/20</span>&mdash;<span itemprop="Description">Image preprocessing</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/25</span>&mdash;<span itemprop="Description">Determination of region of interest [ROI] or a volume of interest [VOI]</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="FirstCode" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/00</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/70</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding using pattern recognition or machine learning</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/77</span>&mdash;<span itemprop="Description">Processing image or video features in feature spaces; using data integration or data reduction, e.g. principal component analysis [PCA] or independent component analysis [ICA] or self-organising maps [SOM]; Blind source separation</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/774</span>&mdash;<span itemprop="Description">Generating sets of training patterns; Bootstrap methods, e.g. bagging or boosting</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/7753</span>&mdash;<span itemprop="Description">Incorporation of unlabelled data, e.g. multiple instance learning [MIL]</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/00</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/70</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding using pattern recognition or machine learning</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/82</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding using pattern recognition or machine learning using neural networks</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V20/00</span>&mdash;<span itemprop="Description">Scenes; Scene-specific elements</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V20/10</span>&mdash;<span itemprop="Description">Terrestrial scenes</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V2201/00</span>&mdash;<span itemprop="Description">Indexing scheme relating to image or video recognition or understanding</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V2201/07</span>&mdash;<span itemprop="Description">Target detection</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="Additional" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  
+
+  
+
+  
+
+  <section>
+    <h2>Landscapes</h2>
+    <ul>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Engineering &amp; Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Theoretical Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Multimedia</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">General Physics &amp; Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Physics &amp; Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Evolutionary Computation</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Databases &amp; Information Systems</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Artificial Intelligence</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Medical Informatics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Software Systems</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">General Health &amp; Medical Sciences</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computing Systems</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computer Vision &amp; Pattern Recognition</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Health &amp; Medical Sciences</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Image Analysis</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+    </ul>
+  </section>
+
+
+  <section itemprop="abstract" itemscope>
+    <h2>Abstract</h2>
+    
+    <div itemprop="content" html><abstract mxw-id="PA774409306" lang="ZH" load-source="patent-office">
+    <div num="0001" class="abstract">本发明提供了一种遥感图像开放世界目标检测方法及系统，方法包括：步骤一、遥感图像数据集处理：处理遥感图像数据集<span class="patent-image-not-available"></span>，其中，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示<span class="patent-image-not-available"></span>张遥感图像，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>张遥感图像，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>张遥感图像，<span class="patent-image-not-available"></span>表示对应遥感图像的标签，<span class="patent-image-not-available"></span>表示对应第<span class="patent-image-not-available"></span>张遥感图像的标签，<span class="patent-image-not-available"></span>表示对应第<span class="patent-image-not-available"></span>张遥感图像的标签；步骤二、遥感图像数据集检测：将遥感图像数据集<span class="patent-image-not-available"></span>输入构建及训练完成并且用于开放世界目标检测的New‑Known模型，所述New‑Known模型输出遥感图像数据集<span class="patent-image-not-available"></span>的类别信息和定位信息。本发明的系统基于上述所公开的方法。本发明所设计的目标检测模型采用Old‑New known框架，对目标检测任务在学习New known类别的同时保持对Old known类别的记忆性，提升了目标检测任务的检测性能。</div>
+    </abstract>
+  </div>
+  </section>
+
+  <section itemprop="description" itemscope>
+    <h2>Description</h2>
+    
+    <div itemprop="content" html><div mxw-id="PDES525839020" lang="ZH" load-source="patent-office" class="description">
+    <invention-title lang="ZH" id="title1">一种遥感图像开放世界目标检测方法及系统</invention-title>
+    <technical-field>
+      <div id="p0001" class="description-paragraph">技术领域</div>
+      <div id="p0002" num="0001" class="description-paragraph">本发明属于目标检测技术领域，具体涉及一种遥感图像开放世界目标检测方法及系统。</div>
+    </technical-field>
+    <background-art>
+      <div id="p0003" class="description-paragraph">背景技术</div>
+      <div id="p0004" num="0002" class="description-paragraph">遥感图像目标检测是从遥感图像中识别并定位出特定类别的目标，遥感图像从不同高度俯视拍摄，具有尺度多样性、视角特殊性、背景复杂度高等特点。遥感图像开放世界目标检测(RSOWOD)是一个涉及遥感技术与目标检测技术交叉的领域，相较于遥感图像目标检测更为贴近真实世界，在环境监测、城市规划、灾害监测、资源管理等领域具有潜在应用价值。</div>
+      <div id="p0005" num="0003" class="description-paragraph">RSOWOD作为遥感图像目标检测(RSOD)的分支之一，在开放世界环境中，除了识别和定位遥感图像中对象之外，还需要从遥感图像中自动识别和定位未知类别或新类别的目标并对其标记未知，以及逐渐学习未知类别或新类别并保持对已知类别的记忆。</div>
+      <div id="p0006" num="0004" class="description-paragraph">针对自然图像的目标检测，因基于Transformer模型的检测框架具备检测简单和高性能的特点，在目标检测任务中大放异彩。考虑到潜在未知类别对目标检测任务的影响，现有技术为了消除未知类别影响采取过以下几种措施：(1)设计一种端到端基于Transformer模型的检测框架，以生成未知类别的伪标签；(2)估计不同提议的目标性概率，提升基于Transformer模型的检测框架性能。</div>
+      <div id="p0007" num="0005" class="description-paragraph">然而，上述自然图像处理的措施与自然图像的目标检测相比，由于遥感图像特有视角以及大尺度特点，RSOWOD面临着目标像素占比小和多种类别共存的挑战。一方面，遥感图像标注信息占比小，导致Transformer模型在不同目标检测任务上收敛慢；另一方面，由于遥感图像多种类别共存，旧类别和新类别往往同时出现在同一任务中。但是上述现有技术将任务侧重点放在了未知类别的标记，未关注旧类别的记忆性，致使遗忘旧类别标记。</div>
+      <div id="p0008" num="0006" class="description-paragraph">在遥感图像开放世界目标检测任务中，非常多的旧类别和新类别大量存在于当前任务。而现有技术的研究并未重视旧类别的学习，导致众多旧类别被大量遗忘。有鉴于此，在目标检测任务中通过让Transformer模型学习旧类别，进而提升检测任务的性能变得非常重要。</div>
+    </background-art>
+    <disclosure>
+      <div id="p0009" class="description-paragraph">发明内容</div>
+      <div id="p0010" num="0007" class="description-paragraph">本发明的目的在于解决现有技术中的遥感图像开放世界目标检测任务过程中存在众多旧类别遗忘标记的不足之处，从而提供了一种遥感图像开放世界目标检测方法，目标检测模型采用Old-New known框架(即旧-新目标识别框架)，对目标检测任务在学习Newknown类别(即新已知目标类别)的同时保持对Old known类别(即旧已知目标类别)的记忆性，提升了目标检测任务的检测性能。</div>
+      <div id="p0011" num="0008" class="description-paragraph">为实现上述目的，本发明所提供的技术解决方案是：</div>
+      <div id="p0012" num="0009" class="description-paragraph">一方面，本发明提供了一种遥感图像开放世界目标检测方法，包括：</div>
+      <div id="p0013" num="0010" class="description-paragraph">步骤一、遥感图像数据集处理：处理遥感图像数据集<span class="patent-image-not-available"></span>，其中，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示<span class="patent-image-not-available"></span>张遥感图像，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>张遥感图像，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>张遥感图像，<span class="patent-image-not-available"></span>表示对应遥感图像的标签，<span class="patent-image-not-available"></span>表示对应第<span class="patent-image-not-available"></span>张遥感图像的标签，<span class="patent-image-not-available"></span>表示对应<span class="patent-image-not-available"></span>遥感图像的标签；</div>
+      <div id="p0014" num="0011" class="description-paragraph">步骤二、遥感图像数据集检测：将遥感图像数据集<span class="patent-image-not-available"></span>输入构建及训练完成并且用于开放世界目标检测的New-Known模型，所述New-Known模型输出遥感图像数据集<span class="patent-image-not-available"></span>的类别信息和定位信息；具体地，遥感图像数据集检测过程包括：步骤(21)将遥感图像数据集<span class="patent-image-not-available"></span>输入所述New-Known模型的骨干网络提取图片特征，骨干网络将所述图片特征经过卷积得到特征图，降维所述特征图并对其进行展平和拼接操作得到特征<span class="patent-image-not-available"></span>；步骤(22)将所述特征<span class="patent-image-not-available"></span>输入所述New-Known模型的编码器-解码器模块，得到遥感图像的查询嵌入；步骤(23)将所述查询嵌入输入所述New-Known模型的分类-回归模型，得到遥感图像开放世界目标的类别信息和定位信息。</div>
+      <div id="p0015" num="0012" class="description-paragraph">基于一方面，作为本发明的进一步限定，所述步骤一在处理遥感图像数据集<span class="patent-image-not-available"></span>的过程中：</div>
+      <div id="p0016" num="0013" class="description-paragraph">(1)遥感图像数据集<span class="patent-image-not-available"></span>存在一组目标类别<span class="patent-image-not-available"></span>；</div>
+      <div id="p0017" num="0014" class="description-paragraph">(2)对应第<span class="patent-image-not-available"></span>张遥感图像的标签<span class="patent-image-not-available"></span>表示为<span class="patent-image-not-available"></span>，其中，<span class="patent-image-not-available"></span>表示第1个包含边界坐标和对象类别标签的向量，<span class="patent-image-not-available"></span>表示第2个包含边界坐标和对象类别标签的向量，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>个包含边界坐标和对象类别标签的向量；</div>
+      <div id="p0018" num="0015" class="description-paragraph">(3)基于遥感图像数据集<span class="patent-image-not-available"></span>对目标通过所述New-Known模型在检测过程中：目标检测遇到的未知类别集合<span class="patent-image-not-available"></span>表示为<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示<span class="patent-image-not-available"></span>未知类别。</div>
+      <div id="p0019" num="0016" class="description-paragraph">基于一方面，作为本发明的进一步限定，所述步骤二中构建的模型是：对遥感图像开放世界进行目标检测的目标检测模型，不仅包括New-Known模型，还包括Old-Known模型，其中：</div>
+      <div id="p0020" num="0017" class="description-paragraph">使用所述New-Known模型对遥感图像进行目标检测，所述New-Known模型和所述Old-Known模型共同参与训练；具体地：</div>
+      <div id="p0021" num="0018" class="description-paragraph">(1)所述New-Known模型和所述Old-Known模型具有相同的网络结构，分别包括骨干网络、编码器-解码器模块和分类-回归模型；训练所述目标检测模型时，使用从先前任务中学习到的权重初始化所述Old-Known模型，对所述New-Known模型和所述Old-Known模型同时训练，以及冻结所述Old-Known模型中分类-回归模型的参数；</div>
+      <div id="p0022" num="0019" class="description-paragraph">(2)所述Old-Known模型输出的数据，在所述New-Known模型通过反向传播，更新所述New-Known模型中分类-回归模型的参数。</div>
+      <div id="p0023" num="0020" class="description-paragraph">基于一方面，作为本发明的进一步限定，所述骨干网络采用ResNet-50网络；</div>
+      <div id="p0024" num="0021" class="description-paragraph">所述编码器-解码器模块采用多头自注意力机制的Transformer模型架构；</div>
+      <div id="p0025" num="0022" class="description-paragraph">所述分类-回归模型采用卷积核为3的3层卷积和线性函数组成。</div>
+      <div id="p0026" num="0023" class="description-paragraph">基于一方面，作为本发明的进一步限定，所述步骤二中，训练的模型为New-Known模型和Old-Known模型；</div>
+      <div id="p0027" num="0024" class="description-paragraph">所述步骤二中，对所述New-Known模型和所述Old-Known模型同时训练，模型训练包括：伪标签训练、辅助数据集训练和损失函数训练；其中：</div>
+      <div id="p0028" num="0025" class="description-paragraph">伪标签训练包括：</div>
+      <div id="p0029" num="0026" class="description-paragraph">冻结所述Old-Known模型中分类-回归模型的参数，在遥感图像数据集<span class="patent-image-not-available"></span>上标记隐藏的Old-Known类别，所述New-Known模型的分支参数通过反向传播进行更新，在New-Known类别和Old-Known类别上进行伪标签训练；</div>
+      <div id="p0030" num="0027" class="description-paragraph">辅助数据集训练包括：</div>
+      <div id="p0031" num="0028" class="description-paragraph">从先前任务的遥感图像数据集中随机采样遥感图像构建辅助数据集<span class="patent-image-not-available"></span>，冻结所述Old-Known模型中分类-回归模型的参数，将辅助数据集<span class="patent-image-not-available"></span>输入所述Old-Known模型辅助学习Old-Known类别，标注辅助数据集<span class="patent-image-not-available"></span>中旧已知类别；所述New-Known模型的分类-回归模型基于Old-Known类别的伪标签进行训练；</div>
+      <div id="p0032" num="0029" class="description-paragraph">损失函数训练包括：</div>
+      <div id="p0033" num="0030" class="description-paragraph">所述New-Known模型的新已知分支在New-Known类别和Old-Known类别上进行训练，遥感图像数据集<span class="patent-image-not-available"></span>的总损失为新已知类别损失和旧已知类别损失的加权和；所述Old-Known模型冻结旧已知分支的参数，New-Known类别基于Old-Known类别的伪标签进行训练，辅助训练通过辅助数据集<span class="patent-image-not-available"></span>的损失函数计算已知类别损失。</div>
+      <div id="p0034" num="0031" class="description-paragraph">基于一方面，作为本发明的进一步限定，伪标签训练，具体包括：</div>
+      <div id="p0035" num="0032" class="description-paragraph">采用已冻结参数的所述Old-Known模型中分类-回归模型内旧已知分支生成预测类别和图像定位信息；具体地：</div>
+      <div id="p0036" num="0033" class="description-paragraph">(1)训练过程采用阈值<span class="patent-image-not-available"></span>进行非极大值抑制操作，消除遥感图像的目标紧密相连时的预测框重叠；</div>
+      <div id="p0037" num="0034" class="description-paragraph">(2)根据置信度阈值<span class="patent-image-not-available"></span>筛选类别信息，过滤类别得分得到高得分前景的类别预测结果；</div>
+      <div id="p0038" num="0035" class="description-paragraph">(3)通过高得分前景的类别预测结果寻找相对应的定位信息，选择所述定位信息作为Old-Known类别的伪标签。</div>
+      <div id="p0039" num="0036" class="description-paragraph">基于一方面，作为本发明的进一步限定，辅助数据集训练，具体包括：</div>
+      <div id="p0040" num="0037" class="description-paragraph">对于遥感图像数据集<span class="patent-image-not-available"></span>，考虑到并非每张遥感图像都包含旧已知类别，因而构建辅助数据集<span class="patent-image-not-available"></span>并对所述辅助数据集<span class="patent-image-not-available"></span>学习旧已知类别，故训练的数据集中包含任务<span class="patent-image-not-available"></span>的遥感图像数据集<span class="patent-image-not-available"></span>、任务<span class="patent-image-not-available"></span>的遥感图像数据集<span class="patent-image-not-available"></span>和任务<span class="patent-image-not-available"></span>的辅助数据集<span class="patent-image-not-available"></span>；其中：</div>
+      <div id="p0041" num="0038" class="description-paragraph"> <span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>的<span class="patent-image-not-available"></span>张遥感图片，<span class="patent-image-not-available"></span>表示对应遥感图片的标签，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>的<span class="patent-image-not-available"></span>张图片，任务<span class="patent-image-not-available"></span>存在一组目标类别<span class="patent-image-not-available"></span>；</div>
+      <div id="p0042" num="0039" class="description-paragraph"> <span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示任务1的辅助数据集，<span class="patent-image-not-available"></span>表示任务2的辅助数据集，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>的辅助数据集；</div>
+      <div id="p0043" num="0040" class="description-paragraph">具体地：</div>
+      <div id="p0044" num="0041" class="description-paragraph">当任务<span class="patent-image-not-available"></span>时，训练遥感图像数据集<span class="patent-image-not-available"></span>，遥感图像数据集<span class="patent-image-not-available"></span>中仅包含新已知类别，所述New-Known模型从损失函数为<span class="patent-image-not-available"></span>的标注真值中学习新已知类别；</div>
+      <div id="p0045" num="0042" class="description-paragraph">当任务<span class="patent-image-not-available"></span>时，训练遥感图像数据集<span class="patent-image-not-available"></span>，遥感图像数据集<span class="patent-image-not-available"></span>包含旧已知类别和新已知类别，对遥感图像数据集<span class="patent-image-not-available"></span>利用标注真值学习新已知类别，以及采用伪标签训练策略学习旧已知类别，旧已知类别的损失函数为<span class="patent-image-not-available"></span>。</div>
+      <div id="p0046" num="0043" class="description-paragraph">基于一方面，作为本发明的进一步限定，损失函数训练，具体包括：</div>
+      <div id="p0047" num="0044" class="description-paragraph">遥感图像数据集<span class="patent-image-not-available"></span>的总损失计算表达式为：</div>
+      <div id="p0048" num="0045" class="description-paragraph">
+        <span class="patent-image-not-available"></span>
+      </div>
+      <div id="p0049" num="0046" class="description-paragraph">式中，<span class="patent-image-not-available"></span>表示新已知类别损失和旧已知类别损失的加权和，<span class="patent-image-not-available"></span>表示新已知类别损失，<span class="patent-image-not-available"></span>表示用于平衡遥感图像数据集<span class="patent-image-not-available"></span>中旧已知类别损失重要性的权重，<span class="patent-image-not-available"></span>表示旧已知类别的损失函数，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示批量大小，<span class="patent-image-not-available"></span>表示分类-回归模型的回归损失，<span class="patent-image-not-available"></span>表示分类-回归模型的回归分支，<span class="patent-image-not-available"></span>表示遥感图像数据集<span class="patent-image-not-available"></span>中第<span class="patent-image-not-available"></span>张遥感图像通过编码器-解码器模块获得的查询输出，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>中第<span class="patent-image-not-available"></span>张图像的伪标签，<span class="patent-image-not-available"></span>表示分类-回归模型的分类损失，<span class="patent-image-not-available"></span>表示分类-回归模型的分类分支；</div>
+      <div id="p0050" num="0047" class="description-paragraph">辅助数据集<span class="patent-image-not-available"></span>的损失函数计算表达式为：</div>
+      <div id="p0051" num="0048" class="description-paragraph">
+        <span class="patent-image-not-available"></span>
+      </div>
+      <div id="p0052" num="0049" class="description-paragraph">式中，<span class="patent-image-not-available"></span>表示辅助数据集<span class="patent-image-not-available"></span>中的批量大小，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示批量大小，<span class="patent-image-not-available"></span>表示常数，<span class="patent-image-not-available"></span>表示分类-回归模型的回归损失，<span class="patent-image-not-available"></span>表示分类-回归模型的回归分支，<span class="patent-image-not-available"></span>表示辅助数据集<span class="patent-image-not-available"></span>中第<span class="patent-image-not-available"></span>张图像的查询输出，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>中的伪标签，<span class="patent-image-not-available"></span>表示分类-回归模型的分类损失，<span class="patent-image-not-available"></span>表示分类-回归模型的回归分支。</div>
+      <div id="p0053" num="0050" class="description-paragraph">基于一方面，作为本发明的进一步限定，所述New-Known模型训练阶段，所述New-Known模型从对应任务<span class="patent-image-not-available"></span>的遥感图像数据集<span class="patent-image-not-available"></span>中识别未见过目标，将所述未见过目标分类为未知类别，检测之前任务遇到的旧已知类别；具体地：</div>
+      <div id="p0054" num="0051" class="description-paragraph">所述New-Known模型对任务<span class="patent-image-not-available"></span>检测时，先检测新已知类别集合<span class="patent-image-not-available"></span>中的类别，再检测旧已知类别集合<span class="patent-image-not-available"></span>中的旧已知类别；其中，<span class="patent-image-not-available"></span>；所述New-Known模型对任务<span class="patent-image-not-available"></span>检测时还检测未知类别集合<span class="patent-image-not-available"></span>中的类别；</div>
+      <div id="p0055" num="0052" class="description-paragraph">所述New-Known模型对任务<span class="patent-image-not-available"></span>检测结束，继续对任务<span class="patent-image-not-available"></span>在遥感图像数据集<span class="patent-image-not-available"></span>上进行目标检测训练，对任务<span class="patent-image-not-available"></span>继承任务t的权重继续训练，所述New-Known模型对任务<span class="patent-image-not-available"></span>检测新已知类别集合<span class="patent-image-not-available"></span>中的类别；</div>
+      <div id="p0056" num="0053" class="description-paragraph">所述New-Known模型持续对任务进行目标检测训练，直至所述New-Known模型被充分训练完毕。</div>
+      <div id="p0057" num="0054" class="description-paragraph">另一方面，本发明还提供了一种遥感图像开放世界目标检测系统，基于上述一方面的一种遥感图像开放世界目标检测方法，本发明的一种遥感图像开放世界目标检测系统包括输入单元、处理单元和输出单元；其中：</div>
+      <div id="p0058" num="0055" class="description-paragraph">所述输入单元中输入有遥感图像数据集<span class="patent-image-not-available"></span>；</div>
+      <div id="p0059" num="0056" class="description-paragraph">所述处理单元中配置有用于开放世界目标检测的New-Known模型，遥感图像数据集<span class="patent-image-not-available"></span>输入所述New-Known模型，所述New-Known模型处理遥感图像数据集<span class="patent-image-not-available"></span>；</div>
+      <div id="p0060" num="0057" class="description-paragraph">所述输出单元输出类别信息和定位信息。</div>
+      <div id="p0061" num="0058" class="description-paragraph">本发明的优点是：</div>
+      <div id="p0062" num="0059" class="description-paragraph">1、本发明的目标检测模型采用Old-New known框架，在训练过程中，不仅通过训练数据集在学习New known类别的同时保持对Old known类别的记忆性，甚至还通过辅助数据集对Old known类别进行辅助训练，这样在模型训练完成之后，采用目标检测模型对图像数据进行遥感图像开放世界目标检测过程中，提升了检测任务的性能。</div>
+      <div id="p0063" num="0060" class="description-paragraph">2、由于遥感图像数据集中每张遥感图像并非都包含Old known类别和New known类别，因此本发明在遥感图像开放世界目标检测任务中，采用目标检测模型只需保持对Oldknown类别的记忆性，而无需关注New known类别，削弱了目标检测过程对Old known类别的遗忘。</div>
+      <div id="p0064" num="0061" class="description-paragraph">本发明的附加方面和优点将在下面的描述中部分给出，部分将从下面的描述中变得明显，或通过本发明的实践了解到。</div>
+    </disclosure>
+    <description-of-drawings>
+      <div id="p0065" class="description-paragraph">附图说明</div>
+      <div id="p0066" num="0062" class="description-paragraph">本发明的上述和/或附加的方面和优点从结合下面附图对实施例的描述中将变得明显和容易理解，其中：</div>
+      <div id="p0067" num="0063" class="description-paragraph">图1：本发明提供的一种遥感图像开放世界目标检测方法的流程图；</div>
+      <div id="p0068" num="0064" class="description-paragraph">图2：本发明提供的一种遥感图像开放世界目标检测方法的训练阶段目标检测模型原理框图；</div>
+      <div id="p0069" num="0065" class="description-paragraph">图3：本发明提供的一种遥感图像开放世界目标检测方法在实验效果验证过程中遥感图像数据集划分表；</div>
+      <div id="p0070" num="0066" class="description-paragraph">图4：本发明提供的一种遥感图像开放世界目标检测方法的目标检测模型构建参数表；</div>
+      <div id="p0071" num="0067" class="description-paragraph">图5：本发明提供的一种遥感图像开放世界目标检测方法的实验结果对比表。</div>
+    </description-of-drawings>
+    <mode-for-invention>
+      <div id="p0072" class="description-paragraph">具体实施方式</div>
+      <div id="p0073" num="0068" class="description-paragraph">下面详细描述本发明的实施例，所述实施例是示例性的，旨在用于解释本发明，而不能理解为对本发明的限制。</div>
+      <div id="p0074" num="0069" class="description-paragraph">请参阅图1，本发明实施例提供了一种遥感图像开放世界目标检测方法，包括：</div>
+      <div id="p0075" num="0070" class="description-paragraph">步骤一、遥感图像数据集处理：处理遥感图像数据集<span class="patent-image-not-available"></span>，其中，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示<span class="patent-image-not-available"></span>张遥感图像，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>张遥感图像，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>张遥感图像，<span class="patent-image-not-available"></span>表示对应遥感图像的标签，<span class="patent-image-not-available"></span>表示对应第<span class="patent-image-not-available"></span>张遥感图像的标签，<span class="patent-image-not-available"></span>表示对应<span class="patent-image-not-available"></span>遥感图像的标签。</div>
+      <div id="p0076" num="0071" class="description-paragraph">具体地，本发明实施例的步骤一在处理遥感图像数据集<span class="patent-image-not-available"></span>的过程中：(1)遥感图像数据集<span class="patent-image-not-available"></span>存在一组目标类别<span class="patent-image-not-available"></span>；目标检测任务是定位目标位置并识别目标类别，因此本发明实施例中的目标类别<span class="patent-image-not-available"></span>是指导New-Known模型完成训练的重要已知条件；(2)对应<span class="patent-image-not-available"></span>遥感图像的标签<span class="patent-image-not-available"></span>表示为<span class="patent-image-not-available"></span>，其中，<span class="patent-image-not-available"></span>表示第1个包含边界坐标和对象类别标签的向量，<span class="patent-image-not-available"></span>表示第2个包含边界坐标和对象类别标签的向量，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>个包含边界坐标和对象类别标签的向量；(3)基于遥感图像数据集<span class="patent-image-not-available"></span>对目标通过New-Known模型在检测过程中：目标检测遇到的未知类别集合<span class="patent-image-not-available"></span>表示为<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示<span class="patent-image-not-available"></span>未知类别。</div>
+      <div id="p0077" num="0072" class="description-paragraph">需指出，本发明实施例的遥感图像数据集处理，不仅包括使用目标检测模型阶段的遥感图像数据集处理，还包括训练阶段的遥感图像数据集处理。具体地，本发明实施例在训练目标检测模型之前，还对遥感图像训练数据集<span class="patent-image-not-available"></span>进行处理，遥感图像训练数据集<span class="patent-image-not-available"></span>表示为<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示<span class="patent-image-not-available"></span>张图片，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示第1张图片，<span class="patent-image-not-available"></span>表示第2张图片，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>张图片，<span class="patent-image-not-available"></span>表示对应<span class="patent-image-not-available"></span>张图片的标签，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示对应第<span class="patent-image-not-available"></span>张图片的标签，<span class="patent-image-not-available"></span>表示对应第<span class="patent-image-not-available"></span>张图片的标签，<span class="patent-image-not-available"></span>表示对应第<span class="patent-image-not-available"></span>张图片的标签。其中，对应第<span class="patent-image-not-available"></span>张图片的标签<span class="patent-image-not-available"></span>，由<span class="patent-image-not-available"></span>个注释对象组成，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>个包含边界坐标和对象类别标签的向量，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>个包含边界坐标和对象类别标签的向量，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>个包含边界坐标和对象类别标签的向量。</div>
+      <div id="p0078" num="0073" class="description-paragraph">更具体地，本发明实施例在使用目标检测模型进行遥感图像开放世界目标检测任务过程中，目标检测模型不仅需要识别遥感图像开放世界中的未见过目标，以及将该未见过目标分类为未知类别；还需要检测目标检测模型之前检测过的已知类别。此外，本发明实施例在训练目标检测模型过程中，不仅需要检测遥感图像开放世界中任务<span class="patent-image-not-available"></span>的新已知类别集合<span class="patent-image-not-available"></span>中的类别，还需要检测任务<span class="patent-image-not-available"></span>至任务<span class="patent-image-not-available"></span>在新已知类别集合<span class="patent-image-not-available"></span>中的旧已知类别，其中<span class="patent-image-not-available"></span>，目标检测模型还可能检测未知类别集合<span class="patent-image-not-available"></span>中的类别。在任务<span class="patent-image-not-available"></span>结束时，开始训练任务<span class="patent-image-not-available"></span>。在训练任务<span class="patent-image-not-available"></span>过程中，目标检测模型在任务<span class="patent-image-not-available"></span>至任务<span class="patent-image-not-available"></span>目标检测输出目标检测结果的基础上进行增量训练，并不是从任务<span class="patent-image-not-available"></span>的目标检测结果重新训练任务<span class="patent-image-not-available"></span>的遥感图像数据集。因此，对任务<span class="patent-image-not-available"></span>进行训练的目标检测模型<span class="patent-image-not-available"></span>继承了对任务<span class="patent-image-not-available"></span>进行训练的目标检测模型<span class="patent-image-not-available"></span>的权重。在任务<span class="patent-image-not-available"></span>的遥感图像数据集上进行训练。表示为<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示为任务<span class="patent-image-not-available"></span>的遥感图像数据集，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>的所有遥感图像，<span class="patent-image-not-available"></span>表示对应任务<span class="patent-image-not-available"></span>所有遥感图像的标签。</div>
+      <div id="p0079" num="0074" class="description-paragraph">需要说明的是，本发明实施例的步骤一不仅处理任务t的遥感图像数据集<span class="patent-image-not-available"></span>，还处理任务<span class="patent-image-not-available"></span>的辅助数据集<span class="patent-image-not-available"></span>。其中，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>的<span class="patent-image-not-available"></span>张图片，任务<span class="patent-image-not-available"></span>存在一组目标类别<span class="patent-image-not-available"></span>。</div>
+      <div id="p0080" num="0075" class="description-paragraph">步骤二、遥感图像数据集检测：将遥感图像数据集<span class="patent-image-not-available"></span>输入构建及训练完成并且用于开放世界目标检测的New-Known模型，New-Known模型输出遥感图像数据集<span class="patent-image-not-available"></span>的类别信息和定位信息；具体地，遥感图像数据集检测过程包括：步骤(21)将遥感图像数据集<span class="patent-image-not-available"></span>输入New-Known模型的骨干网络提取图片特征<span class="patent-image-not-available"></span>，骨干网络将图片特征<span class="patent-image-not-available"></span>经过卷积得到特征图，各图像对应特征图的特征图维度表示为<span class="patent-image-not-available"></span>，各图像对应特征图的长和宽根据不同输入图像的尺寸进行变更。示例性的，本发明实施例的遥感图像数据集<span class="patent-image-not-available"></span>中各图像对应特征图的特征图维度<span class="patent-image-not-available"></span>为512，1024，2048，图片特征<span class="patent-image-not-available"></span>经过1×1卷积，将特征图的维度统一降维成256，特征图的长宽进行展平和拼接操作，降维特征图并对其进行展平和拼接操作得到特征<span class="patent-image-not-available"></span>；步骤(22)将特征<span class="patent-image-not-available"></span>输入New-Known模型的编码器-解码器模块，得到遥感图像的查询嵌入<span class="patent-image-not-available"></span>；步骤(23)将查询嵌入<span class="patent-image-not-available"></span>输入New-Known模型的分类-回归模型，得到遥感图像开放世界目标的类别信息和定位信息。</div>
+      <div id="p0081" num="0076" class="description-paragraph">具体地，本发明实施例的步骤二中构建的模型是：对遥感图像开放世界进行目标检测的目标检测模型，目标检测模型包括New-Known模型和Old-Known模型，其中：使用New-Known模型对遥感图像进行目标检测，New-Known模型和Old-Known模型共同参与训练；具体地：(1)New-Known模型和Old-Known模型具有相同的网络结构，分别包括骨干网络、编码器-解码器模块和分类-回归模型；训练目标检测模型时，使用从先前任务中学习到的权重初始化Old-Known模型，对New-Known模型和Old-Known模型同时训练，以及冻结Old-Known模型中分类-回归模型的参数；(2)Old-Known模型输出的数据，在New-Known模型通过反向传播更新，更新New-Known模型中分类-回归模型的参数。</div>
+      <div id="p0082" num="0077" class="description-paragraph">优选地，本发明实施例的New-Known模型和Old-Known模型均采用增强可变形<span class="patent-image-not-available"></span>架构，包括骨干网络、编码器-解码器模块和分类-回归模型。其中，骨干网络采用ResNet-50网络，编码器-解码器模块采用多头自注意力机制的Transformer模型构成；分类-回归模型包括分类模型<span class="patent-image-not-available"></span>和回归模型<span class="patent-image-not-available"></span>，分类模型<span class="patent-image-not-available"></span>采用卷积核为3的3层卷积构成，回归模型<span class="patent-image-not-available"></span>采用线性函数构成。</div>
+      <div id="p0083" num="0078" class="description-paragraph">具体地，请参阅图2，本发明实施例的步骤二中，训练的模型为New-Known模型和Old-Known模型；更具体地，对New-Known模型和Old-Known模型同时训练，模型训练包括：(1)伪标签训练、(2)辅助数据集训练和(3)损失函数训练；其中：(1)由于遥感图像数据集<span class="patent-image-not-available"></span>中各遥感图像具有尺寸大和目标小的特点，遥感图像数据集<span class="patent-image-not-available"></span>中除了包括当前任务所包含的已知类别外，还包括多个隐藏的Old Known类别；此外还由于现有技术对遥感图像目标检测过程中并未考虑Old Known类别的学习，因此导致了现有技术中遥感图像目标检测过程对Old Known类别的遗忘。本发明实施例为了保持对Old Known类别的记忆，采用伪标签训练方法训练目标检测模型。故本发明实施例的伪标签训练包括：冻结Old-Known模型中分类-回归模型的参数，在遥感图像数据集<span class="patent-image-not-available"></span>上标记隐藏的Old-Known类别，New-Known模型的分支参数通过反向传播进行更新，在New-Known类别和Old-Known类别上进行伪标签训练；(2)辅助数据集训练包括：从先前任务的遥感图像数据集中随机采样遥感图像构建辅助数据集<span class="patent-image-not-available"></span>，冻结Old-Known模型中分类-回归模型的参数，将辅助数据集<span class="patent-image-not-available"></span>输入Old-Known模型辅助学习Old-Known类别，标注辅助数据集<span class="patent-image-not-available"></span>中旧已知类别；New-Known模型的分类-回归模型基于Old-Known类别的伪标签进行训练；(3)损失函数训练包括：New-Known模型的新已知分支在New-Known类别和Old-Known类别上进行训练，遥感图像数据集<span class="patent-image-not-available"></span>的总损失为新已知类别损失和旧已知类别损失的加权和；Old-Known模型冻结旧已知分支的参数，New-Known类别基于Old-Known类别的伪标签进行训练，辅助训练通过辅助数据集<span class="patent-image-not-available"></span>的损失函数计算已知类别损失。</div>
+      <div id="p0084" num="0079" class="description-paragraph">更具体地，请继续参阅图2，本发明实施例的伪标签训练，包括：采用已冻结参数的Old-Known模型中分类-回归模型内旧已知分支生成预测类别和图像定位信息；具体地：(1)训练过程中，由于遥感图像中目标之间的距离较近，预测的边界框可能发生重叠，本发明实施例为了消除重叠，采用阈值<span class="patent-image-not-available"></span>进行非极大值抑制操作，消除遥感图像的目标紧密相连时的预测框重叠；(2)本发明实施例还根据置信度阈值<span class="patent-image-not-available"></span>筛选类别信息，过滤类别得分得到高得分前景的类别预测结果；(3)通过高得分前景的类别预测结果寻找相对应的定位信息，选择定位信息作为Old-Known类别的伪标签。</div>
+      <div id="p0085" num="0080" class="description-paragraph">更具体地，请继续参阅图2，本发明实施例的辅助数据集训练，具体包括：对于遥感图像数据集<span class="patent-image-not-available"></span>，考虑到并非每张遥感图像都包含旧已知类别，因而构建辅助数据集<span class="patent-image-not-available"></span>并对辅助数据集<span class="patent-image-not-available"></span>学习旧已知类别，故训练数据集包含任务<span class="patent-image-not-available"></span>的遥感图像数据集<span class="patent-image-not-available"></span>、任务<span class="patent-image-not-available"></span>的遥感图像数据集<span class="patent-image-not-available"></span>和任务<span class="patent-image-not-available"></span>的辅助数据集<span class="patent-image-not-available"></span>；其中：(1)<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>的<span class="patent-image-not-available"></span>张遥感图片，<span class="patent-image-not-available"></span>表示对应遥感图片的标签，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>的<span class="patent-image-not-available"></span>张图片，任务<span class="patent-image-not-available"></span>存在一组目标类别<span class="patent-image-not-available"></span>；(2)<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示任务1的辅助数据集，<span class="patent-image-not-available"></span>表示任务2的辅助数据集，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>的辅助数据集；具体地：当任务<span class="patent-image-not-available"></span>时，训练遥感图像数据集<span class="patent-image-not-available"></span>，遥感图像数据集<span class="patent-image-not-available"></span>中仅包含新已知类别，New-Known模型从损失函数为<span class="patent-image-not-available"></span>的标注真值中学习新已知类别，新已知分支从标注真值 (损失为<span class="patent-image-not-available"></span>) 中学习新已知类别。当任务<span class="patent-image-not-available"></span>时，训练遥感图像数据集<span class="patent-image-not-available"></span>，遥感图像数据集<span class="patent-image-not-available"></span>包含旧已知类别和新已知类别，对遥感图像数据集<span class="patent-image-not-available"></span>利用标注真值学习新已知类别，以及采用伪标签训练策略学习旧已知类别，旧已知类别的损失函数为<span class="patent-image-not-available"></span>。此外，由于遥感图像数据集<span class="patent-image-not-available"></span>中并非每张图像都包含旧已知类别，因此，本发明实施例采用构建辅助数据集<span class="patent-image-not-available"></span>的方式学习旧已知类别，其中，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示从任务<span class="patent-image-not-available"></span>对应遥感图像数据集<span class="patent-image-not-available"></span>随机采样得到的数据集，<span class="patent-image-not-available"></span>表示从任务<span class="patent-image-not-available"></span>对应遥感图像数据集<span class="patent-image-not-available"></span>随机采样得到的数据集，<span class="patent-image-not-available"></span>表示从任务<span class="patent-image-not-available"></span>对应遥感图像数据集<span class="patent-image-not-available"></span>随机采样得到的数据集。需要注意的是，辅助数据集<span class="patent-image-not-available"></span>中并不包含标注信息，因此，本发明实施例对于辅助数据集<span class="patent-image-not-available"></span>，采用辅助训练策略学习旧已知类别。</div>
+      <div id="p0086" num="0081" class="description-paragraph">更具体地，本发明实施例的损失函数训练，包括：遥感图像数据集<span class="patent-image-not-available"></span>的总损失计算表达式为：</div>
+      <div id="p0087" num="0082" class="description-paragraph">
+        <span class="patent-image-not-available"></span>
+      </div>
+      <div id="p0088" num="0083" class="description-paragraph">式中，<span class="patent-image-not-available"></span>表示新已知类别损失和旧已知类别损失的加权和，<span class="patent-image-not-available"></span>表示新已知类别损失，<span class="patent-image-not-available"></span>表示用于平衡遥感图像数据集<span class="patent-image-not-available"></span>中旧已知类别损失重要性的权重，<span class="patent-image-not-available"></span>表示旧已知类别的损失函数，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示批量大小，<span class="patent-image-not-available"></span>表示分类-回归模型的回归损失，<span class="patent-image-not-available"></span>表示分类-回归模型的回归分支，<span class="patent-image-not-available"></span>表示遥感图像数据集<span class="patent-image-not-available"></span>中第<span class="patent-image-not-available"></span>张遥感图像通过编码器-解码器模块获得的查询输出，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>中第<span class="patent-image-not-available"></span>张图像的伪标签，<span class="patent-image-not-available"></span>表示分类-回归模型的分类损失，<span class="patent-image-not-available"></span>表示分类-回归模型的分类分支；</div>
+      <div id="p0089" num="0084" class="description-paragraph">更具体地，本发明实施例的辅助数据集<span class="patent-image-not-available"></span>的损失函数计算表达式为：</div>
+      <div id="p0090" num="0085" class="description-paragraph">
+        <span class="patent-image-not-available"></span>
+      </div>
+      <div id="p0091" num="0086" class="description-paragraph">式中，<span class="patent-image-not-available"></span>表示辅助数据集<span class="patent-image-not-available"></span>中的批量大小，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示批量大小，<span class="patent-image-not-available"></span>表示常数，<span class="patent-image-not-available"></span>表示分类-回归模型的回归损失，<span class="patent-image-not-available"></span>表示分类-回归模型的回归分支，<span class="patent-image-not-available"></span>表示辅助数据集<span class="patent-image-not-available"></span>中第<span class="patent-image-not-available"></span>张图像的查询输出，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>中的伪标签，<span class="patent-image-not-available"></span>表示分类-回归模型的分类损失，<span class="patent-image-not-available"></span>表示分类-回归模型的回归分支。</div>
+      <div id="p0092" num="0087" class="description-paragraph">更具体地，请继续参阅图2，本发明实施例的New-Known模型训练阶段，New-Known模型从对应任务<span class="patent-image-not-available"></span>的遥感图像数据集<span class="patent-image-not-available"></span>中识别未见过目标，将未见过目标分类为未知类别，检测之前任务遇到的旧已知类别；具体地：(1)New-Known模型对任务<span class="patent-image-not-available"></span>检测时，先检测新已知类别集合<span class="patent-image-not-available"></span>中的类别，再检测旧已知类别集合<span class="patent-image-not-available"></span>中的旧已知类别；其中，<span class="patent-image-not-available"></span>；目标检测模型对任务<span class="patent-image-not-available"></span>检测时还检测未知类别集合<span class="patent-image-not-available"></span>中的类别；(2)New-Known模型对任务<span class="patent-image-not-available"></span>检测结束，继续对任务<span class="patent-image-not-available"></span>在遥感图像数据集<span class="patent-image-not-available"></span>上进行目标检测训练，对任务<span class="patent-image-not-available"></span>继承任务t的权重继续训练，New-Known模型对任务<span class="patent-image-not-available"></span>检测新已知类别集合<span class="patent-image-not-available"></span>中的类别；(3)New-Known模型持续对任务进行目标检测训练，直至New-Known模型被充分训练完毕。</div>
+      <div id="p0093" num="0088" class="description-paragraph">本发明实施例的目标检测模型采用Old-New known框架，在训练过程中，不仅通过训练数据集在学习New known类别的同时保持对Old known类别的记忆性，甚至还通过辅助数据集对Old known类别进行辅助训练，这样在模型训练完成之后，本发明实施例采用目标检测模型在对图像数据进行遥感图像开放世界目标检测过程中，提升了检测任务的性能。</div>
+      <div id="p0094" num="0089" class="description-paragraph">本发明实施例还提供了一种遥感图像开放世界目标检测系统，基于上述公开的一种遥感图像开放世界目标检测方法，具体地，本发明实施例提供的一种遥感图像开放世界目标检测系统包括输入单元、处理单元和输出单元；其中：输入单元中输入有遥感图像数据集<span class="patent-image-not-available"></span>；处理单元中配置有用于开放世界目标检测的New-Known模型，遥感图像数据集<span class="patent-image-not-available"></span>输入New-Known模型，New-Known模型处理遥感图像数据集<span class="patent-image-not-available"></span>，输出单元输出类别信息和定位信息。</div>
+      <div id="p0095" num="0090" class="description-paragraph">本发明实施例上述技术效果通过以下实验进一步说明：</div>
+      <div id="p0096" num="0091" class="description-paragraph">(1)遥感图像数据集：本发明实施例在DOTA数据集上进行目标检测模型的训练和测试，遥感图像数据集采用200像素的重叠，将遥感图像的维度划分为1024×1024。对遥感图像开放世界目标检测进行实验设置，将目标检测任务的类别分组为一组不重叠的任务<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>，遥感图像开放世界目标检测过程中，当达到<span class="patent-image-not-available"></span>条件时引入任务<span class="patent-image-not-available"></span>中的类别。目标检测模型在学习任务<span class="patent-image-not-available"></span>时，遥感图像开放世界目标检测的<span class="patent-image-not-available"></span>中所有类别都认为已知，<span class="patent-image-not-available"></span>中所有类别都认为未知。实验过程采用图3所示的两种划分方式研究遥感图像开放世界目标检测方法的性能。请参阅图3，对于DOTA1.0数据集，本实验将遥感图像开放世界目标检测过程中产生的类别划分为两组，其中，图3所示的Task 1包含图片3498张、instances73703个，图3所示的Task 2包含图片2640张、instances 61447个。</div>
+      <div id="p0097" num="0092" class="description-paragraph">(2)评价指标：本实验对于已知类别，采用标准平均精度均值(the standard meanaverage precision,mAP)。对于未知类别，采用召回率作为评价指标。实验设置：本实验采用python3.10.4、Pytorch2.0.0、cuda11.8构建实验环境，采用一块显存为24GB的GeForceRTX 4090 GPU运行。本实验使用Transformer模型的DDETR，查询数<span class="patent-image-not-available"></span>，对应特征图的特征维度<span class="patent-image-not-available"></span>。本实验使用ADAM优化器训练目标检测模型，批次数量(batch size)=4，学习率为<span class="patent-image-not-available"></span>。训练目标检测模型过程中对模型参数的微调任务，统一采用每个类别50个标注实例进行微调。</div>
+      <div id="p0098" num="0093" class="description-paragraph">(3)结果对比：由于遥感图像的真实标签占比小，导致目标检测模型难以收敛，本试验首先基于D-DETR模型采用两阶段策略、一对多策略和边界框精细优化策略(boxREFINEMENT)策略构建<span class="patent-image-not-available"></span>架构。请参阅图4所示，在D-DETR模型中加入两阶段策略、一对多策略及box REFINEMENT策略后，<span class="patent-image-not-available"></span>模型相较于D-DETR模型在Task1和Task2上都有明显提升，上述策略对遥感图像的目标检测有效。因此，本实验选择<span class="patent-image-not-available"></span>模型作为基线方法，对遥感图像开放世界目标检测进行实验验证。</div>
+      <div id="p0099" num="0094" class="description-paragraph">请参阅图5，图5的表中展示了<span class="patent-image-not-available"></span>模型和目标检测模型在DOTA1.0的对比结果。对比结果表明，对于DOTA1.0数据集，构建的<span class="patent-image-not-available"></span>模型在Task 1的未知目标召回率(U-Recall)和标准平均精度均值(mAP)上的实验结果分别为5.29%和62.56。在Task 2的先前已知目标mAP、当前已知目标mAP、整体mAP上的实验结果分别为1.3%、47.71%和24.43%。经过微调之后，<span class="patent-image-not-available"></span>在Task 2的先前已知目标mAP、当前已知目标mAP、整体mAP上分别为59.23%、50.43%和51.13%。实验过程中，目标检测模型的微调策略对Task2的先前已知目标mAP类别的识别十分有效，如若未经微调策略，则目标检测模型对Old known类别的识别是灾难性的。相比之下，本实验目标检测模型在Task 1的U-Recall和mAP上的实验结果分别为5.84%和58.01。在Task2的先前已知目标mAP、当前已知目标mAP、整体mAP上的实验结果分别为53.55%、53.89%和50.37%。经过微调之后，目标检测模型在Task2的先前已知目标mAP、当前已知目标mAP、整体mAP上的实验结果分别为57.61%、55.95%和53.18%。验证了目标检测模型在学习New known类别时保持了对Old known类别的记忆。另外，本发明实施例的目标检测模型不采用微调策略与<span class="patent-image-not-available"></span>架构采用微调策略的结果相差无几。因此，经过上述实验，验证了本发明实施例的目标检测模型对遥感图像开放世界目标检测任务的技术效果有效，有助于减轻Old Known类别的遗忘，提升了目标检测模型的性能。</div>
+      <div id="p0100" num="0095" class="description-paragraph">以上所述，仅为本发明的具体实施方式，但本发明的保护范围并不局限于此，任何熟悉本技术领域的技术人员在本发明公开的技术范围内，可轻易想到各种等效的修改或替换，这些修改或替换都应涵盖在本发明的保护范围之内。</div>
+    </mode-for-invention>
+  </div>
+  </div>
+  </section>
+
+  <section itemprop="claims" itemscope>
+    <h2>Claims (<span itemprop="count">8</span>)</h2>
+    
+    <div itemprop="content" html><div mxw-id="PCLM520516475" lang="ZH" load-source="patent-office" class="claims">
+    <div class="claim"> <div id="zh-cl0001" num="0001" class="claim">
+      <div class="claim-text">1.一种遥感图像开放世界目标检测方法，其特征在于，包括：</div>
+      <div class="claim-text">步骤一、遥感图像数据集处理：处理遥感图像数据集<span class="patent-image-not-available"></span>，其中，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示<span class="patent-image-not-available"></span>张遥感图像，<span class="patent-image-not-available"></span>表示第1张遥感图像，<span class="patent-image-not-available"></span>表示第N张遥感图像，<span class="patent-image-not-available"></span>表示对应遥感图像的标签，<span class="patent-image-not-available"></span>表示对应第1张遥感图像的标签，<span class="patent-image-not-available"></span>表示对应第N张遥感图像的标签；</div>
+      <div class="claim-text">步骤二、遥感图像数据集检测：将遥感图像数据集<span class="patent-image-not-available"></span>输入构建及训练完成并且用于开放世界目标检测的New-Known模型，所述New-Known模型输出遥感图像数据集<span class="patent-image-not-available"></span>的类别信息和定位信息；具体地，遥感图像数据集检测过程包括：步骤(21)将遥感图像数据集<span class="patent-image-not-available"></span>输入所述New-Known模型的骨干网络提取图片特征，骨干网络将所述图片特征经过卷积得到特征图，降维所述特征图并对其进行展平和拼接操作得到特征<span class="patent-image-not-available"></span>；步骤(22)将所述特征<span class="patent-image-not-available"></span>输入所述New-Known模型的编码器-解码器模块，得到遥感图像的查询嵌入；步骤(23)将所述查询嵌入输入所述New-Known模型的分类-回归模型，得到遥感图像开放世界目标的类别信息和定位信息；</div>
+      <div class="claim-text">所述步骤二中构建的模型是：对遥感图像开放世界进行目标检测的目标检测模型，不仅包括New-Known模型，还包括Old-Known模型，其中：</div>
+      <div class="claim-text">使用所述New-Known模型对遥感图像进行目标检测，所述New-Known模型和所述Old-Known模型共同参与训练；具体地：</div>
+      <div class="claim-text">(1)所述New-Known模型和所述Old-Known模型具有相同的网络结构，分别包括骨干网络、编码器-解码器模块和分类-回归模型；训练所述目标检测模型时，使用从先前任务中学习到的权重初始化所述Old-Known模型，对所述New-Known模型和所述Old-Known模型同时训练，以及冻结所述Old-Known模型中分类-回归模型的参数；</div>
+      <div class="claim-text">(2)所述Old-Known模型输出的数据，在所述New-Known模型通过反向传播，更新所述New-Known模型中分类-回归模型的参数；</div>
+      <div class="claim-text">对所述New-Known模型和所述Old-Known模型同时训练，模型训练包括：伪标签训练、辅助数据集训练和损失函数训练；其中：</div>
+      <div class="claim-text">伪标签训练包括：</div>
+      <div class="claim-text">冻结所述Old-Known模型中分类-回归模型的参数，在遥感图像数据集<span class="patent-image-not-available"></span>上标记隐藏的Old-Known类别，所述New-Known模型的分支参数通过反向传播进行更新，在New-Known类别和Old-Known类别上进行伪标签训练；</div>
+      <div class="claim-text">辅助数据集训练包括：</div>
+      <div class="claim-text">从先前任务的遥感图像数据集中随机采样遥感图像构建辅助数据集<span class="patent-image-not-available"></span>，冻结所述Old-Known模型中分类-回归模型的参数，将辅助数据集<span class="patent-image-not-available"></span>输入所述Old-Known模型辅助学习Old-Known类别，标注辅助数据集<span class="patent-image-not-available"></span>中旧已知类别；所述New-Known模型的分类-回归模型基于Old-Known类别的伪标签进行训练；</div>
+      <div class="claim-text">损失函数训练包括：</div>
+      <div class="claim-text">所述New-Known模型的新已知分支在New-Known类别和Old-Known类别上进行训练，遥感图像数据集<span class="patent-image-not-available"></span>的总损失为新已知类别损失和旧已知类别损失的加权和；所述Old-Known模型冻结旧已知分支的参数，New-Known类别基于Old-Known类别的伪标签进行训练，辅助训练通过辅助数据集<span class="patent-image-not-available"></span>的损失函数计算已知类别损失。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="zh-cl0002" num="0002" class="claim">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">2.根据权利要求1所述的一种遥感图像开放世界目标检测方法，其特征在于，所述步骤一在处理遥感图像数据集<span class="patent-image-not-available"></span>的过程中：</div>
+      <div class="claim-text">(1)遥感图像数据集<span class="patent-image-not-available"></span>存在一组目标类别<span class="patent-image-not-available"></span>；</div>
+      <div class="claim-text">(2)对应第N张遥感图像的标签<span class="patent-image-not-available"></span>表示为<span class="patent-image-not-available"></span>，其中，<span class="patent-image-not-available"></span>表示第1个包含边界坐标和对象类别标签的向量，<span class="patent-image-not-available"></span>表示第2个包含边界坐标和对象类别标签的向量，<span class="patent-image-not-available"></span>表示第<span class="patent-image-not-available"></span>个包含边界坐标和对象类别标签的向量；</div>
+      <div class="claim-text">(3)基于遥感图像数据集<span class="patent-image-not-available"></span>对目标通过所述New-Known模型在检测过程中：目标检测遇到的未知类别集合<span class="patent-image-not-available"></span>表示为<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示<span class="patent-image-not-available"></span>未知类别。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="zh-cl0003" num="0003" class="claim">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">3.根据权利要求1所述的一种遥感图像开放世界目标检测方法，其特征在于，所述骨干网络采用ResNet-50网络；</div>
+      <div class="claim-text">所述编码器-解码器模块采用多头自注意力机制的Transformer模型架构；</div>
+      <div class="claim-text">所述分类-回归模型采用卷积核为3的3层卷积和线性函数组成。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="zh-cl0004" num="0004" class="claim">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">4.根据权利要求1所述的一种遥感图像开放世界目标检测方法，其特征在于，伪标签训练，具体包括：</div>
+      <div class="claim-text">采用已冻结参数的所述Old-Known模型中分类-回归模型内旧已知分支生成预测类别和图像定位信息；具体地：</div>
+      <div class="claim-text">(1)训练过程采用阈值<span class="patent-image-not-available"></span>进行非极大值抑制操作，消除遥感图像的目标紧密相连时的预测框重叠；</div>
+      <div class="claim-text">(2)根据置信度阈值<span class="patent-image-not-available"></span>筛选类别信息，过滤类别得分得到高得分前景的类别预测结果；</div>
+      <div class="claim-text">(3)通过高得分前景的类别预测结果寻找相对应的定位信息，选择所述定位信息作为Old-Known类别的伪标签。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="zh-cl0005" num="0005" class="claim">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">5.根据权利要求1所述的一种遥感图像开放世界目标检测方法，其特征在于，辅助数据集训练，具体包括：</div>
+      <div class="claim-text">对于遥感图像数据集<span class="patent-image-not-available"></span>，考虑到并非每张遥感图像都包含旧已知类别，因而构建辅助数据集<span class="patent-image-not-available"></span>并对所述辅助数据集<span class="patent-image-not-available"></span>学习旧已知类别，故训练的数据集中包含任务<span class="patent-image-not-available"></span>的遥感图像数据集<span class="patent-image-not-available"></span>、任务<span class="patent-image-not-available"></span>的遥感图像数据集<span class="patent-image-not-available"></span>和任务<span class="patent-image-not-available"></span>的辅助数据集<span class="patent-image-not-available"></span>；其中：</div>
+      <div class="claim-text"> <span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>的<span class="patent-image-not-available"></span>张遥感图片，<span class="patent-image-not-available"></span>表示对应遥感图片的标签，<span class="patent-image-not-available"></span>表示从任务1到任务<span class="patent-image-not-available"></span>的所有<span class="patent-image-not-available"></span>张图片，任务<span class="patent-image-not-available"></span>存在一组目标类别<span class="patent-image-not-available"></span>；</div>
+      <div class="claim-text"> <span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示任务1的辅助数据集，<span class="patent-image-not-available"></span>表示任务2的辅助数据集，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>的辅助数据集；</div>
+      <div class="claim-text">具体地：</div>
+      <div class="claim-text">当任务<span class="patent-image-not-available"></span>时，训练遥感图像数据集<span class="patent-image-not-available"></span>，遥感图像数据集<span class="patent-image-not-available"></span>中仅包含新已知类别，所述New-Known模型从损失函数为<span class="patent-image-not-available"></span>的标注真值中学习新已知类别；</div>
+      <div class="claim-text">当任务<span class="patent-image-not-available"></span>时，训练遥感图像数据集<span class="patent-image-not-available"></span>，遥感图像数据集<span class="patent-image-not-available"></span>包含旧已知类别和新已知类别，对遥感图像数据集<span class="patent-image-not-available"></span>利用标注真值学习新已知类别，以及采用伪标签训练策略学习旧已知类别，旧已知类别的损失函数为<span class="patent-image-not-available"></span>。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="zh-cl0006" num="0006" class="claim">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">6.根据权利要求1所述的一种遥感图像开放世界目标检测方法，其特征在于，损失函数训练，具体包括：</div>
+      <div class="claim-text">遥感图像数据集<span class="patent-image-not-available"></span>的总损失计算表达式为：</div>
+      <div class="claim-text">
+        <span class="patent-image-not-available"></span>
+      </div>
+      <div class="claim-text">式中，<span class="patent-image-not-available"></span>表示新已知类别损失和旧已知类别损失的加权和，<span class="patent-image-not-available"></span>表示新已知类别损失，<span class="patent-image-not-available"></span>表示用于平衡遥感图像数据集<span class="patent-image-not-available"></span>中旧已知类别损失重要性的权重，<span class="patent-image-not-available"></span>表示旧已知类别的损失函数，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示批量大小，<span class="patent-image-not-available"></span>表示分类-回归模型的回归损失，<span class="patent-image-not-available"></span>表示分类-回归模型的回归分支，<span class="patent-image-not-available"></span>表示遥感图像数据集<span class="patent-image-not-available"></span>中第<span class="patent-image-not-available"></span>张遥感图像通过编码器-解码器模块获得的查询输出，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>中第<span class="patent-image-not-available"></span>张图像的伪标签，<span class="patent-image-not-available"></span>表示分类-回归模型的分类损失，<span class="patent-image-not-available"></span>表示分类-回归模型的分类分支；</div>
+      <div class="claim-text">辅助数据集<span class="patent-image-not-available"></span>的损失函数计算表达式为：</div>
+      <div class="claim-text">
+        <span class="patent-image-not-available"></span>
+      </div>
+      <div class="claim-text">式中，<span class="patent-image-not-available"></span>表示辅助数据集<span class="patent-image-not-available"></span>中的批量大小，<span class="patent-image-not-available"></span>，<span class="patent-image-not-available"></span>表示批量大小，<span class="patent-image-not-available"></span>表示常数，<span class="patent-image-not-available"></span>表示分类-回归模型的回归损失，<span class="patent-image-not-available"></span>表示分类-回归模型的回归分支，<span class="patent-image-not-available"></span>表示辅助数据集<span class="patent-image-not-available"></span>中第<span class="patent-image-not-available"></span>张图像的查询输出，<span class="patent-image-not-available"></span>表示任务<span class="patent-image-not-available"></span>中的伪标签，<span class="patent-image-not-available"></span>表示分类-回归模型的分类损失，<span class="patent-image-not-available"></span>表示分类-回归模型的分类分支。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="zh-cl0007" num="0007" class="claim">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">7.根据权利要求1所述的一种遥感图像开放世界目标检测方法，其特征在于，所述New-Known模型训练阶段，所述New-Known模型从对应任务<span class="patent-image-not-available"></span>的遥感图像数据集<span class="patent-image-not-available"></span>中识别未见过目标，将未见过目标的类别分类为未知类别，检测之前任务遇到的旧已知类别；具体地：</div>
+      <div class="claim-text">所述New-Known模型对任务<span class="patent-image-not-available"></span>检测时，先检测新已知类别集合<span class="patent-image-not-available"></span>中的类别，再检测旧已知类别集合<span class="patent-image-not-available"></span>中的旧已知类别；其中，<span class="patent-image-not-available"></span>；所述New-Known模型对任务<span class="patent-image-not-available"></span>检测时还检测未知类别集合<span class="patent-image-not-available"></span>中的类别；</div>
+      <div class="claim-text">所述New-Known模型对任务<span class="patent-image-not-available"></span>检测结束，继续对任务<span class="patent-image-not-available"></span>在遥感图像数据集<span class="patent-image-not-available"></span>上进行目标检测训练，对任务<span class="patent-image-not-available"></span>继承任务t的权重继续训练，所述New-Known模型对任务<span class="patent-image-not-available"></span>检测新已知类别集合<span class="patent-image-not-available"></span>中的类别；</div>
+      <div class="claim-text">所述New-Known模型持续对任务进行目标检测训练，直至所述New-Known模型被充分训练完毕。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div id="zh-cl0008" num="0008" class="claim">
+      <div class="claim-text">8.一种遥感图像开放世界目标检测系统，基于权利要求1-7任一项所述的一种遥感图像开放世界目标检测方法，其特征在于，遥感图像开放世界目标检测系统包括输入单元、处理单元和输出单元；其中：</div>
+      <div class="claim-text">所述输入单元中输入有遥感图像数据集<span class="patent-image-not-available"></span>；</div>
+      <div class="claim-text">所述处理单元中配置有用于开放世界目标检测的New-Known模型，遥感图像数据集<span class="patent-image-not-available"></span>输入所述New-Known模型，所述New-Known模型处理遥感图像数据集<span class="patent-image-not-available"></span>；</div>
+      <div class="claim-text">所述输出单元输出类别信息和定位信息。</div>
+    </div>
+  </div> </div>
+  </div>
+  </section>
+
+  <section itemprop="application" itemscope>
+
+    <section itemprop="metadata" itemscope>
+      <span itemprop="applicationNumber">CN202610018541.XA</span>
+      <span itemprop="priorityDate">2026-01-08</span>
+      <span itemprop="filingDate">2026-01-08</span>
+      <span itemprop="title">一种遥感图像开放世界目标检测方法及系统 
+       </span>
+      <span itemprop="ifiStatus">Active</span>
+      
+      <a href="/patent/CN121482375B/zh">
+        <span itemprop="representativePublication">CN121482375B</span>
+        (<span itemprop="primaryLanguage">zh</span>)
+      </a>
+    </section>
+
+    <h2>Priority Applications (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="priorityApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">CN202610018541.XA</span>
+            
+            <a href="/patent/CN121482375B/zh">
+              <span itemprop="representativePublication">CN121482375B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-01-08</td>
+          <td itemprop="filingDate">2026-01-08</td>
+          <td itemprop="title">一种遥感图像开放世界目标检测方法及系统 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Applications Claiming Priority (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="appsClaimingPriority" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">CN202610018541.XA</span>
+            <a href="/patent/CN121482375B/zh">
+              <span itemprop="representativePublication">CN121482375B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-01-08</td>
+          <td itemprop="filingDate">2026-01-08</td>
+          <td itemprop="title">一种遥感图像开放世界目标检测方法及系统 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    
+
+    <h2>Publications (2)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication Number</th>
+          <th>Publication Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="pubs" itemscope repeat>
+          <td>
+            <span itemprop="publicationNumber">CN121482375A</span>
+            
+            <a href="/patent/CN121482375A/zh">
+              CN121482375A
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2026-02-06</td>
+        </tr>
+        <tr itemprop="pubs" itemscope repeat>
+          <td>
+            <span itemprop="publicationNumber">CN121482375B</span>
+            
+            <span itemprop="thisPatent">true</span>
+            <a href="/patent/CN121482375B/zh">
+              CN121482375B
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2026-04-10</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <section itemprop="family" itemscope>
+    <h1>Family</h1>
+    <h2>ID=98622534</h2>
+
+    <h2>Family Applications (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Title</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="applications" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">CN202610018541.XA</span>
+            <span itemprop="ifiStatus">Active</span>
+            
+            <a href="/patent/CN121482375B/zh">
+              <span itemprop="representativePublication">CN121482375B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-01-08</td>
+          <td itemprop="filingDate">2026-01-08</td>
+          <td itemprop="title">一种遥感图像开放世界目标检测方法及系统 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    
+
+    <h2>Country Status (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="countryStatus" itemscope repeat>
+          <td>
+            <span itemprop="countryCode">CN</span>
+            (<span itemprop="num">1</span>)
+            <meta itemprop="thisCountry" content="true">
+          </td>
+          <td>
+            <a href="/patent/CN121482375B/zh">
+              <span itemprop="representativePublication">CN121482375B</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    <h2>Families Citing this family (1)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="forwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN122090042B/zh">
+              <span itemprop="publicationNumber">CN122090042B</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2026-04-22</td>
+          <td itemprop="publicationDate">2026-07-03</td>
+          <td><span itemprop="assigneeOriginal">西北工业大学</span></td>
+          <td itemprop="title">基于大模型先验引导的实时遥感开放世界目标检测方法 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Citations (2)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/CN116152721A/zh">
+              <span itemprop="publicationNumber">CN116152721A</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2023-04-18</td>
+          <td itemprop="publicationDate">2023-05-23</td>
+          <td>
+            <span itemprop="assigneeOriginal">北京航空航天大学</span>
+          </td>
+          <td itemprop="title">一种基于退火式标签迁移学习的目标检测方法及装置 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/CN118196616A/zh">
+              <span itemprop="publicationNumber">CN118196616A</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2024-02-18</td>
+          <td itemprop="publicationDate">2024-06-14</td>
+          <td>
+            <span itemprop="assigneeOriginal">西北工业大学</span>
+          </td>
+          <td itemprop="title">一种面向开放世界的遥感目标检测方法 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Family Cites Families (1)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="backwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN116993963B/zh">
+              <span itemprop="publicationNumber">CN116993963B</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2023-09-21</td>
+          <td itemprop="publicationDate">2024-01-05</td>
+          <td><span itemprop="assigneeOriginal">腾讯科技（深圳）有限公司</span></td>
+          <td itemprop="title">一种图像处理方法、装置、设备及存储介质 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li itemprop="applicationsByYear" itemscope repeat>
+        <span itemprop="year">2026</span>
+        <ul>
+          <li itemprop="application" itemscope repeat>
+            <span itemprop="filingDate">2026-01-08</span>
+            <span itemprop="countryCode">CN</span>
+            <span itemprop="applicationNumber">CN202610018541.XA</span>
+            <a href="/patent/CN121482375B/zh"><span itemprop="documentId">patent/CN121482375B/zh</span></a>
+            <span itemprop="legalStatusCat">active</span>
+            <span itemprop="legalStatus">Active</span>
+            <span itemprop="thisApp" content="true" bool></span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    </section>
+
+  <section>
+    <h2>Patent Citations (2)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/CN116152721A/zh">
+              <span itemprop="publicationNumber">CN116152721A</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2023-04-18</td>
+          <td itemprop="publicationDate">2023-05-23</td>
+          <td><span itemprop="assigneeOriginal">北京航空航天大学</span></td>
+          <td itemprop="title">一种基于退火式标签迁移学习的目标检测方法及装置 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/CN118196616A/zh">
+              <span itemprop="publicationNumber">CN118196616A</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2024-02-18</td>
+          <td itemprop="publicationDate">2024-06-14</td>
+          <td><span itemprop="assigneeOriginal">西北工业大学</span></td>
+          <td itemprop="title">一种面向开放世界的遥感目标检测方法 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  
+
+  
+
+  <section>
+    <h2>Also Published As</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Publication date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="docdbFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN121482375A/zh">
+              <span itemprop="publicationNumber">CN121482375A</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2026-02-06</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Similar Documents</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication</th>
+          <th>Publication Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="2684538340422926837">
+              <a href="/scholar/2684538340422926837"><span itemprop="scholarAuthors">Zhang et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2021">2021</time>
+            
+          </td>
+          <td itemprop="title">A gans-based deep learning framework for automatic subsurface object recognition from ground penetrating radar data</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117671480B/zh">
+                <span itemprop="publicationNumber">CN117671480B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-03-04">2025-03-04</time>
+            
+            
+          </td>
+          <td itemprop="title">基于视觉大模型的滑坡自动识别方法、系统和计算机设备 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/EP4053718A1/en">
+                <span itemprop="publicationNumber">EP4053718A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2022-09-07">2022-09-07</time>
+            
+            
+          </td>
+          <td itemprop="title">Watermark information embedding method and apparatus 
+     </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN111914778B/zh">
+                <span itemprop="publicationNumber">CN111914778B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2023-12-26">2023-12-26</time>
+            
+            
+          </td>
+          <td itemprop="title">一种基于弱监督学习的视频行为定位方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN109960734A/zh">
+                <span itemprop="publicationNumber">CN109960734A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2019-07-02">2019-07-02</time>
+            
+            
+          </td>
+          <td itemprop="title">用于数据可视化的问题回答 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN108229522B/zh">
+                <span itemprop="publicationNumber">CN108229522B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2020-07-17">2020-07-17</time>
+            
+            
+          </td>
+          <td itemprop="title">神经网络的训练方法、属性检测方法、装置及电子设备 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN118227850B/zh">
+                <span itemprop="publicationNumber">CN118227850B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-08-20">2024-08-20</time>
+            
+            
+          </td>
+          <td itemprop="title">一种试题查重方法及系统 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN116310850B/zh">
+                <span itemprop="publicationNumber">CN116310850B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2023-08-15">2023-08-15</time>
+            
+            
+          </td>
+          <td itemprop="title">基于改进型RetinaNet的遥感图像目标检测方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN116363469B/zh">
+                <span itemprop="publicationNumber">CN116363469B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-01-02">2026-01-02</time>
+            
+            
+          </td>
+          <td itemprop="title">一种少样本红外目标检测方法、装置和系统 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN115115969A/zh">
+                <span itemprop="publicationNumber">CN115115969A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2022-09-27">2022-09-27</time>
+            
+            
+          </td>
+          <td itemprop="title">视频检测方法、装置、设备、存储介质和程序产品 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN114722893B/zh">
+                <span itemprop="publicationNumber">CN114722893B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-08-15">2025-08-15</time>
+            
+            
+          </td>
+          <td itemprop="title">模型生成方法、图像标注方法、装置以及电子设备 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117274851B/zh">
+                <span itemprop="publicationNumber">CN117274851B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-05-19">2026-05-19</time>
+            
+            
+          </td>
+          <td itemprop="title">视频处理方法、视频检测模型训练方法、装置及介质 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN111414845A/zh">
+                <span itemprop="publicationNumber">CN111414845A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2020-07-14">2020-07-14</time>
+            
+            
+          </td>
+          <td itemprop="title">利用空间-时间图推理网络解决多形态语句视频定位任务的方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN121482375A/zh">
+                <span itemprop="publicationNumber">CN121482375A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-02-06">2026-02-06</time>
+            
+            
+          </td>
+          <td itemprop="title">一种遥感图像开放世界目标检测方法及系统 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN102867192B/zh">
+                <span itemprop="publicationNumber">CN102867192B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2016-01-06">2016-01-06</time>
+            
+            
+          </td>
+          <td itemprop="title">一种基于监督测地线传播的场景语义迁移方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN119274205A/zh">
+                <span itemprop="publicationNumber">CN119274205A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-01-07">2025-01-07</time>
+            
+            
+          </td>
+          <td itemprop="title">海洋生物检测方法、装置、设备和存储介质 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN114328942B/zh">
+                <span itemprop="publicationNumber">CN114328942B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-08-08">2025-08-08</time>
+            
+            
+          </td>
+          <td itemprop="title">关系抽取方法、装置、设备、存储介质和计算机程序产品 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN115115825B/zh">
+                <span itemprop="publicationNumber">CN115115825B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-05-03">2024-05-03</time>
+            
+            
+          </td>
+          <td itemprop="title">图像中的对象检测方法、装置、计算机设备和存储介质 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN118015402B/zh">
+                <span itemprop="publicationNumber">CN118015402B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-06-28">2024-06-28</time>
+            
+            
+          </td>
+          <td itemprop="title">小样本迁移目标检测模型训练方法、装置及计算机设备 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117237984B/zh">
+                <span itemprop="publicationNumber">CN117237984B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-06-21">2024-06-21</time>
+            
+            
+          </td>
+          <td itemprop="title">基于标签一致性的mt腿部识别方法、系统、介质和设备 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN119251471A/zh">
+                <span itemprop="publicationNumber">CN119251471A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-01-03">2025-01-03</time>
+            
+            
+          </td>
+          <td itemprop="title">基于yolo架构的目标检测方法及装置 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN118485627A/zh">
+                <span itemprop="publicationNumber">CN118485627A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-08-13">2024-08-13</time>
+            
+            
+          </td>
+          <td itemprop="title">基于图像识别的钢管混凝土损伤检测方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117576369A/zh">
+                <span itemprop="publicationNumber">CN117576369A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-02-20">2024-02-20</time>
+            
+            
+          </td>
+          <td itemprop="title">火灾检测方法、装置以及存储介质 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117953200A/zh">
+                <span itemprop="publicationNumber">CN117953200A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-04-30">2024-04-30</time>
+            
+            
+          </td>
+          <td itemprop="title">一种目标检测方法、装置、设备及介质 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN116958724A/zh">
+                <span itemprop="publicationNumber">CN116958724A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2023-10-27">2023-10-27</time>
+            
+            
+          </td>
+          <td itemprop="title">一种产品分类模型的训练方法和相关装置 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Legal Events</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Code</th>
+          <th>Title</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-02-06">2026-02-06</time></td>
+          <td itemprop="code">PB01</td>
+          <td itemprop="title">Publication</td>
+          <td>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-02-06">2026-02-06</time></td>
+          <td itemprop="code">PB01</td>
+          <td itemprop="title">Publication</td>
+          <td>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-02-27">2026-02-27</time></td>
+          <td itemprop="code">SE01</td>
+          <td itemprop="title">Entry into force of request for substantive examination</td>
+          <td>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-02-27">2026-02-27</time></td>
+          <td itemprop="code">SE01</td>
+          <td itemprop="title">Entry into force of request for substantive examination</td>
+          <td>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-04-10">2026-04-10</time></td>
+          <td itemprop="code">GR01</td>
+          <td itemprop="title">Patent grant</td>
+          <td>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-04-10">2026-04-10</time></td>
+          <td itemprop="code">GR01</td>
+          <td itemprop="title">Patent grant</td>
+          <td>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</article>
+
+    </search-app>
+    
+    <script></script>
+    <script type="text/javascript" src="//www.gstatic.com/feedback/api.js"></script>
+    <script type="text/javascript" src="//www.gstatic.com/feedback/js/help/prod/service/lazy.min.js"></script>
+    <script type="text/javascript">
+      if (window.help && window.help.service) {
+        helpApi = window.help.service.Lazy.create(0, {apiKey: 'AIzaSyDTEI_0tLX4varJ7bwK8aT-eOI5qr3BmyI', locale: 'en-US'});
+        window.requestedSurveys = new Set();
+        window.requestSurvey = function(triggerId) {
+          if (window.requestedSurveys.has(triggerId)) {
+            return;
+          }
+          window.requestedSurveys.add(triggerId);
+          helpApi.requestSurvey({
+            triggerId: triggerId,
+            enableTestingMode: false,
+            callback: (requestSurveyCallbackParam) => {
+              if (!requestSurveyCallbackParam.surveyData) {
+                return;
+              }
+              helpApi.presentSurvey({
+                productData: {
+                  productVersion: window.version,
+                  customData: {
+                    "experiments": "",
+                  },
+                },
+                surveyData: requestSurveyCallbackParam.surveyData,
+                colorScheme: 1,
+                customZIndex: 10000,
+              });
+            }
+          });
+        };
+
+        window.requestSurvey('YXTwAsvoW0kedxbuTdH0RArc9VhT');
+      }
+    </script>
+    <script src="/sw/null_loader.js"></script>
+  </body>
+</html>

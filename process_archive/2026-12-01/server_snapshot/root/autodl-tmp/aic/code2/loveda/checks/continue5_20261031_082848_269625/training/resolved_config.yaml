@@ -1,0 +1,131 @@
+schema_version: 1
+seed: 42
+data:
+  images_dir: /root/train/images
+  masks_dir: /root/train/masks
+  hard_images_dir: /root/trainadd
+  train_list: /root/splits/v1/train.txt
+  val_list: /root/splits/v1/val.txt
+  hard_list: /root/splits/v1/trainadd.txt
+  image_size: 1024
+  original_count: 5464
+  hard_count: 1024
+  val_count: 1368
+  hard_source_weight: 0.5
+  split_mode: full
+model:
+  dino_weights: /root/autodl-tmp/aic/code2/model/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
+  yolo_weights: null
+  interaction_indexes:
+  - 5
+  - 11
+  - 17
+  - 23
+  adapter_pretrain_size: 1024
+  adapter_conv_inplane: 64
+  adapter_deform_heads: 16
+  adapter_drop_path: 0.0
+  fusion_channels: 256
+  hidden_dim: 256
+  mask_dim: 256
+  conv_dim: 256
+  pixel_decoder_encoder_layers: 6
+  pixel_decoder_attention_heads: 8
+  pixel_decoder_ffn_dim: 1024
+  transformer_decoder_layers: 9
+  transformer_decoder_attention_heads: 8
+  transformer_decoder_ffn_dim: 2048
+  num_queries: 100
+  num_classes: 8
+  common_stride: 4
+  dropout: 0.0
+  encoder: dino
+  block_fusion_groups:
+  - - 4
+    - 5
+    - 6
+  - - 10
+    - 11
+    - 12
+  - - 16
+    - 17
+    - 18
+  - - 21
+    - 22
+    - 23
+loss:
+  semantic_class_weights:
+  - 0.535
+  - 0.662
+  - 0.948
+  - 1.129
+  - 2.09
+  - 0.528
+  - 1.062
+  - 3.0
+  class_weight: 2.0
+  mask_weight: 5.0
+  dice_weight: 5.0
+  no_object_weight: 0.1
+  num_points: 12544
+  oversample_ratio: 3.0
+  importance_sample_ratio: 0.75
+training:
+  output_dir: /root/autodl-tmp/aic/code2/loveda/checks/continue5_20261031_082848_269625/training
+  max_epochs: 15
+  patience: null
+  learning_rate: 1.0e-05
+  weight_decay: 0.05
+  warmup_epochs: 0
+  warmup_start_factor: 0.1
+  poly_power: 0.9
+  min_learning_rate: 1.0e-06
+  physical_batch_size: 2
+  target_effective_batch: 8
+  num_workers: 0
+  bf16: true
+  gradient_clip_norm: 1.0
+  log_every_steps: 1
+  initial_checkpoint: /root/autodl-tmp/aic/code2/loveda/outputs/dino25_loveda10/last.pt
+  warmup_steps: 250
+augmentation:
+  enabled: true
+  horizontal_flip_probability: 0.5
+  vertical_flip_probability: 0.5
+  rotation_probability: 0.5
+  color_jitter:
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2
+    hue: 0.04
+  scale_range:
+  - 0.9
+  - 1.25
+  rare_crop_probability: 0.35
+  rare_crop_classes_official:
+  - 5
+  - 8
+  rare_crop_side: 640
+validation:
+  batch_size: 1
+  query_chunk: 20
+  loss_seed: 20261026
+  enabled: false
+diagnostics:
+  train_limit: null
+  val_limit: null
+loveda:
+  original_manifest: /root/autodl-tmp/aic/code2/outputs/dino_single_full35/run_manifest.json
+  root: /root/loveda/val/Val
+  prepared_manifest: /root/autodl-tmp/aic/code2/loveda/data_manifest.json
+  source_weights:
+    train_no_car: 0.35
+    train_car: 0.7
+    trainadd: 0.5
+    loveda: 1.1
+  diagnostic_steps_per_epoch: 1
+continuation:
+  source_epoch: 10
+  additional_epochs: 5
+  source_sha256: 585ad77acf4aea469f0bdfd8d2fa417ab01e09784639f8cda22a7399a5c9f38a
+  scheduler_mode: preserve_completed_schedule
